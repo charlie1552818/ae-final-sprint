@@ -1,0 +1,1220 @@
+/* Hallmark · v2.0.0 · shape: long-document-workbench · theme: archival-paper-ink (by request) · genre: editorial · scope: app */
+/* Hallmark · critique: warm archival paper and charcoal ink exam review sheet with verbatim 2025 outline links opening slide-by-slide PPT decks, sticky answer-card navigation, and embedded practice questions */
+@import './tokens.css';
+@import './base.css';
+
+/* =====================================================================
+ * App Shell & Sticky Topbar
+ * ===================================================================== */
+.sprint-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+}
+
+.sprint-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  min-height: var(--topbar-height);
+  background-color: var(--color-surface-translucent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.sprint-topbar__inner {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-2) var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.sprint-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.sprint-brand__mark {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sprint-brand__title {
+  font-size: var(--text-16);
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.sprint-topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.sprint-ch-pill {
+  height: 30px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--text-13);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.sprint-ch-pill:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+  background-color: var(--color-surface-2);
+}
+
+.sprint-ch-pill:active {
+  transform: translateY(1px);
+}
+
+.sprint-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.sprint-stat-chip {
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--text-13);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.sprint-stat-chip strong {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* =====================================================================
+ * Buttons (One filled primary recipe, quiet outline secondary)
+ * ===================================================================== */
+.s-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: var(--text-14);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.s-btn:hover:not(:disabled) {
+  background-color: var(--color-surface-2);
+  border-color: var(--color-text);
+}
+
+.s-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.s-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.s-btn--primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.s-btn--primary:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-accent-ink);
+}
+
+.s-btn--success {
+  background-color: transparent;
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.s-btn--success:hover:not(:disabled) {
+  background-color: var(--color-success-soft);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.s-btn--sm {
+  height: 32px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-13);
+}
+
+/* =====================================================================
+ * View 1: Verbatim 2025 Outline Paper Sheet
+ * ===================================================================== */
+.sprint-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-5) var(--gutter) var(--space-12);
+}
+
+.outline-container {
+  max-width: var(--sheet-max);
+  margin-inline: auto;
+}
+
+.outline-hero {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-top: 3px solid var(--color-accent);
+  box-shadow: var(--shadow-sheet);
+  padding: var(--space-6) var(--space-8);
+  margin-bottom: var(--space-5);
+}
+
+.outline-hero__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.outline-hero__titles {
+  flex: 1;
+  min-width: 260px;
+}
+
+.outline-hero__h1 {
+  font-size: var(--text-30);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.outline-hero__sub {
+  font-size: var(--text-18);
+  font-weight: 700;
+  color: var(--color-gold-ink);
+  margin-bottom: var(--space-2);
+}
+
+.outline-hero__lead {
+  font-size: var(--text-15);
+  color: var(--color-text-2);
+  line-height: 1.65;
+}
+
+.outline-hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.outline-hero__guide {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.outline-hero__hint {
+  font-size: var(--text-14);
+  color: var(--color-text-2);
+}
+
+.outline-hero__counts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.outline-count-tag {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-2);
+  color: var(--color-text-2);
+  font-size: var(--text-13);
+  font-weight: 600;
+}
+
+/* Verbatim Document Sheet */
+.outline-sheet {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-sheet);
+  padding: var(--space-8) var(--space-10);
+}
+
+.outline-chapter {
+  scroll-margin-top: 72px;
+}
+
+.outline-chapter + .outline-chapter {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 2px solid var(--color-border);
+}
+
+.outline-chapter__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.outline-chapter__title {
+  font-size: var(--text-20);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.outline-chapter__meta {
+  font-size: var(--text-13);
+  color: var(--color-text-3);
+}
+
+.outline-block {
+  font-size: var(--text-16);
+  line-height: 2.05;
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+  overflow-wrap: break-word;
+}
+
+.outline-block--indent {
+  padding-left: 1.5em;
+}
+
+.outline-block--bullet_check {
+  padding-left: 1.2em;
+}
+
+.outline-block--subnote {
+  padding-left: 2.2em;
+  font-size: var(--text-15);
+  color: var(--color-text-2);
+  line-height: 1.85;
+}
+
+.outline-red {
+  color: var(--color-red-emphasis);
+  font-weight: 600;
+}
+
+/* Inline Verbatim Hyperlink for every '?' Question & Topic */
+.outline-link {
+  display: inline;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 var(--space-1);
+  border-bottom: 2px solid var(--color-gold);
+  background-color: var(--color-gold-soft);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.outline-link:hover {
+  background-color: var(--color-gold-soft-hover);
+  border-bottom-color: var(--color-text);
+}
+
+.outline-link--topic {
+  background-color: var(--color-accent-soft);
+  border-bottom: 1.5px dashed var(--color-border-strong);
+}
+
+.outline-link--topic:hover {
+  background-color: var(--color-gold-soft);
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.outline-link--mastered {
+  background-color: var(--color-success-soft);
+  border-bottom-color: var(--color-success);
+}
+
+.outline-link--mastered:hover {
+  background-color: var(--color-success-soft);
+  border-bottom-color: var(--color-text);
+}
+
+.outline-link__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: 1px;
+  margin-left: var(--space-1);
+  margin-right: var(--space-1);
+  padding: 0 var(--space-1);
+  height: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.outline-link--topic .outline-link__badge {
+  background-color: var(--color-surface-3);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+}
+
+.outline-link--mastered .outline-link__badge {
+  background-color: var(--color-success);
+  color: var(--color-accent-ink);
+}
+
+/* =====================================================================
+ * View 2: Focused PPT Slide-Deck Studio + Sticky 答题卡 Rail
+ * ===================================================================== */
+.studio-banner {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-top: 3px solid var(--color-gold);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.studio-banner__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.studio-banner__crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.studio-tag {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: var(--text-13);
+  font-weight: 700;
+}
+
+.studio-tag--gold {
+  border-color: var(--color-gold-border);
+  background-color: var(--color-gold-soft);
+  color: var(--color-gold-ink);
+}
+
+.studio-tag--success {
+  border-color: var(--color-success-border);
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.studio-banner__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.studio-banner__quote {
+  font-family: var(--font-highlight);
+  font-size: var(--text-20);
+  line-height: 1.6;
+  color: var(--color-text);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-gold-soft);
+  border: 1px solid var(--color-gold-border);
+}
+
+/* Direct Answer Accordion Bar */
+.direct-answer-box {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  margin-bottom: var(--space-5);
+}
+
+.direct-answer-box__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border: 0;
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: var(--text-15);
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.direct-answer-box__body {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.direct-answer-box__text {
+  font-size: var(--text-15);
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.formula-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.formula-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-gold-border);
+  background-color: var(--color-textbook-bg);
+  color: var(--color-text);
+  font-size: var(--text-14);
+}
+
+.formula-pill__label {
+  font-weight: 700;
+  color: var(--color-gold-ink);
+}
+
+.checklist-ul {
+  padding-left: 1.25em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-14);
+  color: var(--color-text-2);
+  line-height: 1.65;
+}
+
+/* 2-Column Studio Grid: Main Slide/Notes/Practice + Sticky 答题卡 Rail */
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.studio-stage {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* 1. PPT Slide Viewer Band */
+.slide-viewer {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-sheet);
+}
+
+.slide-viewer__head {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.slide-viewer__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  font-size: var(--text-13);
+  color: var(--color-text-2);
+}
+
+.slide-viewer__frame {
+  background-color: var(--color-slide-bg);
+  padding: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+}
+
+.slide-viewer__img {
+  width: 100%;
+  max-height: 620px;
+  object-fit: contain;
+  border: 1px solid var(--color-border);
+}
+
+.slide-viewer__foot {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* 2. Deep Per-Slide Annotation Band */
+.annotation-band {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.annotation-band__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.annotation-band__title {
+  font-size: var(--text-20);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.annotation-band__sub {
+  font-size: var(--text-13);
+  color: var(--color-text-3);
+  font-weight: 600;
+}
+
+.annotation-outline-link {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-textbook-bg);
+  border: 1px solid var(--color-gold-border);
+  font-size: var(--text-15);
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+.annotation-outline-link__label {
+  font-family: var(--font-highlight);
+  font-weight: 700;
+  color: var(--color-gold-ink);
+  margin-right: var(--space-2);
+}
+
+.annotation-points {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.annotation-point {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  font-size: var(--text-15);
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.annotation-point__num {
+  width: 24px;
+  height: 24px;
+  margin-top: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: var(--text-13);
+  font-weight: 700;
+}
+
+.annotation-tip {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface-2);
+  font-size: var(--text-14);
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+.annotation-tip__label {
+  font-weight: 700;
+  color: var(--color-red-emphasis);
+  margin-right: var(--space-2);
+}
+
+/* 3. Embedded Practice Questions Band */
+.practice-band {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.practice-band__head {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.practice-band__title {
+  font-size: var(--text-18);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.practice-item {
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.practice-item + .practice-item {
+  border-top: 2px solid var(--color-border);
+}
+
+.practice-item__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.practice-stem {
+  font-size: var(--text-15);
+  line-height: 1.85;
+  color: var(--color-text);
+}
+
+.practice-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.practice-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-14);
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.practice-opt:hover {
+  background-color: var(--color-surface-2);
+}
+
+.practice-opt:active {
+  transform: translateY(1px);
+}
+
+.practice-opt--selected {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.practice-opt--correct {
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+}
+
+.practice-opt--wrong {
+  border-color: var(--color-error);
+  background-color: var(--color-error-soft);
+}
+
+.practice-opt__key {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-strong);
+  font-size: var(--text-13);
+  font-weight: 700;
+}
+
+.practice-scratchpad {
+  width: 100%;
+  min-height: 76px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  font-size: var(--text-14);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.practice-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.practice-answer-panel {
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.practice-answer-body {
+  font-size: var(--text-15);
+  line-height: 1.85;
+  color: var(--color-text);
+}
+
+.anchor-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.anchor-folio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  border: 1px solid var(--color-textbook-border);
+  background-color: var(--color-textbook-bg);
+  color: var(--color-text);
+}
+
+.anchor-folio__left {
+  padding: var(--space-3) var(--space-4);
+  border-right: 1px solid var(--color-textbook-border);
+  font-size: var(--text-14);
+  line-height: 1.75;
+}
+
+.anchor-folio__right {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-14);
+  line-height: 1.7;
+  color: var(--color-text-2);
+}
+
+.anchor-folio__src {
+  font-size: var(--text-13);
+  color: var(--color-text-3);
+  margin-top: var(--space-2);
+}
+
+.anchor-mark {
+  background-color: var(--color-textbook-mark);
+  border-bottom: 2px solid var(--color-gold);
+  font-family: var(--font-highlight);
+  padding: 0 var(--space-1);
+}
+
+/* =====================================================================
+ * Sticky Right Rail: PPT 导航答题卡 ("打地卡")
+ * ===================================================================== */
+.card-rail {
+  position: sticky;
+  top: 70px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.card-rail__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.card-rail__title {
+  font-size: var(--text-16);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.card-rail__progress {
+  font-size: var(--text-13);
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+
+.card-rail__bar {
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-surface-3);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.card-rail__bar-fill {
+  height: 100%;
+  background-color: var(--color-success);
+  transform-origin: left center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.card-cell {
+  height: 36px;
+  border: 1px solid var(--color-border-strong);
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: var(--text-14);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.card-cell:hover {
+  background-color: var(--color-surface-2);
+}
+
+.card-cell:active {
+  transform: translateY(1px);
+}
+
+.card-cell--done {
+  background-color: var(--color-success-soft);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.card-cell--active {
+  border-width: 2px;
+  border-color: var(--color-accent);
+  background-color: var(--color-gold-soft);
+  color: var(--color-text);
+}
+
+.card-cell--active.card-cell--done {
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.card-rail__list {
+  max-height: 290px;
+  overflow-y: auto;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.card-list-btn {
+  width: 100%;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.card-list-btn:hover {
+  background-color: var(--color-surface-2);
+}
+
+.card-list-btn--active {
+  background: transparent;
+  border-color: var(--color-gold);
+}
+
+.card-list-btn__top {
+  font-size: var(--text-13);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.35;
+}
+
+.card-list-btn__sub {
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+
+.card-rail__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+/* =====================================================================
+ * Rich Markdown & Math Elements
+ * ===================================================================== */
+.rm-block p + p,
+.rm-block p + ul,
+.rm-block ul + p,
+.rm-block p + ol,
+.rm-block ol + p {
+  margin-top: var(--space-3);
+}
+
+.rm-block ul,
+.rm-block ol {
+  padding-left: 1.4em;
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.rm-block li + li {
+  margin-top: var(--space-1);
+}
+
+.rm-display-math {
+  overflow-x: auto;
+  padding: var(--space-2) 0;
+  margin: var(--space-2) 0;
+}
+
+.rm-img-wrap {
+  margin: var(--space-3) 0;
+  padding: var(--space-3);
+  background-color: var(--color-slide-bg);
+  border: 1px solid var(--color-border);
+  display: inline-block;
+  max-width: 100%;
+  cursor: zoom-in;
+}
+
+.rm-img {
+  max-height: 360px;
+  width: auto;
+  max-width: 100%;
+}
+
+.rm-table-wrap {
+  overflow-x: auto;
+  margin: var(--space-3) 0;
+}
+
+.rm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-14);
+}
+
+.rm-table th,
+.rm-table td {
+  border: 1px solid var(--color-border-strong);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+}
+
+.rm-table th {
+  background-color: var(--color-surface-2);
+  font-weight: 700;
+}
+
+/* =====================================================================
+ * Fullscreen Image Zoom Lightbox
+ * ===================================================================== */
+.lightbox-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background-color: var(--color-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.lightbox-dialog {
+  max-width: 96vw;
+  max-height: 94vh;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-dialog__head {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-14);
+  font-weight: 700;
+}
+
+.lightbox-dialog__body {
+  padding: var(--space-3);
+  background-color: var(--color-slide-bg);
+  overflow: auto;
+}
+
+.lightbox-dialog__img {
+  max-width: 90vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+}
+
+/* Loading & Footer */
+.sprint-loading {
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+  font-size: var(--text-16);
+  color: var(--color-text-2);
+}
+
+.sprint-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-4) var(--gutter);
+  text-align: center;
+  font-size: var(--text-13);
+  color: var(--color-text-3);
+}
+
+/* =====================================================================
+ * Responsive Breakpoints
+ * ===================================================================== */
+@media (max-width: 1040px) {
+  .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card-rail {
+    position: static;
+  }
+  .card-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .anchor-folio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .anchor-folio__left {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-textbook-border);
+  }
+}
+
+@media (max-width: 720px) {
+  .outline-hero,
+  .outline-sheet {
+    padding: var(--space-5);
+  }
+  .outline-hero__h1 {
+    font-size: var(--text-24);
+  }
+  .practice-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

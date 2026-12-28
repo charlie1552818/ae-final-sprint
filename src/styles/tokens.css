@@ -1,0 +1,183 @@
+/* Hallmark · v2.0.0 · shape: long-document-workbench · theme: archival-paper-ink (by request) · genre: editorial */
+/* Hallmark · critique: warm archival paper & charcoal ink sheet presenting the 2025 Analog Electronics review outline verbatim with direct slide-card & answer-card navigation */
+
+@font-face {
+  font-family: "PingFang Apple";
+  src:
+    local("PingFang SC Regular"),
+    local("PingFang SC"),
+    local(".PingFang SC Regular"),
+    url("../assets/fonts/pingfang-sc-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PingFang Apple";
+  src:
+    local("PingFang SC Medium"),
+    local(".PingFang SC Medium"),
+    url("../assets/fonts/pingfang-sc-medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PingFang Apple";
+  src:
+    local("PingFang SC Semibold"),
+    local("PingFang SC Bold"),
+    local(".PingFang SC Semibold"),
+    url("../assets/fonts/pingfang-sc-semibold.woff") format("woff");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JiangxiZhuokai";
+  src:
+    local("江西拙楷"),
+    local("江西拙楷2.0"),
+    url("../assets/fonts/jiangxizhuokai-subset.woff") format("woff");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: "PingFang Apple", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", sans-serif;
+  --font-highlight: "JiangxiZhuokai", "江西拙楷", "STKaiti", "KaiTi", serif;
+
+  --text-13: 0.8125rem;
+  --text-14: 0.875rem;
+  --text-15: 0.9375rem;
+  --text-16: 1rem;
+  --text-18: 1.125rem;
+  --text-20: 1.25rem;
+  --text-24: 1.5rem;
+  --text-30: 1.875rem;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Archival Paper & Ink Palette — Light */
+  --color-canvas: #ECE4D2;
+  --color-surface: #FAF6EC;
+  --color-surface-2: #E6DEC9;
+  --color-surface-3: #DBD1BA;
+  --color-surface-translucent: rgba(250, 246, 236, 0.96);
+  --color-border: #CFC3AD;
+  --color-border-strong: #9B8E78;
+
+  --color-text: #1B1A17;
+  --color-text-2: #444038;
+  --color-text-3: #5D574C;
+
+  --color-accent: #1B1A17;
+  --color-accent-hover: #33302A;
+  --color-on-accent: #FAF6EC;
+  --color-accent-ink: #FAF6EC;
+  --color-accent-soft: rgba(27, 26, 23, 0.08);
+
+  /* Gold-Orange Study Highlight & Teacher Red Emphasis */
+  --color-gold: #D97706;
+  --color-gold-bright: #F59E0B;
+  --color-gold-ink: #78350F;
+  --color-gold-soft: rgba(245, 158, 11, 0.17);
+  --color-gold-soft-hover: rgba(245, 158, 11, 0.30);
+  --color-gold-border: rgba(217, 119, 6, 0.50);
+  --color-textbook-bg: #FBF4E3;
+  --color-textbook-border: #DEC89B;
+  --color-textbook-mark: rgba(245, 158, 11, 0.34);
+
+  --color-red-emphasis: #B52A1C;
+  --color-error: #A83324;
+  --color-error-soft: rgba(168, 51, 36, 0.10);
+  --color-error-border: rgba(168, 51, 36, 0.36);
+
+  --color-success: #1F6B45;
+  --color-success-soft: rgba(31, 107, 69, 0.12);
+  --color-success-border: rgba(31, 107, 69, 0.42);
+
+  --color-slide-bg: #FCF9F2;
+  --color-scrim: rgba(20, 19, 17, 0.78);
+  --color-focus: #D97706;
+
+  /* Shadows & Geometry (strict 0px square archival edges) */
+  --shadow-xs: 0 1px 2px rgba(27, 26, 23, 0.06);
+  --shadow-sm: 0 2px 5px rgba(27, 26, 23, 0.08);
+  --shadow-sheet: 0 4px 16px rgba(27, 26, 23, 0.10), 0 1px 3px rgba(27, 26, 23, 0.06);
+  --shadow-lg: 0 18px 42px rgba(27, 26, 23, 0.24);
+
+  /* Layout */
+  --container: 1240px;
+  --sheet-max: 900px;
+  --gutter: 20px;
+  --topbar-height: 54px;
+  --dur-fast: 120ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-canvas: #141311;
+  --color-surface: #1C1A17;
+  --color-surface-2: #24211D;
+  --color-surface-3: #2E2A24;
+  --color-surface-translucent: rgba(28, 26, 23, 0.95);
+  --color-border: #38332B;
+  --color-border-strong: #574F43;
+
+  --color-text: #F2EDE2;
+  --color-text-2: #CBC3B4;
+  --color-text-3: #A59D8E;
+
+  --color-accent: #F0EAE0;
+  --color-accent-hover: #DDD6C6;
+  --color-on-accent: #141311;
+  --color-accent-ink: #141311;
+  --color-accent-soft: rgba(240, 234, 224, 0.11);
+
+  --color-gold: #F59E0B;
+  --color-gold-bright: #FBBF24;
+  --color-gold-ink: #FCD34D;
+  --color-gold-soft: rgba(245, 158, 11, 0.18);
+  --color-gold-soft-hover: rgba(245, 158, 11, 0.32);
+  --color-gold-border: rgba(245, 158, 11, 0.55);
+  --color-textbook-bg: #272116;
+  --color-textbook-border: #55472D;
+  --color-textbook-mark: rgba(245, 158, 11, 0.36);
+
+  --color-red-emphasis: #F07A6E;
+  --color-error: #E3887B;
+  --color-error-soft: rgba(227, 136, 123, 0.13);
+  --color-error-border: rgba(227, 136, 123, 0.36);
+
+  --color-success: #6EC494;
+  --color-success-soft: rgba(110, 196, 148, 0.14);
+  --color-success-border: rgba(110, 196, 148, 0.42);
+
+  --color-slide-bg: #FAF6EC;
+  --color-scrim: rgba(8, 7, 6, 0.84);
+  --color-focus: #F59E0B;
+
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.36);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.44);
+  --shadow-sheet: 0 4px 18px rgba(0, 0, 0, 0.52);
+  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.72);
+}

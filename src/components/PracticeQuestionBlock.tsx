@@ -1,0 +1,212 @@
+import { useState } from 'react';
+import { BookMarked, CheckCircle2, ChevronDown, ChevronUp, XCircle } from 'lucide-react';
+import type { PracticeQuestion, SprintProgressState } from '../types';
+import { HighlightedTextbookText, RichInline, RichMarkdown } from './RichMath';
+
+interface PracticeQuestionBlockProps {
+  questions: PracticeQuestion[];
+  progress: SprintProgressState;
+  onSelectOption: (qid: string, optKey: string, isMulti: boolean) => void;
+  onSubmitQuestion: (qid: string) => void;
+  onUpdateScratch: (qid: string, text: string) => void;
+  onZoomImage: (src: string, alt: string) => void;
+}
+
+const CAT_LABEL: Record<string, string> = {
+  gdut_real: '广工历年真题',
+  teacher_focus: '老师强调重点',
+  mock_paper: '期末真题与汇总',
+  ch5_sprint: '负反馈高分专项',
+  textbook: '教材课后习题',
+  ppt: '雨课堂与课件例题',
+  rain_hw: '雨课堂作业原题',
+  chapter_drill: '章节强化题',
+  uni_mock: '大学期末模拟卷',
+};
+
+export function PracticeQuestionBlock({
+  questions,
+  progress,
+  onSelectOption,
+  onSubmitQuestion,
+  onUpdateScratch,
+  onZoomImage,
+}: PracticeQuestionBlockProps) {
+  const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>({});
+
+  if (questions.length === 0) return null;
+
+  return (
+    <section className="practice-band" aria-label="配套精选真题与习题">
+      <header className="practice-band__head">
+        <h3 className="practice-band__title">配套精选练习题</h3>
+        <span className="studio-tag">共 {questions.length} 道重点题</span>
+      </header>
+
+      {questions.map((q, idx) => {
+        const hasOptions = q.options && q.options.length > 0;
+        const isMulti = q.type === '多选题';
+        const sel = progress.selectedOptions[q.id] ?? [];
+        const submitted = Boolean(progress.submittedQuestions[q.id]);
+        const answerOpen = Boolean(openAnswers[q.id]) || submitted;
+        const correctKeys = q.answerKeys ?? [];
+        const isCorrect =
+          submitted &&
+          correctKeys.length > 0 &&
+          sel.length === correctKeys.length &&
+          sel.every((k) => correctKeys.includes(k));
+        const catText = CAT_LABEL[q.paperCategory] ?? '精选习题';
+
+        return (
+          <div key={q.id} className="practice-item">
+            <div className="practice-item__meta">
+              <span className="studio-tag studio-tag--gold">精选 {idx + 1}</span>
+              <span className="studio-tag">{catText}</span>
+              <span className="studio-tag">{q.type}</span>
+              {q.score && <span className="studio-tag">{q.score}</span>}
+              <span style={{ fontSize: 'var(--text-13)', color: 'var(--color-text-3)' }}>
+                {q.sourceLabel || q.paperTitle}
+              </span>
+            </div>
+
+            <div className="practice-stem">
+              <RichMarkdown markdown={q.stemMarkdown} onZoomImage={onZoomImage} />
+            </div>
+
+            {hasOptions ? (
+              <div className="practice-options" role="group" aria-label="题目选项">
+                {q.options.map((opt) => {
+                  const picked = sel.includes(opt.key);
+                  const isAns = correctKeys.includes(opt.key);
+                  let cls = 'practice-opt';
+                  if (answerOpen) {
+                    if (isAns) cls += ' practice-opt--correct';
+                    else if (picked && !isAns) cls += ' practice-opt--wrong';
+                  } else if (picked) {
+                    cls += ' practice-opt--selected';
+                  }
+                  return (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      className={cls}
+                      aria-pressed={picked}
+                      onClick={() => onSelectOption(q.id, opt.key, isMulti)}
+                    >
+                      <span className="practice-opt__key">{opt.key}</span>
+                      <span>
+                        <RichInline text={opt.text} />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <textarea
+                className="practice-scratchpad"
+                placeholder="在此写下解题思路、公式或计算结果，完成后点击下方按钮核对标准答案与解析..."
+                value={progress.scratchNotes[q.id] ?? ''}
+                onChange={(e) => onUpdateScratch(q.id, e.target.value)}
+                aria-label="作答草稿区"
+              />
+            )}
+
+            <div className="practice-actions">
+              {hasOptions && !submitted && (
+                <button
+                  type="button"
+                  className="s-btn s-btn--primary s-btn--sm"
+                  disabled={sel.length === 0}
+                  onClick={() => {
+                    onSubmitQuestion(q.id);
+                    setOpenAnswers((prev) => ({ ...prev, [q.id]: true }));
+                  }}
+                >
+                  提交并判分
+                </button>
+              )}
+
+              <button
+                type="button"
+                className="s-btn s-btn--sm"
+                onClick={() =>
+                  setOpenAnswers((prev) => ({ ...prev, [q.id]: !answerOpen }))
+                }
+              >
+                {answerOpen ? (
+                  <>
+                    <ChevronUp size={14} aria-hidden="true" />
+                    <span>收起答案与解析</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown size={14} aria-hidden="true" />
+                    <span>查看标准答案与解析</span>
+                  </>
+                )}
+              </button>
+
+              {submitted && hasOptions && (
+                <span className={isCorrect ? 'studio-tag studio-tag--success' : 'studio-tag'}>
+                  {isCorrect ? (
+                    <>
+                      <CheckCircle2 size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} aria-hidden="true" />
+                      回答正确
+                    </>
+                  ) : (
+                    <>
+                      <XCircle size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} aria-hidden="true" />
+                      参考答案：{correctKeys.join('')}
+                    </>
+                  )}
+                </span>
+              )}
+            </div>
+
+            {answerOpen && (
+              <div className="practice-answer-panel">
+                <div className="practice-answer-body">
+                  <RichMarkdown markdown={q.answerMarkdown} onZoomImage={onZoomImage} />
+                </div>
+
+                {q.anchors && q.anchors.length > 0 && (
+                  <div className="anchor-list">
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontSize: 'var(--text-14)',
+                        fontWeight: 700,
+                        color: 'var(--color-gold-ink)',
+                      }}
+                    >
+                      <BookMarked size={15} aria-hidden="true" />
+                      <span>对应教材原文高亮与书旁批注</span>
+                    </div>
+                    {q.anchors.map((anc, aIdx) => (
+                      <div key={`${anc.corpusId}-${aIdx}`} className="anchor-folio">
+                        <div className="anchor-folio__left">
+                          <HighlightedTextbookText
+                            fullText={anc.fullText}
+                            highlight={anc.highlight}
+                          />
+                          <div className="anchor-folio__src">
+                            {anc.page} {anc.section}
+                          </div>
+                        </div>
+                        <div className="anchor-folio__right">
+                          <RichInline text={anc.marginNote} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </section>
+  );
+}
