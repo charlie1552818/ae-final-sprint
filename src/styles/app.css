@@ -284,6 +284,48 @@
   font-weight: 600;
 }
 
+.outline-hero__exam-strip {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.outline-hero__exam-label {
+  font-size: var(--text-13);
+  font-weight: 700;
+  color: var(--color-red-emphasis);
+}
+
+.outline-hero__exam-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.outline-exam-chip {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: var(--text-13);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.outline-exam-chip:hover {
+  border-color: var(--color-gold-ink);
+  color: var(--color-gold-ink);
+}
+
+.outline-exam-chip:focus-visible {
+  outline: 2px solid var(--color-gold-ink);
+  outline-offset: 2px;
+}
+
 /* Verbatim Document Sheet */
 .outline-sheet {
   background-color: var(--color-surface);
@@ -1173,6 +1215,367 @@
   padding: var(--space-3);
 }
 
+.lightbox-dialog__labwrap {
+  width: min(1060px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.lightbox-dialog__svgsub {
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-diagram-bg);
+  padding: var(--space-3);
+}
+
+.practice-item__shot {
+  margin-left: auto;
+}
+
+.fdiag-panel__tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fdiag-panel__subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  padding: var(--space-2) var(--space-4);
+  flex-wrap: wrap;
+}
+
+.fdiag-panel__subbar .fdiag-panel__caption {
+  padding: 0;
+  border-top: 0;
+  background-color: transparent;
+}
+
+/* =====================================================================
+ * Apache ECharts + RK4/Newton-Raphson Interactive Laboratory Shell
+ * ===================================================================== */
+.alab {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.alab__toolbar {
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.alab__toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.alab__badge {
+  padding: 2px var(--space-2);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: var(--text-13);
+  font-weight: 700;
+}
+
+.alab__title {
+  font-size: var(--text-14);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.alab__toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.alab__presets {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.alab__preset {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: var(--text-13);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.alab__preset:hover {
+  background-color: var(--color-gold-soft);
+  border-color: var(--color-gold-border);
+}
+
+.alab__preset:active {
+  transform: translateY(1px);
+}
+
+.alab__preset--active {
+  background-color: var(--color-gold-soft);
+  border-color: var(--color-gold);
+  color: var(--color-gold-ink);
+}
+
+.alab__screen {
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-diagram-bg);
+  color: var(--color-text);
+}
+
+.alab__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-14);
+  color: var(--color-text-2);
+}
+
+.alab__status {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: var(--text-13);
+  line-height: 1.65;
+}
+
+.lab-eq-panel {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-textbook-bg);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  overflow-x: auto;
+}
+
+.lab-eq-panel__tag {
+  flex-shrink: 0;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-gold-border);
+  background-color: var(--color-gold-soft);
+  color: var(--color-gold-ink);
+  font-size: var(--text-13);
+  font-weight: 700;
+}
+
+.lab-eq-panel__math {
+  font-size: var(--text-14);
+  color: var(--color-text);
+}
+
+.alab__meters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.alab__meter {
+  padding: var(--space-2) var(--space-3);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alab__meter:last-child {
+  border-right: 0;
+}
+
+.alab__meter-label {
+  font-size: var(--text-13);
+  color: var(--color-text-3);
+}
+
+.alab__meter-val {
+  font-size: var(--text-14);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.alab__meter--gold .alab__meter-val {
+  color: var(--color-gold-ink);
+}
+
+.alab__meter--green .alab__meter-val {
+  color: var(--color-success);
+}
+
+.alab__meter--red .alab__meter-val {
+  color: var(--color-red-emphasis);
+}
+
+.alab__meter--blue .alab__meter-val {
+  color: var(--color-text);
+}
+
+.alab__sliders {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-3);
+}
+
+.alab__slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-13);
+}
+
+.alab__slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--color-text-2);
+}
+
+.alab__slider-head strong {
+  color: var(--color-gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.alab__slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-gold);
+  cursor: pointer;
+}
+
+.alab__quiz {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-gold-border);
+  background-color: var(--color-textbook-bg);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.alab__quiz-q {
+  font-size: var(--text-14);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.alab__quiz-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.alab__quiz-btn {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: var(--text-13);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.alab__quiz-btn:hover {
+  background-color: var(--color-surface-2);
+}
+
+.alab__quiz-btn:active {
+  transform: translateY(1px);
+}
+
+.alab__quiz-btn--ok {
+  border-color: var(--color-success);
+  background-color: transparent;
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.alab__quiz-btn--bad {
+  border-color: var(--color-error);
+  background-color: transparent;
+  color: var(--color-error);
+}
+
+.alab__quiz-fb {
+  font-size: var(--text-13);
+  line-height: 1.65;
+  color: var(--color-text-2);
+}
+
+.alab__takeaway {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.alab__takeaway-input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-diagram-bg);
+  color: var(--color-text);
+  font-size: var(--text-13);
+}
+
+.qpref__stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.qpref__top-row {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-textbook-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.qpref__visual-stage {
+  background-color: var(--color-diagram-bg);
+  color: var(--color-text);
+}
+
+.qpref__schematic-box {
+  padding: var(--space-3);
+  background-color: var(--color-diagram-bg);
+  color: var(--color-text);
+  cursor: zoom-in;
+}
+
 /* =====================================================================
  * Utility Helpers
  * ===================================================================== */
@@ -1591,6 +1994,12 @@
   }
   .fdiag-legend {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .qpref__top-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .alab__meters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

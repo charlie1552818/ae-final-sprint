@@ -1,9 +1,19 @@
-import { BookMarked, CheckCircle2, ChevronDown, ChevronUp, XCircle } from 'lucide-react';
+import { useRef, useState } from 'react';
+import {
+  BookMarked,
+  Camera,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  XCircle,
+} from 'lucide-react';
 import {
   resolvePracticeQuestionVisual,
   type DiagramPlateId,
 } from '../data/formulaDiagramMeta';
 import type { OutlineTarget, PracticeQuestion, SprintProgressState } from '../types';
+import { captureQuestionToClipboard } from '../utils/questionScreenshot';
 import { QuestionPreFormulaStrip } from './FormulaQuantityDiagram';
 import { HighlightedTextbookText, RichInline, RichMarkdown } from './RichMath';
 
@@ -21,6 +31,7 @@ interface PracticeQuestionBlockProps {
 
 const CAT_LABEL: Record<string, string> = {
   gdut_real: '广工历年真题',
+  probable_exam: '重点预测卷 (24-25A)',
   teacher_focus: '老师强调重点',
   mock_paper: '期末真题与汇总',
   ch5_sprint: '负反馈高分专项',
@@ -42,7 +53,44 @@ export function PracticeQuestionBlock({
   onZoomImage,
   onZoomDiagram,
 }: PracticeQuestionBlockProps) {
+  const [shotStatus, setShotStatus] = useState<Record<string, 'idle' | 'busy' | 'done'>>({});
+  const itemRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
   if (questions.length === 0) return null;
+
+  const handleScreenshot = (q: PracticeQuestion, idx: number, shiftKey: boolean) => {
+    const el = itemRefs.current[q.id];
+    if (!el) return;
+    const hasOptions = q.options && q.options.length > 0;
+    const sel = progress.selectedOptions[q.id] ?? [];
+    const draft = progress.scratchNotes[q.id] ?? '';
+    const summary = hasOptions
+      ? sel.length > 0
+        ? `已选 ${[...sel].sort().join('、')}`
+        : '尚未选择选项'
+      : draft.trim()
+        ? '见上方手写草稿'
+        : '尚未填写草稿';
+
+    setShotStatus((prev) => ({ ...prev, [q.id]: 'busy' }));
+    void captureQuestionToClipboard({
+      element: el,
+      headerMeta: `${target.chapterHeading} · ${target.id} · 精选第 ${idx + 1} 题 · ${q.sourceLabel || q.paperTitle}`,
+      fileName: `模电_${q.id}_题目与作答`,
+      userAnswerSummary: summary,
+      userDraftText: hasOptions ? undefined : draft,
+      forceDownload: shiftKey,
+    })
+      .then(() => {
+        setShotStatus((prev) => ({ ...prev, [q.id]: 'done' }));
+        window.setTimeout(() => {
+          setShotStatus((prev) => ({ ...prev, [q.id]: 'idle' }));
+        }, 2200);
+      })
+      .catch(() => {
+        setShotStatus((prev) => ({ ...prev, [q.id]: 'idle' }));
+      });
+  };
 
   return (
     <section className="practice-band" aria-label="配套精选真题与习题">
@@ -65,9 +113,17 @@ export function PracticeQuestionBlock({
           sel.every((k) => correctKeys.includes(k));
         const catText = CAT_LABEL[q.paperCategory] ?? '精选习题';
         const formulaVisual = resolvePracticeQuestionVisual(q, target);
+        const stShot = shotStatus[q.id] ?? 'idle';
 
         return (
-          <div key={q.id} id={`practice-${q.id}`} className="practice-item">
+          <div
+            key={q.id}
+            id={`practice-${q.id}`}
+            ref={(node) => {
+              itemRefs.current[q.id] = node;
+            }}
+            className="practice-item"
+          >
             <div className="practice-item__meta">
               <span className="studio-tag studio-tag--gold">精选 {idx + 1}</span>
               <span className="studio-tag">{catText}</span>
@@ -76,9 +132,19 @@ export function PracticeQuestionBlock({
               <span className="practice-item__source">
                 {q.sourceLabel || q.paperTitle}
               </span>
+              <button
+                type="button"
+                className="s-btn s-btn--sm practice-item__shot"
+                disabled={stShot === 'busy'}
+                onClick={(e) => handleScreenshot(q, idx, e.shiftKey)}
+                title="复制题目、电路图与你的作答为高清图片（不含解析）；按住 Shift 点击直接下载 PNG"
+              >
+                {stShot === 'done' ? <Check size={12} aria-hidden="true" /> : <Camera size={12} aria-hidden="true" />}
+                <span>{stShot === 'done' ? '已复制图片' : stShot === 'busy' ? '截图中...' : '截图题目与作答'}</span>
+              </button>
             </div>
 
-            {/* Pre-question Review Formula + Physical-Quantity Diagram */}
+            {/* Pre-question Review Formula + Live Interactive Visualization */}
             <QuestionPreFormulaStrip
               spec={formulaVisual.spec}
               formulas={formulaVisual.formulas}

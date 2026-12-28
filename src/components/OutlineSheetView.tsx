@@ -53,12 +53,29 @@ function renderVerbatimText(text: string, red?: boolean, redSubstrings?: string[
   return out;
 }
 
+interface ProbableExamShortcut {
+  qid: string;
+  targetId: string;
+  label: string;
+}
+
+const PROBABLE_EXAM_SHORTCUTS: ProbableExamShortcut[] = [
+  { qid: 'AE-P67-Q01', targetId: 'T04', label: '第 1 题 共射压控增益 15分' },
+  { qid: 'AE-P67-Q02', targetId: 'T05', label: '第 2 题 最大不失真电压 15分' },
+  { qid: 'AE-P67-Q03', targetId: 'Q33', label: '第 3 题 电压并联负反馈 15分' },
+  { qid: 'AE-P67-Q04', targetId: 'Q41', label: '第 4 题 反相滞回比较器 15分' },
+  { qid: 'AE-P67-Q05', targetId: 'T11', label: '第 5 题 两级运放减法 13分' },
+  { qid: 'AE-P67-Q06', targetId: 'T01', label: '第 6 题 理想二极管判态 12分' },
+  { qid: 'AE-P67-Q07', targetId: 'T08', label: '第 7 题 长尾差分放大 15分' },
+];
+
 export function OutlineSheetView({
   dataset,
   progress,
   onSelectTarget,
 }: OutlineSheetViewProps) {
   const { outline, targets, meta } = dataset;
+  const hasProbableExam = Boolean(dataset.questions?.['AE-P67-Q01']);
 
   const isTargetDone = (tid: string): boolean => {
     if (progress.masteredTargets[tid]) return true;
@@ -175,6 +192,26 @@ export function OutlineSheetView({
             <span className="outline-count-tag">{meta.totalPracticeQuestions} 道精选真题</span>
           </div>
         </div>
+
+        {hasProbableExam && (
+          <div className="outline-hero__exam-strip" aria-label="广工 2024 至 2025 学年第 1 学期期末 A 卷直达">
+            <span className="outline-hero__exam-label">
+              广工 2024—2025(1) 期末 A 卷 7 大题直达
+            </span>
+            <div className="outline-hero__exam-links">
+              {PROBABLE_EXAM_SHORTCUTS.map((item) => (
+                <button
+                  key={item.qid}
+                  type="button"
+                  className="outline-exam-chip"
+                  onClick={() => onSelectTarget(item.targetId, 0)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Verbatim 6-Page Outline Document */}

@@ -14,6 +14,9 @@ export default defineConfig({
           if (id.includes('node_modules/katex')) {
             return 'katex-vendor';
           }
+          if (id.includes('node_modules/echarts') || id.includes('node_modules/zrender')) {
+            return 'echarts-vendor';
+          }
           return undefined;
         },
       },

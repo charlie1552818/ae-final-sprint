@@ -161,7 +161,7 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
       { symbol: '$U_I$', meaning: '左侧直流输入电压源' },
       { symbol: '$R,\\,I_R$', meaning: '串联限流电阻及其电流 $I_R = (U_I - U_Z) / R$' },
       { symbol: '$R_L,\\,I_L$', meaning: '并联负载电阻及其电流 $I_L = U_Z / R_L$' },
-      { symbol: '$I_Z = I_R - I_L$', meaning: '节点 KCL 决定的稳压管支路电流，小于 $I_{Z\\min}$ 时截止分压' },
+      { symbol: '$I_Z = I_R - I_L$', meaning: '节点基尔霍夫电流定律决定的稳压管支路电流，小于 $I_{Z\\min}$ 时截止分压' },
     ],
   },
   T02: {
@@ -177,7 +177,7 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
   },
   Q11: {
     plateId: 'bjt_ccs_amplify',
-    title: 'BJT 放大区电流控制电流源 CCCS 等效模型图',
+    title: '双极型三极管放大区电流控制电流源等效模型图',
     caption: '基极小电流 $i_B$ 控制集电极大电流 $i_C = \\beta i_B$，发射极汇聚两支路总电流 $i_E$',
     quantities: [
       { symbol: '$i_B$', meaning: '输入端基极控制电流' },
@@ -199,7 +199,7 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
   },
   Q13: {
     plateId: 'bjt_out_regions',
-    title: 'BJT 输出特性曲线四区分布与安全工作区图',
+    title: '双极型三极管输出特性曲线四区分布与安全工作区图',
     caption: '左侧竖直窄带为饱和区，底部为截止区，中部近似水平族线为放大区，虚线包络为最大安全极限',
     quantities: [
       { symbol: '$i_C,\\,u_{CE}$', meaning: '纵轴为集电极电流，横轴为集射极电压' },
@@ -224,7 +224,7 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
     title: 'NPN 与 PNP 三极电位关系与三区速判图',
     caption: '比较 $u_B$ 与 $u_E$ 判发射结，比较 $u_B$ 与 $u_C$ 判集电结，饱和时基极电位处于最高端或最低端',
     quantities: [
-      { symbol: '$u_B,\\,u_C,\\,u_E$', meaning: 'BJT 基极、集电极、发射极对地静态电位' },
+      { symbol: '$u_B,\\,u_C,\\,u_E$', meaning: '双极型三极管基极、集电极、发射极对地静态电位' },
       { symbol: 'NPN 饱和', meaning: '$u_B > u_E$ 且 $u_B > u_C$，两结同时正偏' },
       { symbol: 'PNP 饱和', meaning: '$u_E > u_B$ 且 $u_C > u_B$，基极电位最低' },
       { symbol: '截止特征', meaning: '发射结反偏或零偏，$i_B \\approx 0$ 且 $i_C \\approx 0$' },
@@ -243,12 +243,12 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
   },
   T03: {
     plateId: 'bjt_three_configs',
-    title: '共射 CE、共集 CC 与共基 CB 三种基本组态端口对照图',
+    title: '共射极、共集电极与共基极三种基本组态端口对照图',
     caption: '看输入端与输出端各接哪一极，剩余交流接地电极即为公共端，直接对应三组动态指标公式',
     quantities: [
-      { symbol: '共射 CE', meaning: '基极输入、集电极输出，$\\dot{A}_u$ 反相且幅值大，$R_L\' = R_c \\parallel R_L$' },
-      { symbol: '共集 CC', meaning: '基极输入、发射极输出，$\\dot{A}_u \\approx +1$，$R_i$ 高而 $R_o$ 极低' },
-      { symbol: '共基 CB', meaning: '发射极输入、集电极输出，$\\dot{A}_u$ 同相，$R_i$ 极低而高频响应好' },
+      { symbol: '共射极', meaning: '基极输入、集电极输出，$\\dot{A}_u$ 反相且幅值大，$R_L\' = R_c \\parallel R_L$' },
+      { symbol: '共集电极', meaning: '基极输入、发射极输出，$\\dot{A}_u \\approx +1$，$R_i$ 高而 $R_o$ 极低' },
+      { symbol: '共基极', meaning: '发射极输入、集电极输出，$\\dot{A}_u$ 同相，$R_i$ 极低而高频响应好' },
       { symbol: '$R_e$', meaning: '共射无旁路电容时串入发射极，使输入电阻增大 $(1+\\beta)R_e$' },
     ],
   },
@@ -265,7 +265,7 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
   },
   Q17: {
     plateId: 'bjt_h_param',
-    title: '含信号源内阻与负载的 BJT H 参数微变等效电路图',
+    title: '含信号源内阻与负载的双极型三极管 H 参数微变等效电路图',
     caption: '直流电源与大电容交流短路，明确标出信号源分压端口 $R_i$、受控源 $\\beta \\dot{I}_b$ 与输出端口 $R_o$',
     quantities: [
       { symbol: '$r_{be}$', meaning: '基射间小信号等效电阻，由 $r_{bb\'}$ 与 $(1+\\beta)\\frac{26\\,\\mathrm{mV}}{I_{EQ}}$ 组成' },
@@ -287,10 +287,10 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
   },
   T06: {
     plateId: 'fet_three_types',
-    title: 'JFET、增强型 E-MOS 与耗尽型 D-MOS 符号及恒流区偏置图',
-    caption: '增强型 MOSFET 沟道为三段独立虚线，结合共源、共漏组态直接对应恒流区电压条件与动态增益',
+    title: '结型、增强型与耗尽型场效应管符号及恒流区偏置图',
+    caption: '增强型绝缘栅场效应管沟道为三段独立虚线，结合共源、共漏组态直接对应恒流区电压条件与动态增益',
     quantities: [
-      { symbol: '$U_{GS(\\mathrm{off})},\\,U_{GS(\\mathrm{th})}$', meaning: 'JFET/D-MOS 夹断电压与 E-MOS 开启电压' },
+      { symbol: '$U_{GS(\\mathrm{off})},\\,U_{GS(\\mathrm{th})}$', meaning: '结型与耗尽型管夹断电压，以及增强型管开启电压' },
       { symbol: '$u_{DS} \\ge u_{GS} - U_{GS(\\mathrm{th})}$', meaning: '恒流放大区边界条件，漏端预夹断线右侧工作' },
       { symbol: '$R_d,\\,R_s,\\,R_L$', meaning: '漏极电阻、源极电阻与交流负载电阻' },
       { symbol: '$g_m$', meaning: '低频跨导，表示栅源电压对漏极电流的控制灵敏度' },
@@ -298,10 +298,10 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
   },
   Q18: {
     plateId: 'fet_three_types',
-    title: 'FET 转移特性平方律曲线与分压自偏置直流回路图',
+    title: '场效应管转移特性平方律曲线与分压自偏置直流回路图',
     caption: '转移特性抛物线与偏置直线交点锁定合法工作点 $Q(U_{GSQ}, I_{DQ})$，虚线分支伪根须舍去',
     quantities: [
-      { symbol: '$I_{DSS},\\,I_{DO}$', meaning: 'JFET/D-MOS 在 $u_{GS}=0$ 时的饱和漏电流，或 E-MOS 标定电流' },
+      { symbol: '$I_{DSS},\\,I_{DO}$', meaning: '结型与耗尽型管在 $u_{GS}=0$ 时的饱和漏电流，或增强型管标定电流' },
       { symbol: '$U_{GSQ}$', meaning: '由栅极分压与源极电阻压降决定的静态栅源电压' },
       { symbol: '$I_{DQ}$', meaning: '联立转移方程与直流回路求得的静态漏极电流' },
       { symbol: '$U_{DSQ}$', meaning: '静态漏源压降 $V_{DD} - I_{DQ}(R_d + R_s)$，须校验处于恒流区' },
@@ -465,7 +465,7 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
       { symbol: '$u_{id} = u_i - u_f$', meaning: '串联负反馈中实际作用于放大器件输入结的净输入电压' },
       { symbol: '$i_{id} = i_i - i_f$', meaning: '并联负反馈中实际流入放大器件输入端的净输入电流' },
       { symbol: '$\\dot{A},\\,\\dot{F}$', meaning: '开环基本放大倍数与反馈网络传输系数' },
-      { symbol: '$u_+ - u_-,\\; u_{be},\\; u_{gs}$', meaning: '分别对应运放、BJT 与 FET 的物理净输入电压端口' },
+      { symbol: '$u_+ - u_-,\\; u_{be},\\; u_{gs}$', meaning: '分别对应运算放大器、双极型三极管与场效应管的物理净输入电压端口' },
     ],
   },
   Q32: {
@@ -526,7 +526,7 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
   T11: {
     plateId: 'opamp_ops_suite',
     title: '集成运放六大基本运算电路全景与电阻电容标注图',
-    caption: '覆盖反相比例、同相比例、反相求和、差分减法、反相积分与反相微分，全部基于 $u_-=u_+$ 与节点 KCL 导出',
+    caption: '覆盖反相比例、同相比例、反相求和、差分减法、反相积分与反相微分，全部基于 $u_-=u_+$ 与节点基尔霍夫电流定律导出',
     quantities: [
       { symbol: '$R_1,\\,R_2,\\,R_f$', meaning: '输入支路电阻与跨接在反相端和输出端之间的反馈电阻' },
       { symbol: '$u_{i1},\\,u_{i2},\\,u_o$', meaning: '单端或双端输入电压与运算输出电压' },
@@ -569,10 +569,10 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
   Q38: {
     plateId: 'wien_bridge',
     title: 'RC 文氏桥热敏电阻与反并联二极管自动稳幅位置图',
-    caption: '输出幅度增大时自动降低负反馈放大倍数至 $A_{uf}=3$，防止削顶失真；PTC 接 $R_1$，NTC 或二极管接 $R_f$',
+    caption: '输出幅度增大时自动降低负反馈放大倍数至 $A_{uf}=3$，防止削顶失真；正温度系数热敏电阻接 $R_1$，负温度系数热敏电阻或二极管接 $R_f$',
     quantities: [
-      { symbol: '$R_1$ 接 PTC', meaning: '正温度系数热敏电阻在 $u_O$ 升高时阻值增大，压低 $A_{uf}=1+R_f/R_1$' },
-      { symbol: '$R_f$ 接 NTC', meaning: '负温度系数热敏电阻在 $u_O$ 升高时阻值减小，同样压低 $A_{uf}$' },
+      { symbol: '$R_1$ 接正温度系数热敏电阻', meaning: '随 $u_O$ 升高时阻值增大，压低 $A_{uf}=1+R_f/R_1$' },
+      { symbol: '$R_f$ 接负温度系数热敏电阻', meaning: '随 $u_O$ 升高时阻值减小，同样压低 $A_{uf}$' },
       { symbol: '$R_{f1},\\,R_{f2},\\,D_1,D_2$', meaning: '幅度增大使反并联二极管导通，动态电阻 $r_d$ 并联 $R_{f2}$ 压低 $R_{f\\mathrm{eq}}$' },
     ],
   },
@@ -632,7 +632,7 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
   },
   T12: {
     plateId: 'wave_gen_cascade',
-    title: '运放级联综合波形发生与脉宽调制 PWM 同轴波形图',
+    title: '运放级联综合波形发生与脉宽调制同轴波形图',
     caption: '按分块判区思路拆解比较器、积分器与占空比调制级，逐级求得幅值 $\\pm U_T$、周期 $T$ 与高电平脉宽 $T_1$',
     quantities: [
       { symbol: '$A_1,\\,A_2$', meaning: '滞回比较器与反相积分器构成主振荡闭环，输出同步方波与三角波' },

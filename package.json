@@ -9,8 +9,10 @@
     "preview": "vite preview --port 5188"
   },
   "dependencies": {
+    "echarts": "^6.1.0",
     "katex": "^0.19.1",
     "lucide-react": "^0.511.0",
+    "modern-screenshot": "^4.7.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

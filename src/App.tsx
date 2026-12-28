@@ -22,6 +22,7 @@ import {
   saveProgressDual,
 } from './utils/localCache';
 import { FormulaDiagramSvg } from './components/FormulaQuantityDiagram';
+import { AnalogLabShell } from './visuals/AnalogLabShell';
 import { OutlineSheetView } from './components/OutlineSheetView';
 import { SlideDeckStudio } from './components/SlideDeckStudio';
 
@@ -745,8 +746,11 @@ export default function App() {
               {lightbox.kind === 'img' ? (
                 <img src={lightbox.src} alt={lightbox.alt} className="lightbox-dialog__img" />
               ) : (
-                <div className="lightbox-dialog__svgwrap">
-                  <FormulaDiagramSvg plateId={lightbox.plateId} />
+                <div className="lightbox-dialog__labwrap">
+                  <AnalogLabShell plateId={lightbox.plateId} height={420} />
+                  <div className="lightbox-dialog__svgsub">
+                    <FormulaDiagramSvg plateId={lightbox.plateId} />
+                  </div>
                 </div>
               )}
             </div>
