@@ -114,6 +114,7 @@
   --color-success-border: rgba(31, 107, 69, 0.42);
 
   --color-slide-bg: #FCF9F2;
+  --color-diagram-bg: #FCF9F2;
   --color-scrim: rgba(20, 19, 17, 0.78);
   --color-focus: #D97706;
 
@@ -173,6 +174,7 @@
   --color-success-border: rgba(110, 196, 148, 0.42);
 
   --color-slide-bg: #FAF6EC;
+  --color-diagram-bg: #1B1915;
   --color-scrim: rgba(8, 7, 6, 0.84);
   --color-focus: #F59E0B;
 

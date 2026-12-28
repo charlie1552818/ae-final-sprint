@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, BookOpen, Check, Play } from 'lucide-react';
 import type { OutlineSegment, SprintDataset, SprintProgressState } from '../types';
+import { formatSavedTime } from '../utils/localCache';
 
 interface OutlineSheetViewProps {
   dataset: SprintDataset;
@@ -114,6 +115,7 @@ export function OutlineSheetView({
     progress.lastTargetId && targets[progress.lastTargetId]
       ? targets[progress.lastTargetId]
       : null;
+  const resumeSlideNo = (progress.lastSlideIndex ?? 0) + 1;
 
   return (
     <div className="outline-container">
@@ -133,7 +135,9 @@ export function OutlineSheetView({
                 onClick={() => onSelectTarget(resumeTarget.id, progress.lastSlideIndex ?? 0)}
               >
                 <Play size={15} aria-hidden="true" />
-                <span>继续上次考点 {resumeTarget.id}</span>
+                <span>
+                  续做 {resumeTarget.id} 第 {resumeSlideNo} 页
+                </span>
               </button>
             ) : (
               <button
@@ -160,13 +164,14 @@ export function OutlineSheetView({
 
         <div className="outline-hero__guide">
           <p className="outline-hero__hint">
-            <BookOpen size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} aria-hidden="true" />
-            下方严格按原文件逐字呈现。点击任意带编号的问号问题或核心专题，直接打开对应本地 PPT 合集、导航答题卡、逐页深度精讲与精选习题。
+            <BookOpen size={14} className="inline-icon" aria-hidden="true" />
+            下方严格按原文件逐字呈现。点击任意带编号的问号问题或核心专题，直接打开对应课件合集、导航答题卡、公式物理量配图与精选习题；所有做题与打卡记录自动保存在这台电脑中，下次打开自动续接进度
+            {progress.updatedAt > 0 ? ` · ${formatSavedTime(progress.updatedAt)}` : ''}。
           </p>
           <div className="outline-hero__counts">
             <span className="outline-count-tag">{meta.totalQuestionsInOutline} 个问号问题</span>
             <span className="outline-count-tag">{meta.totalTopicsInOutline} 项核心专题</span>
-            <span className="outline-count-tag">{meta.totalUniqueSlides} 页本地课件</span>
+            <span className="outline-count-tag">{meta.totalUniqueSlides} 页课件</span>
             <span className="outline-count-tag">{meta.totalPracticeQuestions} 道精选真题</span>
           </div>
         </div>

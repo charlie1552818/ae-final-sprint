@@ -1,38 +1,36 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Moon, Sun, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Download,
+  HardDrive,
+  Moon,
+  RotateCcw,
+  Sun,
+  Upload,
+  X,
+} from 'lucide-react';
+import type { DiagramPlateId } from './data/formulaDiagramMeta';
 import type { SprintDataset, SprintProgressState } from './types';
+import {
+  clearProgressDual,
+  createEmptyProgress,
+  exportProgressJson,
+  formatSavedTime,
+  hasAnySavedProgress,
+  loadProgressFromIdb,
+  loadProgressSync,
+  parseImportedProgress,
+  saveProgressDual,
+} from './utils/localCache';
+import { FormulaDiagramSvg } from './components/FormulaQuantityDiagram';
 import { OutlineSheetView } from './components/OutlineSheetView';
 import { SlideDeckStudio } from './components/SlideDeckStudio';
 
-const PROGRESS_KEY = 'ae-final-sprint-progress-v1';
 const THEME_KEY = 'ae-final-sprint-theme-v1';
-const DATA_VERSION = '2026-12-28-v1';
+const DATA_VERSION = '2026-12-28-v2';
 
-function loadProgress(): SprintProgressState {
-  const empty: SprintProgressState = {
-    checkedSlides: {},
-    masteredTargets: {},
-    selectedOptions: {},
-    submittedQuestions: {},
-    scratchNotes: {},
-  };
-  try {
-    const raw = window.localStorage.getItem(PROGRESS_KEY);
-    if (!raw) return empty;
-    const parsed = JSON.parse(raw) as Partial<SprintProgressState>;
-    return {
-      checkedSlides: parsed.checkedSlides ?? {},
-      masteredTargets: parsed.masteredTargets ?? {},
-      selectedOptions: parsed.selectedOptions ?? {},
-      submittedQuestions: parsed.submittedQuestions ?? {},
-      scratchNotes: parsed.scratchNotes ?? {},
-      lastTargetId: parsed.lastTargetId,
-      lastSlideIndex: parsed.lastSlideIndex,
-    };
-  } catch {
-    return empty;
-  }
-}
+type LightboxState =
+  | { kind: 'img'; src: string; alt: string }
+  | { kind: 'diagram'; plateId: DiagramPlateId; title: string };
 
 function loadTheme(): 'light' | 'dark' {
   try {
@@ -44,15 +42,15 @@ function loadTheme(): 'light' | 'dark' {
   return 'light';
 }
 
-function parseUrlRoute(): { targetId: string | null; slideIdx: number } {
+function parseUrlRoute(): { targetId: string | null; slideIdx: number; explicitUrl: boolean } {
   try {
     const params = new URLSearchParams(window.location.search);
     const item = params.get('item');
     const slideRaw = Number(params.get('slide') || '1');
     const slideIdx = Number.isFinite(slideRaw) && slideRaw >= 1 ? Math.floor(slideRaw) - 1 : 0;
-    return { targetId: item || null, slideIdx };
+    return { targetId: item || null, slideIdx, explicitUrl: Boolean(item) };
   } catch {
-    return { targetId: null, slideIdx: 0 };
+    return { targetId: null, slideIdx: 0, explicitUrl: false };
   }
 }
 
@@ -60,9 +58,26 @@ export default function App() {
   const [dataset, setDataset] = useState<SprintDataset | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>(loadTheme);
-  const [progress, setProgress] = useState<SprintProgressState>(loadProgress);
-  const [route, setRoute] = useState<{ targetId: string | null; slideIdx: number }>(parseUrlRoute);
-  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+  const [progress, setProgress] = useState<SprintProgressState>(loadProgressSync);
+  const [route, setRoute] = useState<{ targetId: string | null; slideIdx: number }>(() => {
+    const r = parseUrlRoute();
+    return { targetId: r.targetId, slideIdx: r.slideIdx };
+  });
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const [resumeBanner, setResumeBanner] = useState<{ targetId: string; slideNo: number } | null>(null);
+  const [cacheMenuOpen, setCacheMenuOpen] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [importNotice, setImportNotice] = useState<string | null>(null);
+
+  const initialExplicitUrlRef = useRef<boolean>(parseUrlRoute().explicitUrl);
+  const autoResumedRef = useRef<boolean>(false);
+  const progressRef = useRef<SprintProgressState>(progress);
+  const routeRef = useRef(route);
+  const cacheMenuRef = useRef<HTMLDivElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  progressRef.current = progress;
+  routeRef.current = route;
 
   // Sync theme token attribute
   useEffect(() => {
@@ -74,12 +89,28 @@ export default function App() {
     }
   }, [theme]);
 
-  // Persist review progress
+  // Hydrate newer IndexedDB cache if localStorage was evicted or older
   useEffect(() => {
-    try {
-      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
-    } catch {
-      // ignore
+    let active = true;
+    void loadProgressFromIdb().then((idbState) => {
+      if (!active || !idbState) return;
+      setProgress((cur) => {
+        if (idbState.updatedAt > cur.updatedAt || (!hasAnySavedProgress(cur) && hasAnySavedProgress(idbState))) {
+          saveProgressDual(idbState);
+          return idbState;
+        }
+        return cur;
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Persist every progress update to BOTH localStorage + IndexedDB
+  useEffect(() => {
+    if (progress.updatedAt > 0 || hasAnySavedProgress(progress)) {
+      saveProgressDual(progress);
     }
   }, [progress]);
 
@@ -102,24 +133,7 @@ export default function App() {
     };
   }, []);
 
-  // Listen to browser Back / Forward
-  useEffect(() => {
-    const onPop = () => setRoute(parseUrlRoute());
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
-  }, []);
-
-  // Close lightbox on Esc
-  useEffect(() => {
-    if (!lightbox) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightbox(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [lightbox]);
-
-  const pushUrl = useCallback((targetId: string | null, slideIdx: number) => {
+  const syncUrl = useCallback((targetId: string | null, slideIdx: number, replace = false) => {
     try {
       const url = new URL(window.location.href);
       if (targetId) {
@@ -129,54 +143,173 @@ export default function App() {
         url.searchParams.delete('item');
         url.searchParams.delete('slide');
       }
-      window.history.pushState({}, '', url.toString());
+      if (replace) {
+        window.history.replaceState({}, '', url.toString());
+      } else {
+        window.history.pushState({}, '', url.toString());
+      }
     } catch {
       // ignore
     }
   }, []);
 
+  // Seamless auto-resume on reopening root URL without explicit ?item=
+  useEffect(() => {
+    if (!dataset || autoResumedRef.current) return;
+    autoResumedRef.current = true;
+
+    if (initialExplicitUrlRef.current) return;
+
+    const p = progressRef.current;
+    if (p.lastView === 'studio' && p.lastTargetId && dataset.targets[p.lastTargetId]) {
+      const target = dataset.targets[p.lastTargetId];
+      const maxSlide = Math.max(0, target.slides.length - 1);
+      const slideIdx = Math.max(0, Math.min(maxSlide, p.lastSlideIndex ?? 0));
+      setRoute({ targetId: p.lastTargetId, slideIdx });
+      syncUrl(p.lastTargetId, slideIdx, true);
+      setResumeBanner({ targetId: p.lastTargetId, slideNo: slideIdx + 1 });
+
+      const savedY = p.studioScrollY ?? 0;
+      if (savedY > 24) {
+        window.requestAnimationFrame(() => {
+          window.setTimeout(() => {
+            window.scrollTo({ top: savedY, behavior: 'instant' as ScrollBehavior });
+          }, 80);
+        });
+      }
+    } else if (p.lastView === 'outline' && (p.outlineScrollY ?? 0) > 24) {
+      const savedY = p.outlineScrollY ?? 0;
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: savedY, behavior: 'instant' as ScrollBehavior });
+      });
+    }
+  }, [dataset, syncUrl]);
+
+  // Save scroll position smoothly and flush on tab close / hide
+  useEffect(() => {
+    let timer: number | null = null;
+    const flushScroll = () => {
+      const y = Math.max(0, Math.round(window.scrollY));
+      const curRoute = routeRef.current;
+      const cur = progressRef.current;
+      const next: SprintProgressState = curRoute.targetId
+        ? { ...cur, studioScrollY: y, lastView: 'studio', updatedAt: cur.updatedAt || Date.now() }
+        : { ...cur, outlineScrollY: y, lastView: 'outline', updatedAt: cur.updatedAt || Date.now() };
+      progressRef.current = next;
+      saveProgressDual(next);
+    };
+
+    const onScroll = () => {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = window.setTimeout(flushScroll, 300);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flushScroll();
+    };
+    const onPageHide = () => flushScroll();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      if (timer !== null) window.clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', onPageHide);
+    };
+  }, []);
+
+  // Listen to browser Back / Forward
+  useEffect(() => {
+    const onPop = () => {
+      const r = parseUrlRoute();
+      setRoute({ targetId: r.targetId, slideIdx: r.slideIdx });
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // Close lightbox & cache menu on Esc / outside click
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightbox(null);
+        setCacheMenuOpen(false);
+        setConfirmReset(false);
+      }
+    };
+    const onDown = (e: MouseEvent) => {
+      if (cacheMenuRef.current && !cacheMenuRef.current.contains(e.target as Node)) {
+        setCacheMenuOpen(false);
+        setConfirmReset(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('mousedown', onDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('mousedown', onDown);
+    };
+  }, []);
+
   const handleSelectTarget = useCallback(
     (targetId: string, slideIdx = 0) => {
       setRoute({ targetId, slideIdx });
-      pushUrl(targetId, slideIdx);
+      setResumeBanner(null);
+      syncUrl(targetId, slideIdx);
       setProgress((prev) => ({
         ...prev,
+        lastView: 'studio',
         lastTargetId: targetId,
         lastSlideIndex: slideIdx,
+        studioScrollY: 0,
+        updatedAt: Date.now(),
       }));
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     },
-    [pushUrl],
+    [syncUrl],
   );
 
   const handleSelectSlide = useCallback(
     (slideIdx: number) => {
+      setResumeBanner(null);
       setRoute((prev) => {
         if (!prev.targetId) return prev;
-        pushUrl(prev.targetId, slideIdx);
+        syncUrl(prev.targetId, slideIdx);
         setProgress((p) => ({
           ...p,
+          lastView: 'studio',
           lastTargetId: prev.targetId!,
           lastSlideIndex: slideIdx,
+          studioScrollY: 0,
+          updatedAt: Date.now(),
         }));
         return { ...prev, slideIdx };
       });
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     },
-    [pushUrl],
+    [syncUrl],
   );
 
   const handleBackToOutline = useCallback(() => {
     setRoute({ targetId: null, slideIdx: 0 });
-    pushUrl(null, 0);
+    setResumeBanner(null);
+    syncUrl(null, 0);
+    setProgress((prev) => ({
+      ...prev,
+      lastView: 'outline',
+      updatedAt: Date.now(),
+    }));
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pushUrl]);
+  }, [syncUrl]);
 
   const handleJumpChapter = useCallback(
     (chId: string) => {
       if (route.targetId) {
         setRoute({ targetId: null, slideIdx: 0 });
-        pushUrl(null, 0);
+        setResumeBanner(null);
+        syncUrl(null, 0);
+        setProgress((prev) => ({ ...prev, lastView: 'outline', updatedAt: Date.now() }));
         window.setTimeout(() => {
           document.getElementById(`chapter-${chId}`)?.scrollIntoView({ behavior: 'smooth' });
         }, 60);
@@ -184,8 +317,16 @@ export default function App() {
         document.getElementById(`chapter-${chId}`)?.scrollIntoView({ behavior: 'smooth' });
       }
     },
-    [route.targetId, pushUrl],
+    [route.targetId, syncUrl],
   );
+
+  const handleToggleTopAnswer = useCallback(() => {
+    setProgress((prev) => ({
+      ...prev,
+      answerOpen: !prev.answerOpen,
+      updatedAt: Date.now(),
+    }));
+  }, []);
 
   const handleToggleSlideChecked = useCallback((targetId: string, slideId: string) => {
     const key = `${targetId}::${slideId}`;
@@ -195,6 +336,7 @@ export default function App() {
         ...prev.checkedSlides,
         [key]: !prev.checkedSlides[key],
       },
+      updatedAt: Date.now(),
     }));
   }, []);
 
@@ -205,6 +347,7 @@ export default function App() {
         ...prev.masteredTargets,
         [targetId]: true,
       },
+      updatedAt: Date.now(),
     }));
   }, []);
 
@@ -224,6 +367,8 @@ export default function App() {
           ...prev.selectedOptions,
           [qid]: next,
         },
+        lastQuestionId: qid,
+        updatedAt: Date.now(),
       };
     });
   }, []);
@@ -235,6 +380,24 @@ export default function App() {
         ...prev.submittedQuestions,
         [qid]: true,
       },
+      openAnswers: {
+        ...prev.openAnswers,
+        [qid]: true,
+      },
+      lastQuestionId: qid,
+      updatedAt: Date.now(),
+    }));
+  }, []);
+
+  const handleToggleAnswerOpen = useCallback((qid: string, nextOpen: boolean) => {
+    setProgress((prev) => ({
+      ...prev,
+      openAnswers: {
+        ...prev.openAnswers,
+        [qid]: nextOpen,
+      },
+      lastQuestionId: qid,
+      updatedAt: Date.now(),
     }));
   }, []);
 
@@ -245,8 +408,47 @@ export default function App() {
         ...prev.scratchNotes,
         [qid]: text,
       },
+      lastQuestionId: qid,
+      updatedAt: Date.now(),
     }));
   }, []);
+
+  const handleClearCache = useCallback(() => {
+    void clearProgressDual().then(() => {
+      const empty = createEmptyProgress();
+      setProgress(empty);
+      setRoute({ targetId: null, slideIdx: 0 });
+      setResumeBanner(null);
+      setConfirmReset(false);
+      setCacheMenuOpen(false);
+      syncUrl(null, 0, true);
+    });
+  }, [syncUrl]);
+
+  const handleImportFile = useCallback(
+    (file: File | undefined) => {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = parseImportedProgress(String(reader.result ?? ''));
+        if (!parsed) {
+          setImportNotice('进度文件格式异常，请重新选择导出过的 JSON 文件。');
+          return;
+        }
+        saveProgressDual(parsed);
+        setProgress(parsed);
+        setImportNotice('已导入并同步到电脑缓存。');
+        if (parsed.lastView === 'studio' && parsed.lastTargetId && dataset?.targets[parsed.lastTargetId]) {
+          const slideIdx = parsed.lastSlideIndex ?? 0;
+          setRoute({ targetId: parsed.lastTargetId, slideIdx });
+          syncUrl(parsed.lastTargetId, slideIdx, true);
+        }
+        window.setTimeout(() => setImportNotice(null), 3200);
+      };
+      reader.readAsText(file, 'utf-8');
+    },
+    [dataset, syncUrl],
+  );
 
   const masteredCount = dataset
     ? dataset.targetOrder.filter((tid) => {
@@ -255,6 +457,13 @@ export default function App() {
         return t.slides.length > 0 && t.slides.every((s) => Boolean(progress.checkedSlides[`${tid}::${s.slideId}`]));
       }).length
     : 0;
+
+  const checkedSlideTotal = Object.values(progress.checkedSlides).filter(Boolean).length;
+  const answeredTotal = new Set([
+    ...Object.keys(progress.submittedQuestions).filter((k) => progress.submittedQuestions[k]),
+    ...Object.keys(progress.selectedOptions).filter((k) => (progress.selectedOptions[k]?.length ?? 0) > 0),
+    ...Object.keys(progress.scratchNotes).filter((k) => progress.scratchNotes[k]?.trim().length > 0),
+  ]).size;
 
   const activeTargetId =
     dataset && route.targetId && dataset.targets[route.targetId] ? route.targetId : null;
@@ -304,6 +513,127 @@ export default function App() {
                 </strong>
               </span>
             )}
+
+            {/* Local Cache Status & Resume Popover */}
+            <div className="cache-wrap" ref={cacheMenuRef}>
+              <button
+                type="button"
+                className="s-btn s-btn--sm cache-trigger"
+                aria-expanded={cacheMenuOpen}
+                onClick={() => {
+                  setCacheMenuOpen((v) => !v);
+                  setConfirmReset(false);
+                }}
+                title="查看电脑端缓存进度、导出或导入备份"
+              >
+                <HardDrive size={13} aria-hidden="true" />
+                <span>{progress.updatedAt > 0 ? formatSavedTime(progress.updatedAt) : '自动缓存'}</span>
+              </button>
+
+              {cacheMenuOpen && (
+                <div className="cache-popover" role="dialog" aria-label="电脑缓存与续做进度管理">
+                  <div className="cache-popover__head">
+                    <strong>电脑端自动缓存</strong>
+                    <span className="cache-popover__badge">双层存储</span>
+                  </div>
+                  <p className="cache-popover__desc">
+                    所有打卡页码、题目选项、手写草稿与展开状态同步写入浏览器 localStorage 与 IndexedDB，下次在这台电脑打开自动续接进度。
+                  </p>
+                  <div className="cache-popover__stats">
+                    <div>
+                      <span>已攻克考点</span>
+                      <strong>
+                        {masteredCount} / {dataset?.meta.totalTargets ?? 55}
+                      </strong>
+                    </div>
+                    <div>
+                      <span>已打卡课件</span>
+                      <strong>{checkedSlideTotal} 页次</strong>
+                    </div>
+                    <div>
+                      <span>已作答习题</span>
+                      <strong>{answeredTotal} 道</strong>
+                    </div>
+                  </div>
+
+                  {progress.lastTargetId && dataset?.targets[progress.lastTargetId] && (
+                    <button
+                      type="button"
+                      className="s-btn s-btn--primary s-btn--sm cache-popover__full"
+                      onClick={() => {
+                        setCacheMenuOpen(false);
+                        handleSelectTarget(progress.lastTargetId!, progress.lastSlideIndex ?? 0);
+                      }}
+                    >
+                      跳回上次进度：{progress.lastTargetId} 第 {(progress.lastSlideIndex ?? 0) + 1} 页
+                    </button>
+                  )}
+
+                  <div className="cache-popover__row">
+                    <button
+                      type="button"
+                      className="s-btn s-btn--sm"
+                      onClick={() => exportProgressJson(progress)}
+                    >
+                      <Download size={13} aria-hidden="true" />
+                      <span>导出进度</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="s-btn s-btn--sm"
+                      onClick={() => fileInputRef.current?.click()}
+                    >
+                      <Upload size={13} aria-hidden="true" />
+                      <span>导入进度</span>
+                    </button>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="application/json,.json"
+                      className="sr-only"
+                      onChange={(e) => {
+                        handleImportFile(e.target.files?.[0]);
+                        e.target.value = '';
+                      }}
+                    />
+                  </div>
+
+                  {importNotice && <p className="cache-popover__notice">{importNotice}</p>}
+
+                  {!confirmReset ? (
+                    <button
+                      type="button"
+                      className="s-btn s-btn--sm cache-popover__full"
+                      onClick={() => setConfirmReset(true)}
+                    >
+                      <RotateCcw size={13} aria-hidden="true" />
+                      <span>清空缓存并从头重做</span>
+                    </button>
+                  ) : (
+                    <div className="cache-popover__confirm">
+                      <span>确认清空这台电脑保存的全部进度吗？</span>
+                      <div className="cache-popover__row">
+                        <button
+                          type="button"
+                          className="s-btn s-btn--sm cache-popover__danger"
+                          onClick={handleClearCache}
+                        >
+                          确认清空
+                        </button>
+                        <button
+                          type="button"
+                          className="s-btn s-btn--sm"
+                          onClick={() => setConfirmReset(false)}
+                        >
+                          取消
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
             <button
               type="button"
               className="s-btn s-btn--sm"
@@ -327,11 +657,35 @@ export default function App() {
       </header>
 
       <main className="sprint-main">
+        {resumeBanner && activeTargetId && (
+          <div className="resume-ribbon" role="status">
+            <span>
+              已自动续接电脑缓存中的上次进度：<strong>{resumeBanner.targetId} 第 {resumeBanner.slideNo} 页</strong>
+            </span>
+            <div className="resume-ribbon__actions">
+              <button
+                type="button"
+                className="s-btn s-btn--sm"
+                onClick={handleBackToOutline}
+              >
+                返回总提纲
+              </button>
+              <button
+                type="button"
+                className="s-btn s-btn--sm"
+                onClick={() => setResumeBanner(null)}
+              >
+                知道了
+              </button>
+            </div>
+          </div>
+        )}
+
         {error && (
           <div className="sprint-loading">数据加载异常：{error}，请刷新页面重试。</div>
         )}
         {!error && !dataset && (
-          <div className="sprint-loading">正在加载 2025 年秋季学期模电复习提纲与本地课件索引...</div>
+          <div className="sprint-loading">正在加载 2025 年秋季学期模电复习提纲与课件索引...</div>
         )}
         {dataset && !activeTargetId && (
           <OutlineSheetView
@@ -349,18 +703,21 @@ export default function App() {
             onBackToOutline={handleBackToOutline}
             onSelectTarget={handleSelectTarget}
             onSelectSlide={handleSelectSlide}
+            onToggleTopAnswer={handleToggleTopAnswer}
             onToggleSlideChecked={handleToggleSlideChecked}
             onMarkTargetMastered={handleMarkTargetMastered}
             onSelectOption={handleSelectOption}
             onSubmitQuestion={handleSubmitQuestion}
+            onToggleAnswerOpen={handleToggleAnswerOpen}
             onUpdateScratch={handleUpdateScratch}
-            onZoomImage={(src, alt) => setLightbox({ src, alt })}
+            onZoomImage={(src, alt) => setLightbox({ kind: 'img', src, alt })}
+            onZoomDiagram={(plateId, title) => setLightbox({ kind: 'diagram', plateId, title })}
           />
         )}
       </main>
 
       <footer className="sprint-footer">
-        2025 年秋季学期模拟电子技术期末紧急加强复习版，基于官方复习提纲原文、本地全部课件与历年真题构建
+        2025 年秋季学期模拟电子技术期末紧急加强复习版 · 官方提纲逐字直达全套课件、公式物理量图解与历年真题
       </footer>
 
       {lightbox && (
@@ -368,12 +725,12 @@ export default function App() {
           className="lightbox-scrim"
           role="dialog"
           aria-modal="true"
-          aria-label={lightbox.alt}
+          aria-label={lightbox.kind === 'img' ? lightbox.alt : lightbox.title}
           onClick={() => setLightbox(null)}
         >
           <div className="lightbox-dialog" onClick={(e) => e.stopPropagation()}>
             <div className="lightbox-dialog__head">
-              <span>{lightbox.alt}</span>
+              <span>{lightbox.kind === 'img' ? lightbox.alt : lightbox.title}</span>
               <button
                 type="button"
                 className="s-btn s-btn--sm"
@@ -385,7 +742,13 @@ export default function App() {
               </button>
             </div>
             <div className="lightbox-dialog__body">
-              <img src={lightbox.src} alt={lightbox.alt} className="lightbox-dialog__img" />
+              {lightbox.kind === 'img' ? (
+                <img src={lightbox.src} alt={lightbox.alt} className="lightbox-dialog__img" />
+              ) : (
+                <div className="lightbox-dialog__svgwrap">
+                  <FormulaDiagramSvg plateId={lightbox.plateId} />
+                </div>
+              )}
             </div>
           </div>
         </div>

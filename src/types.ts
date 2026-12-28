@@ -131,11 +131,19 @@ export interface SprintDataset {
 }
 
 export interface SprintProgressState {
+  version: 2;
   checkedSlides: Record<string, boolean>;
   masteredTargets: Record<string, boolean>;
   selectedOptions: Record<string, string[]>;
   submittedQuestions: Record<string, boolean>;
   scratchNotes: Record<string, string>;
+  openAnswers: Record<string, boolean>;
+  answerOpen: boolean;
+  lastView: 'outline' | 'studio';
   lastTargetId?: string;
   lastSlideIndex?: number;
+  lastQuestionId?: string;
+  outlineScrollY?: number;
+  studioScrollY?: number;
+  updatedAt: number;
 }

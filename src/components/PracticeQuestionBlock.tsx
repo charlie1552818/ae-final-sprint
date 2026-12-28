@@ -1,15 +1,22 @@
-import { useState } from 'react';
 import { BookMarked, CheckCircle2, ChevronDown, ChevronUp, XCircle } from 'lucide-react';
-import type { PracticeQuestion, SprintProgressState } from '../types';
+import {
+  resolvePracticeQuestionVisual,
+  type DiagramPlateId,
+} from '../data/formulaDiagramMeta';
+import type { OutlineTarget, PracticeQuestion, SprintProgressState } from '../types';
+import { QuestionPreFormulaStrip } from './FormulaQuantityDiagram';
 import { HighlightedTextbookText, RichInline, RichMarkdown } from './RichMath';
 
 interface PracticeQuestionBlockProps {
+  target: OutlineTarget;
   questions: PracticeQuestion[];
   progress: SprintProgressState;
   onSelectOption: (qid: string, optKey: string, isMulti: boolean) => void;
   onSubmitQuestion: (qid: string) => void;
+  onToggleAnswerOpen: (qid: string, nextOpen: boolean) => void;
   onUpdateScratch: (qid: string, text: string) => void;
   onZoomImage: (src: string, alt: string) => void;
+  onZoomDiagram: (plateId: DiagramPlateId, title: string) => void;
 }
 
 const CAT_LABEL: Record<string, string> = {
@@ -25,15 +32,16 @@ const CAT_LABEL: Record<string, string> = {
 };
 
 export function PracticeQuestionBlock({
+  target,
   questions,
   progress,
   onSelectOption,
   onSubmitQuestion,
+  onToggleAnswerOpen,
   onUpdateScratch,
   onZoomImage,
+  onZoomDiagram,
 }: PracticeQuestionBlockProps) {
-  const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>({});
-
   if (questions.length === 0) return null;
 
   return (
@@ -48,7 +56,7 @@ export function PracticeQuestionBlock({
         const isMulti = q.type === '多选题';
         const sel = progress.selectedOptions[q.id] ?? [];
         const submitted = Boolean(progress.submittedQuestions[q.id]);
-        const answerOpen = Boolean(openAnswers[q.id]) || submitted;
+        const answerOpen = Boolean(progress.openAnswers[q.id]) || submitted;
         const correctKeys = q.answerKeys ?? [];
         const isCorrect =
           submitted &&
@@ -56,18 +64,26 @@ export function PracticeQuestionBlock({
           sel.length === correctKeys.length &&
           sel.every((k) => correctKeys.includes(k));
         const catText = CAT_LABEL[q.paperCategory] ?? '精选习题';
+        const formulaVisual = resolvePracticeQuestionVisual(q, target);
 
         return (
-          <div key={q.id} className="practice-item">
+          <div key={q.id} id={`practice-${q.id}`} className="practice-item">
             <div className="practice-item__meta">
               <span className="studio-tag studio-tag--gold">精选 {idx + 1}</span>
               <span className="studio-tag">{catText}</span>
               <span className="studio-tag">{q.type}</span>
               {q.score && <span className="studio-tag">{q.score}</span>}
-              <span style={{ fontSize: 'var(--text-13)', color: 'var(--color-text-3)' }}>
+              <span className="practice-item__source">
                 {q.sourceLabel || q.paperTitle}
               </span>
             </div>
+
+            {/* Pre-question Review Formula + Physical-Quantity Diagram */}
+            <QuestionPreFormulaStrip
+              spec={formulaVisual.spec}
+              formulas={formulaVisual.formulas}
+              onZoomDiagram={onZoomDiagram}
+            />
 
             <div className="practice-stem">
               <RichMarkdown markdown={q.stemMarkdown} onZoomImage={onZoomImage} />
@@ -104,7 +120,7 @@ export function PracticeQuestionBlock({
             ) : (
               <textarea
                 className="practice-scratchpad"
-                placeholder="在此写下解题思路、公式或计算结果，完成后点击下方按钮核对标准答案与解析..."
+                placeholder="在此写下解题思路、公式或计算结果，输入即自动缓存到电脑，下次打开自动保留..."
                 value={progress.scratchNotes[q.id] ?? ''}
                 onChange={(e) => onUpdateScratch(q.id, e.target.value)}
                 aria-label="作答草稿区"
@@ -117,10 +133,7 @@ export function PracticeQuestionBlock({
                   type="button"
                   className="s-btn s-btn--primary s-btn--sm"
                   disabled={sel.length === 0}
-                  onClick={() => {
-                    onSubmitQuestion(q.id);
-                    setOpenAnswers((prev) => ({ ...prev, [q.id]: true }));
-                  }}
+                  onClick={() => onSubmitQuestion(q.id)}
                 >
                   提交并判分
                 </button>
@@ -129,9 +142,7 @@ export function PracticeQuestionBlock({
               <button
                 type="button"
                 className="s-btn s-btn--sm"
-                onClick={() =>
-                  setOpenAnswers((prev) => ({ ...prev, [q.id]: !answerOpen }))
-                }
+                onClick={() => onToggleAnswerOpen(q.id, !answerOpen)}
               >
                 {answerOpen ? (
                   <>
@@ -150,12 +161,12 @@ export function PracticeQuestionBlock({
                 <span className={isCorrect ? 'studio-tag studio-tag--success' : 'studio-tag'}>
                   {isCorrect ? (
                     <>
-                      <CheckCircle2 size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} aria-hidden="true" />
+                      <CheckCircle2 size={13} className="inline-icon" aria-hidden="true" />
                       回答正确
                     </>
                   ) : (
                     <>
-                      <XCircle size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} aria-hidden="true" />
+                      <XCircle size={13} className="inline-icon" aria-hidden="true" />
                       参考答案：{correctKeys.join('')}
                     </>
                   )}
@@ -171,16 +182,7 @@ export function PracticeQuestionBlock({
 
                 {q.anchors && q.anchors.length > 0 && (
                   <div className="anchor-list">
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 6,
-                        fontSize: 'var(--text-14)',
-                        fontWeight: 700,
-                        color: 'var(--color-gold-ink)',
-                      }}
-                    >
+                    <div className="anchor-list__head">
                       <BookMarked size={15} aria-hidden="true" />
                       <span>对应教材原文高亮与书旁批注</span>
                     </div>

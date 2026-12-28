@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -8,7 +8,9 @@ import {
   ChevronUp,
   Maximize2,
 } from 'lucide-react';
+import { TARGET_DIAGRAM_MAP, type DiagramPlateId } from '../data/formulaDiagramMeta';
 import type { SprintDataset, SprintProgressState } from '../types';
+import { TargetFormulaDiagramPanel } from './FormulaQuantityDiagram';
 import { MathFormula, RichInline } from './RichMath';
 import { PracticeQuestionBlock } from './PracticeQuestionBlock';
 
@@ -20,12 +22,15 @@ interface SlideDeckStudioProps {
   onBackToOutline: () => void;
   onSelectTarget: (targetId: string, slideIdx?: number) => void;
   onSelectSlide: (slideIdx: number) => void;
+  onToggleTopAnswer: () => void;
   onToggleSlideChecked: (targetId: string, slideId: string) => void;
   onMarkTargetMastered: (targetId: string) => void;
   onSelectOption: (qid: string, optKey: string, isMulti: boolean) => void;
   onSubmitQuestion: (qid: string) => void;
+  onToggleAnswerOpen: (qid: string, nextOpen: boolean) => void;
   onUpdateScratch: (qid: string, text: string) => void;
   onZoomImage: (src: string, alt: string) => void;
+  onZoomDiagram: (plateId: DiagramPlateId, title: string) => void;
 }
 
 export function SlideDeckStudio({
@@ -36,16 +41,21 @@ export function SlideDeckStudio({
   onBackToOutline,
   onSelectTarget,
   onSelectSlide,
+  onToggleTopAnswer,
   onToggleSlideChecked,
   onMarkTargetMastered,
   onSelectOption,
   onSubmitQuestion,
+  onToggleAnswerOpen,
   onUpdateScratch,
   onZoomImage,
+  onZoomDiagram,
 }: SlideDeckStudioProps) {
-  const [answerOpen, setAnswerOpen] = useState(true);
   const target = dataset.targets[targetId];
   if (!target) return null;
+
+  const answerOpen = progress.answerOpen;
+  const diagramSpec = TARGET_DIAGRAM_MAP[targetId] ?? TARGET_DIAGRAM_MAP.Q01;
 
   const totalSlides = target.slides.length;
   const safeIdx = Math.max(0, Math.min(totalSlides - 1, slideIndex));
@@ -150,15 +160,15 @@ export function SlideDeckStudio({
         <h1 className="studio-banner__quote">{target.verbatimText}</h1>
       </section>
 
-      {/* Direct Answer & Exam Formulas Accordion */}
-      <section className="direct-answer-box" aria-label="提纲问题直接解答">
+      {/* Direct Answer, Review Formulas & Physical-Quantity Diagram Panel */}
+      <section className="direct-answer-box" aria-label="提纲问题直接解答与公式物理量配图">
         <button
           type="button"
           className="direct-answer-box__toggle"
           aria-expanded={answerOpen}
-          onClick={() => setAnswerOpen((v) => !v)}
+          onClick={onToggleTopAnswer}
         >
-          <span>直击提纲提问：考场标准解答与核心公式</span>
+          <span>直击提纲提问：考场标准解答、复习公式与物理量配图</span>
           {answerOpen ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
         </button>
 
@@ -178,6 +188,11 @@ export function SlideDeckStudio({
                 ))}
               </div>
             )}
+
+            <TargetFormulaDiagramPanel
+              spec={diagramSpec}
+              onZoomDiagram={onZoomDiagram}
+            />
 
             {target.note.scoringChecklist.length > 0 && (
               <ul className="checklist-ul">
@@ -300,16 +315,19 @@ export function SlideDeckStudio({
 
           {/* 3. Highest-Yield Practice Questions Specifically Matched to This Slide & Outline Point */}
           <PracticeQuestionBlock
+            target={target}
             questions={matchedQuestions}
             progress={progress}
             onSelectOption={onSelectOption}
             onSubmitQuestion={onSubmitQuestion}
+            onToggleAnswerOpen={onToggleAnswerOpen}
             onUpdateScratch={onUpdateScratch}
             onZoomImage={onZoomImage}
+            onZoomDiagram={onZoomDiagram}
           />
         </div>
 
-        {/* Sticky Right Rail: PPT 导航答题卡 ("打地卡") */}
+        {/* Sticky Right Rail: PPT 导航答题卡 */}
         <aside className="card-rail" aria-label="PPT 导航答题卡">
           <div className="card-rail__head">
             <h2 className="card-rail__title">PPT 导航答题卡</h2>
