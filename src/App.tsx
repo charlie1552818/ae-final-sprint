@@ -22,6 +22,7 @@ import {
   saveProgressDual,
 } from './utils/localCache';
 import { FormulaDiagramSvg } from './components/FormulaQuantityDiagram';
+import { InstallAppButton } from './components/InstallAppButton';
 import { AnalogLabShell } from './visuals/AnalogLabShell';
 import { OutlineSheetView } from './components/OutlineSheetView';
 import { SlideDeckStudio } from './components/SlideDeckStudio';
@@ -80,9 +81,13 @@ export default function App() {
   progressRef.current = progress;
   routeRef.current = route;
 
-  // Sync theme token attribute
+  // Sync theme token attribute and mobile status-bar theme-color
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#151411' : '#ECE4D2');
+    }
     try {
       window.localStorage.setItem(THEME_KEY, theme);
     } catch {
@@ -515,6 +520,8 @@ export default function App() {
               </span>
             )}
 
+            <InstallAppButton />
+
             {/* Local Cache Status & Resume Popover */}
             <div className="cache-wrap" ref={cacheMenuRef}>
               <button
@@ -525,20 +532,20 @@ export default function App() {
                   setCacheMenuOpen((v) => !v);
                   setConfirmReset(false);
                 }}
-                title="查看电脑端缓存进度、导出或导入备份"
+                title="查看当前设备缓存进度、导出或导入备份"
               >
                 <HardDrive size={13} aria-hidden="true" />
                 <span>{progress.updatedAt > 0 ? formatSavedTime(progress.updatedAt) : '自动缓存'}</span>
               </button>
 
               {cacheMenuOpen && (
-                <div className="cache-popover" role="dialog" aria-label="电脑缓存与续做进度管理">
+                <div className="cache-popover" role="dialog" aria-label="当前设备缓存与续做进度管理">
                   <div className="cache-popover__head">
-                    <strong>电脑端自动缓存</strong>
+                    <strong>当前设备自动缓存</strong>
                     <span className="cache-popover__badge">双层存储</span>
                   </div>
                   <p className="cache-popover__desc">
-                    所有打卡页码、题目选项、手写草稿与展开状态同步写入浏览器 localStorage 与 IndexedDB，下次在这台电脑打开自动续接进度。
+                    所有打卡页码、题目选项、手写草稿与展开状态同步写入浏览器 localStorage 与 IndexedDB，下次在当前设备打开自动续接进度。
                   </p>
                   <div className="cache-popover__stats">
                     <div>
@@ -612,7 +619,7 @@ export default function App() {
                     </button>
                   ) : (
                     <div className="cache-popover__confirm">
-                      <span>确认清空这台电脑保存的全部进度吗？</span>
+                      <span>确认清空当前设备保存的全部进度吗？</span>
                       <div className="cache-popover__row">
                         <button
                           type="button"
@@ -661,7 +668,7 @@ export default function App() {
         {resumeBanner && activeTargetId && (
           <div className="resume-ribbon" role="status">
             <span>
-              已自动续接电脑缓存中的上次进度：<strong>{resumeBanner.targetId} 第 {resumeBanner.slideNo} 页</strong>
+              已自动续接当前设备缓存中的上次进度：<strong>{resumeBanner.targetId} 第 {resumeBanner.slideNo} 页</strong>
             </span>
             <div className="resume-ribbon__actions">
               <button
