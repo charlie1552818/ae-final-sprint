@@ -5,10 +5,11 @@ import type { FormulaChip } from '../types';
 import { AnalogLabShell } from '../visuals/AnalogLabShell';
 import { renderPlatePartA } from './FormulaDiagramsPartA';
 import { renderPlatePartB } from './FormulaDiagramsPartB';
+import { renderPlatePartC } from './FormulaDiagramsPartC';
 import { MathFormula, RichInline } from './RichMath';
 
 export function FormulaDiagramSvg({ plateId }: { plateId: DiagramPlateId }) {
-  return renderPlatePartA(plateId) ?? renderPlatePartB(plateId);
+  return renderPlatePartA(plateId) ?? renderPlatePartB(plateId) ?? renderPlatePartC(plateId);
 }
 
 interface TargetFormulaDiagramPanelProps {
@@ -26,77 +27,57 @@ export function TargetFormulaDiagramPanel({
   spec,
   onZoomDiagram,
 }: TargetFormulaDiagramPanelProps) {
-  const [tab, setTab] = useState<'lab' | 'schematic'>('lab');
+  const [showLab, setShowLab] = useState(true);
 
   return (
-    <div className="fdiag-panel" aria-label="复习公式交互实验台与物理量配图">
+    <div className="fdiag-panel" aria-label="复习公式物理量标注电路图与交互实验台">
       <div className="fdiag-panel__head">
         <div className="fdiag-panel__titles">
-          <span className="fdiag-panel__badge">公式交互可视化与物理量图</span>
+          <span className="fdiag-panel__badge">公式物理量标注电路图</span>
           <span className="fdiag-panel__title">{spec.title}</span>
         </div>
-        <div className="fdiag-panel__tabs" role="tablist" aria-label="切换仿真实验台与原理结构图">
+        <div className="fdiag-panel__tabs">
           <button
             type="button"
-            role="tab"
-            aria-selected={tab === 'lab'}
-            className={tab === 'lab' ? 's-btn s-btn--primary s-btn--sm' : 's-btn s-btn--sm'}
-            onClick={() => setTab('lab')}
+            className="s-btn s-btn--sm"
+            onClick={() => onZoomDiagram(spec.plateId, spec.title)}
           >
-            <Activity size={13} aria-hidden="true" />
-            <span>交互实验台</span>
+            <Maximize2 size={12} aria-hidden="true" />
+            <span>放大电路图</span>
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={tab === 'schematic'}
-            className={tab === 'schematic' ? 's-btn s-btn--primary s-btn--sm' : 's-btn s-btn--sm'}
-            onClick={() => setTab('schematic')}
+            className={showLab ? 's-btn s-btn--primary s-btn--sm' : 's-btn s-btn--sm'}
+            aria-expanded={showLab}
+            onClick={() => setShowLab((v) => !v)}
           >
-            <Cpu size={13} aria-hidden="true" />
-            <span>标准电路图</span>
+            <Activity size={13} aria-hidden="true" />
+            <span>{showLab ? '收起仿真实验台' : '展开仿真实验台'}</span>
           </button>
         </div>
       </div>
 
-      {tab === 'lab' ? (
-        <AnalogLabShell
-          plateId={spec.plateId}
-          height={310}
-          onZoom={() => onZoomDiagram(spec.plateId, spec.title)}
-        />
-      ) : (
-        <>
-          <div
-            className="fdiag-panel__stage"
-            role="button"
-            tabIndex={0}
-            aria-label={`放大查看 ${spec.title}`}
-            onClick={() => onZoomDiagram(spec.plateId, spec.title)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onZoomDiagram(spec.plateId, spec.title);
-              }
-            }}
-          >
-            <FormulaDiagramSvg plateId={spec.plateId} />
-          </div>
-          <div className="fdiag-panel__subbar">
-            <p className="fdiag-panel__caption">
-              <RichInline text={spec.caption} />
-            </p>
-            <button
-              type="button"
-              className="s-btn s-btn--sm"
-              onClick={() => onZoomDiagram(spec.plateId, spec.title)}
-            >
-              <Maximize2 size={12} aria-hidden="true" />
-              <span>放大电路图</span>
-            </button>
-          </div>
-        </>
-      )}
+      {/* Always-visible annotated circuit schematic directly paired with formulas */}
+      <div
+        className="fdiag-panel__stage"
+        role="button"
+        tabIndex={0}
+        aria-label={`放大查看 ${spec.title}`}
+        onClick={() => onZoomDiagram(spec.plateId, spec.title)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onZoomDiagram(spec.plateId, spec.title);
+          }
+        }}
+      >
+        <FormulaDiagramSvg plateId={spec.plateId} />
+      </div>
+      <div className="fdiag-panel__subbar">
+        <p className="fdiag-panel__caption">
+          <RichInline text={spec.caption} />
+        </p>
+      </div>
 
       <div className="fdiag-legend" role="list" aria-label="公式物理量与图上位置对照表">
         {spec.quantities.map((item, idx) => (
@@ -110,6 +91,14 @@ export function TargetFormulaDiagramPanel({
           </div>
         ))}
       </div>
+
+      {showLab && (
+        <AnalogLabShell
+          plateId={spec.plateId}
+          height={300}
+          onZoom={() => onZoomDiagram(spec.plateId, spec.title)}
+        />
+      )}
     </div>
   );
 }
@@ -130,7 +119,7 @@ export function QuestionPreFormulaStrip({
   onZoomDiagram,
 }: QuestionPreFormulaStripProps) {
   const [expanded, setExpanded] = useState(true);
-  const [viewMode, setViewMode] = useState<'lab' | 'schematic'>('lab');
+  const [viewMode, setViewMode] = useState<'schematic' | 'lab'>('schematic');
 
   return (
     <div className="qpref" aria-label="题前复习公式与物理量可视化">
