@@ -28,7 +28,7 @@ import { OutlineSheetView } from './components/OutlineSheetView';
 import { SlideDeckStudio } from './components/SlideDeckStudio';
 
 const THEME_KEY = 'ae-final-sprint-theme-v1';
-const DATA_VERSION = '2026-12-28-v2';
+const DATA_VERSION = '2026-12-29-v3-l25';
 
 type LightboxState =
   | { kind: 'img'; src: string; alt: string }
@@ -497,6 +497,19 @@ export default function App() {
 
           {dataset && (
             <nav className="sprint-topbar__nav" aria-label="章节快速跳转">
+              {dataset.targets.L25 && (
+                <button
+                  type="button"
+                  className={
+                    activeTargetId === 'L25'
+                      ? 'sprint-ch-pill sprint-ch-pill--active'
+                      : 'sprint-ch-pill sprint-ch-pill--accent'
+                  }
+                  onClick={() => handleSelectTarget('L25', 0)}
+                >
+                  25年总复习PPT 16页
+                </button>
+              )}
               {dataset.outline.chapters.map((ch) => (
                 <button
                   key={ch.id}

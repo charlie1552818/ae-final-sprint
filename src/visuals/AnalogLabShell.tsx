@@ -13,6 +13,7 @@ const LazyEChartsPlot = lazy(() =>
 export const ECHARTS_LAB_REGISTRY: Record<string, EChartsLabConfig> = {
   ...ECHARTS_LABS_PART1,
   ...ECHARTS_LABS_PART2,
+  bjt_three_region_bias: ECHARTS_LABS_PART1.bjt_out_regions,
 };
 
 const TAKEAWAY_KEY = 'ae-lab-takeaways-v1';

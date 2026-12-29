@@ -14,6 +14,7 @@ export type DiagramPlateId =
   | 'bjt_dc_qpoint'
   | 'bjt_h_param'
   | 'bjt_distortion'
+  | 'bjt_three_region_bias'
   | 'fet_three_types'
   | 'fet_ac_model'
   | 'two_stage_cascade'
@@ -641,7 +642,48 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
       { symbol: '$T_1,\\,\\delta = T_1/T$', meaning: '输出矩形波高电平持续时间与占空比' },
     ],
   },
+  L25: {
+    plateId: 'bjt_three_region_bias',
+    title: '2025 年期末总复习全 16 页高频电路物理量对照图',
+    caption: '随当前翻阅的 L25 总复习页码自动切换对应章节的标注电路图与交互实验台',
+    quantities: [
+      { symbol: '$V_{\\mathrm{BB}},\\,R_{\\mathrm{b}},\\,I_{\\mathrm{B}}$', meaning: '基极输入偏置回路参数，决定发射结是否导通与基极电流大小' },
+      { symbol: '$V_{\\mathrm{CC}},\\,R_{\\mathrm{c}},\\,I_{\\mathrm{C}}$', meaning: '集电极供电与负载回路参数，决定临界饱和电流 $I_{\\mathrm{BS}}$' },
+      { symbol: '$u_{\\mathrm{O}} = u_{\\mathrm{CE}}$', meaning: '输出端口电压，放大区等于 $V_{\\mathrm{CC}} - I_{\\mathrm{C}} R_{\\mathrm{c}}$，饱和区钳位在 $U_{\\mathrm{CES}}$' },
+      { symbol: '$U_{\\mathrm{BEQ}},\\,U_{\\mathrm{CES}}$', meaning: '发射结导通压降与临界饱和集射压降' },
+    ],
+  },
 };
+
+const L25_SLIDE_TARGET_SEQUENCE: string[] = [
+  'T01',
+  'T01',
+  'T01',
+  'T02',
+  'Q10',
+  'L25',
+  'T04',
+  'T07',
+  'T06',
+  'Q33',
+  'T10',
+  'T10',
+  'Q39',
+  'T12',
+  'T12',
+  'T12',
+];
+
+export function getDiagramSpecForTargetSlide(
+  targetId: string,
+  slideIdx: number,
+): FormulaDiagramSpec {
+  if (targetId === 'L25') {
+    const mapped = L25_SLIDE_TARGET_SEQUENCE[slideIdx] ?? 'T01';
+    return TARGET_DIAGRAM_MAP[mapped] ?? TARGET_DIAGRAM_MAP.T01;
+  }
+  return TARGET_DIAGRAM_MAP[targetId] ?? TARGET_DIAGRAM_MAP.Q01;
+}
 
 export interface PracticeFormulaVisualMatch {
   spec: FormulaDiagramSpec;
@@ -659,6 +701,85 @@ export function resolvePracticeQuestionVisual(
 ): PracticeFormulaVisualMatch {
   const baseSpec = TARGET_DIAGRAM_MAP[parentTarget.id] ?? TARGET_DIAGRAM_MAP.Q01;
   const stem = `${q.sourceLabel ?? ''} ${q.stemMarkdown ?? ''}`;
+
+const L25_PAGE_FORMULAS: FormulaChip[][] = [
+  [
+    { label: '稳压安全区间', latex: 'I_{Z\\min} \\le I_Z \\le I_{Z\\max}' },
+    { label: '临界饱和基流', latex: 'I_{BS} = \\frac{V_{CC} - U_{CES}}{\\beta R_c}' },
+    { label: '深度负反馈', latex: 'A_f \\approx \\frac{1}{F}' },
+  ],
+  [
+    { label: '正向导通条件', latex: 'U_A - U_K \\ge U_{\\mathrm{on}} \\approx 0.7\\,\\mathrm{V}' },
+    { label: '双向限幅门限', latex: 'u_o = \\pm(U_{\\mathrm{ref}} + U_{\\mathrm{on}}) = \\pm 3.7\\,\\mathrm{V}' },
+  ],
+  [
+    { label: '导通钳位电位', latex: 'U_O = U_A - U_{\\mathrm{on}} = U_K + U_{\\mathrm{on}}' },
+    { label: '假设检验准则', latex: 'I_D > 0,\\; U_A - U_K < U_{\\mathrm{on}}' },
+  ],
+  [
+    { label: '限流回路分配', latex: 'I_R = \\frac{U_I - U_Z}{R} = I_Z + I_L' },
+    { label: '最小负载电阻', latex: 'I_{Z\\min} \\le I_Z \\le I_{Z\\max},\\; R_{L\\min} = \\frac{U_Z}{I_{L\\max}}' },
+  ],
+  [
+    { label: '并联稳压判据', latex: 'U_{Z1} < U_{Z2},\\; U_O = U_{Z1}' },
+    { label: '稳压支路电流', latex: 'I_Z = \\frac{U_I - U_Z}{R} - \\frac{U_Z}{R_L}' },
+  ],
+  [
+    { label: '基极输入电流', latex: 'I_B = \\frac{V_{BB} - U_{BEQ}}{R_b}' },
+    { label: '临界饱和电流', latex: 'I_{BS} = \\frac{V_{CC} - U_{CES}}{\\beta R_c},\\; u_O = V_{CC} - I_C R_c' },
+  ],
+  [
+    { label: '分压偏置估算', latex: 'U_{BQ} \\approx \\frac{R_{b2}}{R_{b1}+R_{b2}} V_{CC},\\; I_{EQ} = \\frac{U_{BQ} - U_{BEQ}}{R_e}' },
+    { label: '微变输入电阻', latex: 'r_{be} = r_{bb\'} + (1+\\beta)\\frac{26\\,\\mathrm{mV}}{I_{EQ}}' },
+  ],
+  [
+    { label: '级联交流负载', latex: 'R_{L1}\' = R_{c1} \\parallel R_{i2},\\; \\dot{A}_u = \\dot{A}_{u1} \\cdot \\dot{A}_{u2}' },
+    { label: '共集输入输出阻', latex: 'R_{i2} \\approx r_{be2} + (1+\\beta_2)R_{e2},\\; R_o \\approx R_{e2} \\parallel \\frac{r_{be2}+R_{c1}}{1+\\beta_2}' },
+  ],
+  [
+    { label: '结型转移方程', latex: 'i_D = I_{DSS}\\left(1 - \\frac{u_{GS}}{U_{GS(\\mathrm{off})}}\\right)^2' },
+    { label: '跨导与共源增益', latex: 'g_m = -\\frac{2 I_{DSS}}{U_{GS(\\mathrm{off})}}\\left(1 - \\frac{U_{GSQ}}{U_{GS(\\mathrm{off})}}\\right),\\; \\dot{A}_u = -g_m R_d' },
+  ],
+  [
+    { label: '电流串联反馈', latex: '\\dot{F}_r = \\frac{R_2 R_9}{R_2 + R_4 + R_9},\\; \\dot{A}_{uf} \\approx -\\frac{1}{\\dot{F}_r} R_L\'' },
+    { label: '电流并联反馈', latex: '\\dot{F}_i = \\frac{R_{e3}}{R_{e3} + R_f},\\; \\dot{A}_{uf} \\approx \\left(1 + \\frac{R_f}{R_{e3}}\\right)\\frac{R_{c3}}{R_{b1}}' },
+  ],
+  [
+    { label: '电压并联估算', latex: 'F_g = -\\frac{1}{R_3},\\; A_{rf} \\approx -R_3,\\; A_{uf} \\approx -\\frac{R_3}{R_1}' },
+    { label: '有源电压串联', latex: 'F_u = \\frac{u_{o2}}{u_o} = 2,\\; A_{uf} = \\frac{1}{F_u} = 0.5' },
+  ],
+  [
+    { label: '前向增益与反馈', latex: 'A_u = A_{u1} A_{u2} = -110,\\; F_g = -\\frac{1}{R_5}' },
+    { label: '深度近似与输入阻', latex: 'A_{usf} \\approx -\\frac{R_5}{R_s},\\; R_{if} = \\frac{R_{iA}}{1 + T}' },
+  ],
+  [
+    { label: '文氏桥振荡频率', latex: 'f_0 = \\frac{1}{2\\pi R C}' },
+    { label: '起振幅度条件', latex: 'A_u = 1 + \\frac{R_f + R_W\'}{R} > 3' },
+  ],
+  [
+    { label: '滞回阈值与周期', latex: '\\pm U_T = \\pm \\frac{R_2}{R_3} U_{OM},\\; T = 4 R_1 C \\frac{R_2}{R_3}' },
+    { label: '脉宽调制占空比', latex: '\\delta = \\frac{U_T + u_I}{2 U_T} = \\frac{6 + u_I}{12}' },
+  ],
+  [
+    { label: '叠加法求门限', latex: 'u_{P2} = \\frac{R_2}{R_2+R_3}u_{O2} + \\frac{R_3}{R_2+R_3}u_{O1} = 0' },
+    { label: '反相积分斜率', latex: '\\frac{\\mathrm{d}u_{O1}}{\\mathrm{d}t} = -\\frac{u_{O2}}{R_1 C}' },
+  ],
+  [
+    { label: '高电平脉宽', latex: 'T_1 = \\frac{6 + u_I}{600}\\,\\mathrm{s},\\; \\delta = \\frac{6 + u_I}{12}' },
+    { label: '比较器翻转条件', latex: 'u_{O1} < u_I,\\; u_{O3} = +U_{OM}' },
+  ],
+];
+
+  if (parentTarget.id === 'L25' && q.id.startsWith('AE-P68-Q')) {
+    const num = Number(q.id.slice(-2));
+    const idx = Math.max(0, Math.min(15, num - 1));
+    const mappedTid = L25_SLIDE_TARGET_SEQUENCE[idx] ?? 'T01';
+    const mappedSpec = TARGET_DIAGRAM_MAP[mappedTid] ?? baseSpec;
+    return {
+      spec: mappedSpec,
+      formulas: L25_PAGE_FORMULAS[idx] ?? parentTarget.note.examKeyFormulas.slice(0, 3),
+    };
+  }
 
   // Specific sub-circuit refinement inside broad synthesis targets (T11, T12, T03, T09, etc.)
   if (parentTarget.id === 'T12') {

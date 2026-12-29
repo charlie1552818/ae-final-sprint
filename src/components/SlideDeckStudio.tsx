@@ -8,7 +8,10 @@ import {
   ChevronUp,
   Maximize2,
 } from 'lucide-react';
-import { TARGET_DIAGRAM_MAP, type DiagramPlateId } from '../data/formulaDiagramMeta';
+import {
+  getDiagramSpecForTargetSlide,
+  type DiagramPlateId,
+} from '../data/formulaDiagramMeta';
 import type { SprintDataset, SprintProgressState } from '../types';
 import { TargetFormulaDiagramPanel } from './FormulaQuantityDiagram';
 import { MathFormula, RichInline } from './RichMath';
@@ -55,10 +58,10 @@ export function SlideDeckStudio({
   if (!target) return null;
 
   const answerOpen = progress.answerOpen;
-  const diagramSpec = TARGET_DIAGRAM_MAP[targetId] ?? TARGET_DIAGRAM_MAP.Q01;
 
   const totalSlides = target.slides.length;
   const safeIdx = Math.max(0, Math.min(totalSlides - 1, slideIndex));
+  const diagramSpec = getDiagramSpecForTargetSlide(targetId, safeIdx);
   const curRef = target.slides[safeIdx];
   const slideMeta = dataset.slides[curRef.slideId];
 
@@ -129,7 +132,11 @@ export function SlideDeckStudio({
             </button>
             <span className="studio-tag">{target.chapterHeading}</span>
             <span className="studio-tag studio-tag--gold">
-              {target.kind === 'question' ? `问号问题 ${target.id.slice(1)}` : `核心专题 ${target.id.slice(1)}`}
+              {target.id === 'L25'
+                ? '25年总复习PPT · 全16页'
+                : target.kind === 'question'
+                  ? `问号问题 ${target.id.slice(1)}`
+                  : `核心专题 ${target.id.slice(1)}`}
             </span>
             <span className="studio-tag">相关 PPT 共 {totalSlides} 页</span>
             {isTargetMastered && <span className="studio-tag studio-tag--success">已攻克</span>}

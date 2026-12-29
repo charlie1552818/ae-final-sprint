@@ -95,6 +95,19 @@
   transform: translateY(1px);
 }
 
+.sprint-ch-pill--accent {
+  border-color: var(--color-gold);
+  color: var(--color-gold-ink);
+  font-weight: 700;
+}
+
+.sprint-ch-pill--active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 700;
+}
+
 .sprint-topbar__right {
   display: flex;
   align-items: center;
@@ -153,6 +166,18 @@
 .s-btn:disabled {
   opacity: 0.42;
   cursor: not-allowed;
+}
+
+.s-btn--gold {
+  border-color: var(--color-gold);
+  background-color: transparent;
+  color: var(--color-gold-ink);
+}
+
+.s-btn--gold:hover:not(:disabled) {
+  background-color: var(--color-gold-soft);
+  border-color: var(--color-gold);
+  color: var(--color-gold-ink);
 }
 
 .s-btn--primary {
@@ -300,6 +325,48 @@
   color: var(--color-red-emphasis);
 }
 
+.outline-hero__l25-card {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-gold-border);
+  background-color: var(--color-textbook-bg);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.outline-hero__l25-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.outline-hero__l25-title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.outline-hero__l25-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: var(--text-13);
+  font-weight: 700;
+}
+
+.outline-hero__l25-meta {
+  font-size: var(--text-13);
+  color: var(--color-text-2);
+  font-weight: 600;
+}
+
 .outline-hero__exam-links {
   display: flex;
   flex-wrap: wrap;
@@ -325,6 +392,12 @@
 .outline-exam-chip:focus-visible {
   outline: 2px solid var(--color-gold-ink);
   outline-offset: 2px;
+}
+
+.outline-exam-chip--done {
+  border-color: var(--color-success-border);
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
 }
 
 /* Verbatim Document Sheet */
