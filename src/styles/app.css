@@ -336,6 +336,12 @@
   gap: var(--space-3);
 }
 
+.outline-hero__l25-card--top {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
 .outline-hero__l25-head {
   display: flex;
   align-items: center;
@@ -546,6 +552,15 @@
   box-shadow: var(--shadow-sm);
   padding: var(--space-4) var(--space-5);
   margin-bottom: var(--space-5);
+}
+
+.studio-banner--compact {
+  padding: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.studio-banner--compact .studio-banner__bar {
+  margin-bottom: 0;
 }
 
 .studio-banner__bar {

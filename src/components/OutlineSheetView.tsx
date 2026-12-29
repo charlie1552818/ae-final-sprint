@@ -159,6 +159,47 @@ export function OutlineSheetView({
 
   return (
     <div className="outline-container">
+      {/* #1 Top Priority Dedicated Entry: 2025 L25 Final Review 16-Slide PPT */}
+      {l25Target && (
+        <section className="outline-hero__l25-card outline-hero__l25-card--top" aria-label="2025 年总复习 PPT 全 16 页逐页精讲专门入口">
+          <div className="outline-hero__l25-head">
+            <div className="outline-hero__l25-title-group">
+              <span className="outline-hero__l25-badge">置顶专门入口</span>
+              <span className="outline-hero__exam-label">
+                2025 年 L25 期末总复习 PPT 全 {l25Target.slides.length} 页逐页精讲
+              </span>
+              <span className="outline-hero__l25-meta">
+                已打卡 {l25CheckedCount} / {l25Target.slides.length} 页
+              </span>
+            </div>
+            <button
+              type="button"
+              className="s-btn s-btn--primary"
+              onClick={() => onSelectTarget('L25', 0)}
+            >
+              <Play size={15} aria-hidden="true" />
+              <span>直接打开 16 页总复习 PPT</span>
+            </button>
+          </div>
+          <div className="outline-hero__exam-links">
+            {l25Target.slides.map((sl, idx) => {
+              const checked = Boolean(progress.checkedSlides[`L25::${sl.slideId}`]);
+              return (
+                <button
+                  key={sl.slideId}
+                  type="button"
+                  className={checked ? 'outline-exam-chip outline-exam-chip--done' : 'outline-exam-chip'}
+                  onClick={() => onSelectTarget('L25', idx)}
+                >
+                  {checked && <Check size={11} strokeWidth={3} className="inline-icon" aria-hidden="true" />}
+                  {L25_PAGE_SHORT_LABELS[idx] ?? `第 ${idx + 1} 页`}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Compact Archival Header Band */}
       <section className="outline-hero" aria-label="复习提纲总览与快捷入口">
         <div className="outline-hero__top">
@@ -171,10 +212,10 @@ export function OutlineSheetView({
             {resumeTarget ? (
               <button
                 type="button"
-                className="s-btn s-btn--primary"
+                className="s-btn s-btn--sm"
                 onClick={() => onSelectTarget(resumeTarget.id, progress.lastSlideIndex ?? 0)}
               >
-                <Play size={15} aria-hidden="true" />
+                <Play size={14} aria-hidden="true" />
                 <span>
                   续做 {resumeTarget.id} 第 {resumeSlideNo} 页
                 </span>
@@ -182,21 +223,11 @@ export function OutlineSheetView({
             ) : (
               <button
                 type="button"
-                className="s-btn s-btn--primary"
+                className="s-btn s-btn--sm"
                 onClick={() => onSelectTarget('Q01', 0)}
               >
-                <Play size={15} aria-hidden="true" />
-                <span>从第 01 问开始复习</span>
-              </button>
-            )}
-            {l25Target && (
-              <button
-                type="button"
-                className="s-btn s-btn--gold"
-                onClick={() => onSelectTarget('L25', 0)}
-              >
-                <BookOpen size={15} aria-hidden="true" />
-                <span>25 年总复习 PPT 全 16 页</span>
+                <Play size={14} aria-hidden="true" />
+                <span>从提纲第 01 问开始</span>
               </button>
             )}
             {resumeTarget && (
@@ -225,46 +256,6 @@ export function OutlineSheetView({
             <span className="outline-count-tag">{meta.totalPracticeQuestions} 道精选真题</span>
           </div>
         </div>
-
-        {l25Target && (
-          <div className="outline-hero__l25-card" aria-label="2025 年总复习 PPT 全 16 页逐页精讲专门入口">
-            <div className="outline-hero__l25-head">
-              <div className="outline-hero__l25-title-group">
-                <span className="outline-hero__l25-badge">专门入口</span>
-                <span className="outline-hero__exam-label">
-                  2025 年 L25 期末总复习 PPT 全 {l25Target.slides.length} 页逐页精讲
-                </span>
-                <span className="outline-hero__l25-meta">
-                  已打卡 {l25CheckedCount} / {l25Target.slides.length} 页
-                </span>
-              </div>
-              <button
-                type="button"
-                className="s-btn s-btn--primary s-btn--sm"
-                onClick={() => onSelectTarget('L25', 0)}
-              >
-                <Play size={13} aria-hidden="true" />
-                <span>从第 1 页顺序精读</span>
-              </button>
-            </div>
-            <div className="outline-hero__exam-links">
-              {l25Target.slides.map((sl, idx) => {
-                const checked = Boolean(progress.checkedSlides[`L25::${sl.slideId}`]);
-                return (
-                  <button
-                    key={sl.slideId}
-                    type="button"
-                    className={checked ? 'outline-exam-chip outline-exam-chip--done' : 'outline-exam-chip'}
-                    onClick={() => onSelectTarget('L25', idx)}
-                  >
-                    {checked && <Check size={11} strokeWidth={3} className="inline-icon" aria-hidden="true" />}
-                    {L25_PAGE_SHORT_LABELS[idx] ?? `第 ${idx + 1} 页`}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
 
         {hasProbableExam && (
           <div className="outline-hero__exam-strip" aria-label="广工 2024 至 2025 学年第 1 学期期末 A 卷直达">

@@ -115,11 +115,67 @@ export function SlideDeckStudio({
 
   const ratio = totalSlides > 0 ? checkedCount / totalSlides : 0;
   const slideImgSrc = `./${slideMeta.imgRel}`;
+  const isL25Deck = target.id === 'L25';
+
+  const directAnswerPanel = (
+    <section className="direct-answer-box" aria-label="提纲问题直接解答与公式物理量配图">
+      <button
+        type="button"
+        className="direct-answer-box__toggle"
+        aria-expanded={answerOpen}
+        onClick={onToggleTopAnswer}
+      >
+        <span>
+          {isL25Deck
+            ? '当前页对应物理量电路图、交互实验台与总复习核心公式'
+            : '直击提纲提问：考场标准解答、复习公式与物理量配图'}
+        </span>
+        {answerOpen ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
+      </button>
+
+      {answerOpen && (
+        <div className="direct-answer-box__body">
+          <p className="direct-answer-box__text">
+            <RichInline text={target.note.directAnswer} />
+          </p>
+
+          {target.note.examKeyFormulas.length > 0 && (
+            <div className="formula-row">
+              {target.note.examKeyFormulas.map((f, idx) => (
+                <div key={idx} className="formula-pill">
+                  <span className="formula-pill__label">{f.label}</span>
+                  <MathFormula latex={f.latex} />
+                </div>
+              ))}
+            </div>
+          )}
+
+          <TargetFormulaDiagramPanel
+            spec={diagramSpec}
+            onZoomDiagram={onZoomDiagram}
+          />
+
+          {target.note.scoringChecklist.length > 0 && (
+            <ul className="checklist-ul">
+              {target.note.scoringChecklist.map((pt, idx) => (
+                <li key={idx}>
+                  <RichInline text={pt} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </section>
+  );
 
   return (
     <div>
       {/* Contextual Outline Question Banner */}
-      <section className="studio-banner" aria-label="当前复习提纲问题">
+      <section
+        className={isL25Deck ? 'studio-banner studio-banner--compact' : 'studio-banner'}
+        aria-label="当前复习提纲问题"
+      >
         <div className="studio-banner__bar">
           <div className="studio-banner__crumbs">
             <button
@@ -132,7 +188,7 @@ export function SlideDeckStudio({
             </button>
             <span className="studio-tag">{target.chapterHeading}</span>
             <span className="studio-tag studio-tag--gold">
-              {target.id === 'L25'
+              {isL25Deck
                 ? '25年总复习PPT · 全16页'
                 : target.kind === 'question'
                   ? `问号问题 ${target.id.slice(1)}`
@@ -164,55 +220,11 @@ export function SlideDeckStudio({
           </div>
         </div>
 
-        <h1 className="studio-banner__quote">{target.verbatimText}</h1>
+        {!isL25Deck && <h1 className="studio-banner__quote">{target.verbatimText}</h1>}
       </section>
 
-      {/* Direct Answer, Review Formulas & Physical-Quantity Diagram Panel */}
-      <section className="direct-answer-box" aria-label="提纲问题直接解答与公式物理量配图">
-        <button
-          type="button"
-          className="direct-answer-box__toggle"
-          aria-expanded={answerOpen}
-          onClick={onToggleTopAnswer}
-        >
-          <span>直击提纲提问：考场标准解答、复习公式与物理量配图</span>
-          {answerOpen ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
-        </button>
-
-        {answerOpen && (
-          <div className="direct-answer-box__body">
-            <p className="direct-answer-box__text">
-              <RichInline text={target.note.directAnswer} />
-            </p>
-
-            {target.note.examKeyFormulas.length > 0 && (
-              <div className="formula-row">
-                {target.note.examKeyFormulas.map((f, idx) => (
-                  <div key={idx} className="formula-pill">
-                    <span className="formula-pill__label">{f.label}</span>
-                    <MathFormula latex={f.latex} />
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <TargetFormulaDiagramPanel
-              spec={diagramSpec}
-              onZoomDiagram={onZoomDiagram}
-            />
-
-            {target.note.scoringChecklist.length > 0 && (
-              <ul className="checklist-ul">
-                {target.note.scoringChecklist.map((pt, idx) => (
-                  <li key={idx}>
-                    <RichInline text={pt} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-      </section>
+      {/* For standard outline items keep direct answer above slides; for L25 show slide + 1..16 card FIRST */}
+      {!isL25Deck && directAnswerPanel}
 
       {/* Main 2-Column Workspace: Slide + Deep Notes + Practice Qs | Sticky PPT 导航答题卡 */}
       <div className="studio-grid">
@@ -319,6 +331,9 @@ export function SlideDeckStudio({
               <RichInline text={slideMeta.note.examTip} />
             </div>
           </section>
+
+          {/* 2.5 For L25 deck, render physical-quantity diagram & ECharts lab right below slide + deep notes */}
+          {isL25Deck && directAnswerPanel}
 
           {/* 3. Highest-Yield Practice Questions Specifically Matched to This Slide & Outline Point */}
           <PracticeQuestionBlock
