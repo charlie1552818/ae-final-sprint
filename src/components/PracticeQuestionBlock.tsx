@@ -31,12 +31,14 @@ interface PracticeQuestionBlockProps {
 
 const CAT_LABEL: Record<string, string> = {
   gdut_real: '广工历年真题',
-  probable_exam: '重点预测卷 (24-25A)',
+  probable_exam: '重点预测卷 · 24-25A',
   teacher_focus: '老师强调重点',
   mock_paper: '期末真题与汇总',
   ch5_sprint: '负反馈高分专项',
   textbook: '教材课后习题',
   ppt: '雨课堂与课件例题',
+  rain_inclass: '雨课堂课上习题',
+  rain_pre: '雨课堂预习测验',
   rain_hw: '雨课堂作业原题',
   chapter_drill: '章节强化题',
   uni_mock: '大学期末模拟卷',

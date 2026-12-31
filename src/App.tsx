@@ -28,7 +28,7 @@ import { OutlineSheetView } from './components/OutlineSheetView';
 import { SlideDeckStudio } from './components/SlideDeckStudio';
 
 const THEME_KEY = 'ae-final-sprint-theme-v1';
-const DATA_VERSION = '2026-12-29-v3-l25';
+const DATA_VERSION = '2026-12-31-v4-full-ppt-rc';
 
 type LightboxState =
   | { kind: 'img'; src: string; alt: string }
