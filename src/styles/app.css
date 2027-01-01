@@ -1102,6 +1102,23 @@
   transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
+.card-cell--code {
+  font-size: var(--text-13);
+  letter-spacing: -0.02em;
+}
+
+.t23-chapter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.t23-question-band {
+  margin-top: 0;
+}
+
 .card-cell:hover {
   background-color: var(--color-surface-2);
 }

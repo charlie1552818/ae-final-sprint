@@ -7,7 +7,7 @@
     "totalTargets": 56,
     "totalUniqueSlides": 516,
     "totalSlideCards": 961,
-    "totalPracticeQuestions": 722,
+    "totalPracticeQuestions": 731,
     "totalSourceDecks": 29
   },
   "outline": {
@@ -39847,6 +39847,28 @@
           "marginNote": "【级间负载折算】本题级间直接耦合无独立 $R_{\\mathrm{b2}}$，故 $R_{\\mathrm{i2}} = r_{\\mathrm{be2}} + (1+\\beta_2)(R_{\\mathrm{e2}}\\parallel R_{\\mathrm{L}})$，且 $R_{\\mathrm{c2}}$ 串在理想受控源上不进入公式，求 $\\dot{A}_{u1}$ 务必用 $R_{\\mathrm{c1}}\\parallel R_{\\mathrm{i2}}$。",
           "priorityTag": "必考公式",
           "focusTag": "第(2)(3)问 · 后级共集输入电阻 $R_{i2}$ 并入前级负载"
+        },
+        {
+          "corpusId": "tb-01157",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.5 多级放大电路",
+          "page": "P61",
+          "fullText": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{\\dot{U}_{\\mathrm{o}1}}{\\dot{U}_{\\mathrm{i}}}\\frac{\\dot{U}_{\\mathrm{o}2}}{\\dot{U}_{\\mathrm{i}2}}\\cdots\\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}n}} = \\dot{A}_{u1}\\dot{A}_{u2}\\cdots\\dot{A}_{un} \\tag{2-49}$$",
+          "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{\\dot{U}_{\\mathrm{o}1}}{\\dot{U}_{\\mathrm{i}}}\\frac{\\dot{U}_{\\mathrm{o}2}}{\\dot{U}_{\\mathrm{i}2}}\\cdots\\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}n}} = \\dot{A}_{u1}\\dot{A}_{u2}\\cdots\\dot{A}_{un} \\tag{2-49}$$",
+          "marginNote": "【多级总增益律】总增益等于考虑级间相互加载后各级增益之积：$\\dot{A}_{u1} < 0$、$0 < \\dot{A}_{u2} < 1$，相乘得到反相高增益，且末级射随器极高的 $R_{\\mathrm{i2}}$ 保护了前级增益不跌落。",
+          "priorityTag": "必考公式",
+          "focusTag": "第(3)问增益 · 两级电压增益相乘（CE 反相 × CC 同相）"
+        },
+        {
+          "corpusId": "tb-01018",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.4 共集放大电路和共基放大电路",
+          "page": "P54",
+          "fullText": "$$R_{\\mathrm{o}} = R_{\\mathrm{e}} // R'_{\\mathrm{o}} = R_{\\mathrm{e}} // \\left(\\frac{r_{\\mathrm{be}} + R_{\\mathrm{b}} // R_{\\mathrm{s}}}{1 + \\beta}\\right) \\tag{2-43}$$",
+          "highlight": "$$R_{\\mathrm{o}} = R_{\\mathrm{e}} // R'_{\\mathrm{o}} = R_{\\mathrm{e}} // \\left(\\frac{r_{\\mathrm{be}} + R_{\\mathrm{b}} // R_{\\mathrm{s}}}{1 + \\beta}\\right) \\tag{2-43}$$",
+          "marginNote": "【末级 $R_o$ 必考坑】将第一级共射输出电阻 $R_{\\mathrm{c1}}$ 作为第二级共集的等效信号源内阻代入式(2-43)（此处无外接 $R_{\\mathrm{b2}}$），得 $R_{\\mathrm{o}} = R_{\\mathrm{e2}} \\parallel \\frac{r_{\\mathrm{be2}} + R_{\\mathrm{c1}}}{1+\\beta_2}$，切勿遗漏 $R_{\\mathrm{c1}}$。",
+          "priorityTag": "易错提醒",
+          "focusTag": "第(3)问输出电阻 · 前级 $R_{c1}$ 作末级共集等效源内阻"
         }
       ]
     },
@@ -40242,6 +40264,28 @@
           "marginNote": "【必写校验步】算出 $U_{\\mathrm{DSQ}} = 3\\,\\mathrm{V}$ 后必须与预夹断电压 $U_{\\mathrm{GSQ}} - U_{\\mathrm{GS(off)}} = -2 - (-4) = 2\\,\\mathrm{V}$ 比较，满足 $3\\,\\mathrm{V} > 2\\,\\mathrm{V}$ 才算严格验证了恒流区假设。",
           "priorityTag": "易错提醒",
           "focusTag": "第(1)问校验 · 核对 $U_{DSQ}=3\\text{ V} > 2\\text{ V}$ 居恒流区"
+        },
+        {
+          "corpusId": "tb-01749",
+          "chapter": "第3章 场效应管及其放大电路",
+          "section": "3.2 场效应管放大电路",
+          "page": "P101",
+          "fullText": "$$\\dot{A}_u = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = \\frac{-g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{d} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-22}$$",
+          "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = \\frac{-g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{d} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-22}$$",
+          "marginNote": "【空载增益】由 $Q$ 点求得跨导 $g_{\\mathrm{m}} = 1.0\\,\\mathrm{mS}$，因题图无外接负载电阻（$R_{\\mathrm{L}} = \\infty$），式 (3-22) 退化为 $\\dot{A}_u = -g_{\\mathrm{m}} R_{\\mathrm{d}} = -1.0\\,\\mathrm{mS} \\times 5\\,\\mathrm{k\\Omega} = -5$。",
+          "priorityTag": "必考公式",
+          "focusTag": "第(2)问增益 · 空载共源 $\\dot{A}_u = -g_m R_d = -5$"
+        },
+        {
+          "corpusId": "tb-01751",
+          "chapter": "第3章 场效应管及其放大电路",
+          "section": "3.2 场效应管放大电路",
+          "page": "P101",
+          "fullText": "$$R_\\mathrm{i} = \\frac{\\dot{U}_\\mathrm{i}}{\\dot{i}_\\mathrm{i}} = R_\\mathrm{g} \\tag{3-23}$$",
+          "highlight": "$$R_\\mathrm{i} = \\frac{\\dot{U}_\\mathrm{i}}{\\dot{i}_\\mathrm{i}} = R_\\mathrm{g} \\tag{3-23}$$",
+          "marginNote": "【输入输出阻】自给偏压共源电路输入电阻直接等于 $R_{\\mathrm{g}} = 1\\,\\mathrm{M\\Omega}$；输出电阻按微变等效电路为 $R_{\\mathrm{o}} = R_{\\mathrm{d}} = 5\\,\\mathrm{k\\Omega}$（特别避开教材式 (3-24) 误印成 $R_{\\mathrm{g}}$ 的勘误坑！）。",
+          "priorityTag": "计算依据",
+          "focusTag": "第(2)问阻抗 · $R_i = 1\\text{ M}\\Omega$ 且 $R_o = R_d = 5\\text{ k}\\Omega$"
         }
       ]
     },
@@ -40395,6 +40439,28 @@
           "marginNote": "【跨导精算】JFET 跨导公式为 $g_{\\mathrm{m}} = \\frac{2}{|U_{\\mathrm{GS(off)}}|}\\sqrt{I_{\\mathrm{DSS}} I_{\\mathrm{DQ}}}$（教材该句 $I_{\\mathrm{DO}}$ 系 $I_{\\mathrm{DSS}}$ 笔误），代入 $4.5\\,\\mathrm{mA}$、$2.0\\,\\mathrm{mA}$、$3\\,\\mathrm{V}$ 恰得整数 $2.0\\,\\mathrm{mS}$。",
           "priorityTag": "计算依据",
           "focusTag": "第(2)问跨导 · 解析计算 Q 点跨导 $g_m = 2.0\\text{ mS}$"
+        },
+        {
+          "corpusId": "tb-01749",
+          "chapter": "第3章 场效应管及其放大电路",
+          "section": "3.2 场效应管放大电路",
+          "page": "P101",
+          "fullText": "$$\\dot{A}_u = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = \\frac{-g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{d} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-22}$$",
+          "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = \\frac{-g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{d} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-22}$$",
+          "marginNote": "【带载共源增益】源极电阻已被电容旁路，漏极交流负载 $R_{\\mathrm{d}} \\parallel R_{\\mathrm{L}} = 4 \\parallel 4 = 2.0\\,\\mathrm{k\\Omega}$，代入式 (3-22) 得 $\\dot{A}_u = -2.0\\,\\mathrm{mS} \\times 2.0\\,\\mathrm{k\\Omega} = -4.0$。",
+          "priorityTag": "必考公式",
+          "focusTag": "第(2)问增益 · 带载共源 $\\dot{A}_u = -4.0$"
+        },
+        {
+          "corpusId": "tb-01751",
+          "chapter": "第3章 场效应管及其放大电路",
+          "section": "3.2 场效应管放大电路",
+          "page": "P101",
+          "fullText": "$$R_\\mathrm{i} = \\frac{\\dot{U}_\\mathrm{i}}{\\dot{i}_\\mathrm{i}} = R_\\mathrm{g} \\tag{3-23}$$",
+          "highlight": "$$R_\\mathrm{i} = \\frac{\\dot{U}_\\mathrm{i}}{\\dot{i}_\\mathrm{i}} = R_\\mathrm{g} \\tag{3-23}$$",
+          "marginNote": "【三电阻输入阻】串联隔离电阻 $R_3 = 2\\,\\mathrm{M\\Omega}$ 把低阻分压网络 $R_1 \\parallel R_2 \\approx 83.3\\,\\mathrm{k\\Omega}$ 与栅极隔开，使 $R_{\\mathrm{i}} = 2.08\\,\\mathrm{M\\Omega}$；输出阻为 $R_{\\mathrm{o}} = R_{\\mathrm{d}} = 4\\,\\mathrm{k\\Omega}$。",
+          "priorityTag": "计算依据",
+          "focusTag": "第(2)问阻抗 · $R_i = R_3 + R_1 \\parallel R_2 \\approx 2.08\\text{ M}\\Omega$"
         }
       ]
     },
@@ -40771,6 +40837,17 @@
           "marginNote": "在“所有电容对交流短路”前提下，图(d)中并联在 $R_2$ 上的电容 $C$ 直接将输出端短接至反相端，构成第 6 章电压跟随器，中频交流增益严格为 $1$（而直流增益为 $1+R_2/R_1$）。",
           "priorityTag": "跨章原理",
           "focusTag": "图(d)跨章 · 交流短路 $R_2$ 后蜕变为单位增益电压跟随器"
+        },
+        {
+          "corpusId": "tb-02640",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P164",
+          "fullText": "如图5-26所示，根据诺顿定理，可将电流源等效变换成内阻为 $R_{\\mathrm{s}}$ 的电压源 $\\dot{U}_{\\mathrm{s}}$，再根据等效变换将求得的电压源表达式代入电压放大倍数。对于深度负反馈，忽略净输入电流，则有 $\\dot{I}_{\\mathrm{i}} \\approx \\dot{I}_{\\mathrm{f}}$；而恒流源的内阻很大，可近似看作开路，则有 $\\dot{I}_{\\mathrm{s}} \\approx \\dot{I}_{\\mathrm{i}} \\approx \\dot{I}_{\\mathrm{f}}$，因此 $\\dot{U}_{\\mathrm{s}} = \\dot{I}_{\\mathrm{s}} R_{\\mathrm{s}} \\approx \\dot{I}_{\\mathrm{f}} R_{\\mathrm{s}}$，表明电压 $\\dot{U}_{\\mathrm{s}}$ 几乎全部落在电阻 $R_{\\mathrm{s}}$ 上。",
+          "highlight": "对于深度负反馈，忽略净输入电流，则有 $\\dot{I}_{\\mathrm{i}} \\approx \\dot{I}_{\\mathrm{f}}$",
+          "marginNote": "图(e)中 $R_3$ 右端接 $\\mathrm{A}_2$ 输出端构成局部负反馈，顶部总反馈线只连 $R_1$、$\\mathrm{A}_1(+)$ 与 $R_{\\mathrm{L}}$ 上端；由 $\\mathrm{A}_1$ 虚短（$u_{1+}=0$）与虚断（$i_{1+}=0$）得输入电流 $\\dot{U}_{\\mathrm{i}}/R_1$ 全部流入负载 $R_{\\mathrm{L}}$，直接求出 $\\dot{A}_{u\\mathrm{f}}=+R_{\\mathrm{L}}/R_1$。",
+          "priorityTag": "深度估算",
+          "focusTag": "图(e)精解 · 顶部反馈线直连 $\\mathrm{A}_1(+)$ 与 $R_{\\mathrm{L}}$ 上端，虚短虚断得 $\\dot{I}_{\\mathrm{o}} = \\dot{U}_{\\mathrm{i}}/R_1$"
         }
       ]
     },
@@ -40822,6 +40899,28 @@
           "marginNote": "图(c)并联负载分压回反相端，图(f)借 $\\mathrm{A}_2$ 反相送回 $\\mathrm{A}_1$ 同相端，二者在 $\\dot{U}_{\\mathrm{o}}=0$ 时反馈均归零且输入与反馈分居运放两端，皆为交直流电压串联负反馈。",
           "priorityTag": "必背核心",
           "focusTag": "图(c)(f)标准 · 输出归零反馈消失、异端比较构电压串联负反馈"
+        },
+        {
+          "corpusId": "tb-02586",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P159",
+          "fullText": "号取自输出电流，并且反馈信号为电流，与输入电流求差后得到净输入电流，因此电路引入电流并联负反馈。",
+          "highlight": "取自输出电流，并且反馈信号为电流，与输入电流求差后得到净输入电流，因此电路引入电流并联负反馈。",
+          "marginNote": "图(d)与教材图 5-18(a) 同构：负载 $R_{\\mathrm{L}}$ 与 $R_4$ 串联，短接 $R_{\\mathrm{L}}$ 时电流反馈犹存且通过 $R_3$ 汇入反相输入节点分流，构成交直流电流并联负反馈。",
+          "priorityTag": "必背核心",
+          "focusTag": "图(d)标准 · 浮地负载串 $R_4$ 取流回反相节点构电流并联负反馈"
+        },
+        {
+          "corpusId": "tb-02563",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P157",
+          "fullText": "图5-14(a)所示电路中，若 $u_{\\mathrm{O}}$ 置0，则反馈量为0，电路引入了电压反馈。反馈信号取自输出电压，并且反馈信号为电流量，与输入电流求差后得到净输入电流，因此电路引入电压并联负反馈。",
+          "highlight": "若 $u_{\\mathrm{O}}$ 置0，则反馈量为0，电路引入了电压反馈。反馈信号取自输出电压，并且反馈信号为电流量，与输入电流求差后得到净输入电流，因此电路引入电压并联负反馈。",
+          "marginNote": "图(e)务必与图(d)对照：图(e)的负载 $R_{\\mathrm{L}}$ 一端接地，令 $u_{\\mathrm{O}}=0$ 时 T 型电阻网络反馈电流立即归零，同点汇入反相输入端，属于交直流电压并联负反馈。",
+          "priorityTag": "易错提醒",
+          "focusTag": "图(e)标准 · T 型反馈网络并接负载两端构电压并联负反馈"
         }
       ]
     },
@@ -40873,6 +40972,17 @@
           "marginNote": "图(c)为电流并联负反馈，$e_1$ 虚地与 $+V_{\\mathrm{CC}}$ 交流地使 $R_1, R_2$ 对 $i_{\\mathrm{c2}}\\approx i_{\\mathrm{e2}}$ 并联分流；按式(5-23)同步换算 $R_{\\mathrm{s}}$ 与 $R'_{\\mathrm{L}}=R_4\\parallel R_{\\mathrm{L}}$ 得 $(1+R_1/R_2)(R_4\\parallel R_{\\mathrm{L}})/R_{\\mathrm{s}}$。",
           "priorityTag": "必考公式",
           "focusTag": "图(c)公式 · 电流并联同时换算源内阻 $R_{\\mathrm{s}}$ 与总负载 $R_4\\parallel R_{\\mathrm{L}}$"
+        },
+        {
+          "corpusId": "tb-02647",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "fullText": "（2）当电路中引入电流负反馈时，输出量为电流，在计算电压放大倍数时需将输出电流转换为输出电压。输出电压 $\\dot{U}_{\\mathrm{o}} = \\dot{I}_{\\mathrm{o}} R_{\\mathrm{L}}'$，其中 $R_{\\mathrm{L}}'$ 为输出端所接的总负载，可能由单电阻，或多个电阻的串、并联构成。电流负反馈中，$\\dot{I}_{\\mathrm{o}}$ 常取自于输出级晶体管的集电极电流或发射极电流，而不是负载上的电流。",
+          "highlight": "输出电压 $\\dot{U}_{\\mathrm{o}} = \\dot{I}_{\\mathrm{o}} R_{\\mathrm{L}}'$，其中 $R_{\\mathrm{L}}'$ 为输出端所接的总负载，可能由单电阻，或多个电阻的串、并联构成。电流负反馈中，$\\dot{I}_{\\mathrm{o}}$ 常取自于输出级晶体管的集电极电流或发射极电流，而不是负载上的电流。",
+          "marginNote": "教材 P165 这条总结是图(c)(d)拿满分的关键：图(c)总负载为 $R_4\\parallel R_{\\mathrm{L}}$、图(d)总负载为 $R_8\\parallel R_{\\mathrm{L}}$，且图(d)三级共射反相必须冠负号。",
+          "priorityTag": "易错提醒",
+          "focusTag": "图(c)(d)防坑 · 电流负反馈输出端切忌漏并内部电阻 $R_4$ / $R_8$"
         }
       ]
     },
@@ -40924,6 +41034,17 @@
           "marginNote": "令 $\\dot{U}_{\\mathrm{o}}=0$ 时反馈电压归零判电压反馈；反馈送回差分另一管基极 $b_2$ 与输入 $b_1$ 串联相减判串联反馈；全直耦无电容故为交直流电压串联负反馈。",
           "priorityTag": "必背核心",
           "focusTag": "第(2)问标准 · 差分对异端电压比较构交直流电压串联负反馈"
+        },
+        {
+          "corpusId": "tb-02654",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "fullText": "$$\\dot{A}_{\\mathrm{f}} = \\frac{1}{\\dot{F}} = \\frac{1}{\\dot{F}_{uu}} = 1 + \\frac{R_{\\mathrm{f}}}{R_{\\mathrm{e1}}}$$",
+          "highlight": "$$\\dot{A}_{\\mathrm{f}} = \\frac{1}{\\dot{F}} = \\frac{1}{\\dot{F}_{uu}} = 1 + \\frac{R_{\\mathrm{f}}}{R_{\\mathrm{e1}}}$$",
+          "marginNote": "代入 $R_{\\mathrm{f}}=100\\,\\mathrm{k\\Omega}$、$R_{\\mathrm{b2}}=2\\,\\mathrm{k\\Omega}$ 得 $F_{uu}=1/51$，取倒数即得 $A_{u\\mathrm{f}}\\approx 1+100/2=51$，切勿漏掉“$1+$”误写成 $50$。",
+          "priorityTag": "必考公式",
+          "focusTag": "第(3)问计算 · 深度压串公式 $A_{u\\mathrm{f}}\\approx 1+100/2=51$"
         }
       ]
     },
@@ -41355,6 +41476,17 @@
           "marginNote": "由 $RC=100\\,\\mathrm{k\\Omega}\\times 20\\,\\mathrm{\\mu F}=2\\,\\mathrm{s}$ 且 $u_{\\mathrm{O3}}=-2.4\\,\\mathrm{V}$ 恒定，套用教材式 (6-9) 负负得正精确得出 $u_{\\mathrm{O4}}(0.1\\,\\mathrm{s})=+0.12\\,\\mathrm{V}$。",
           "priorityTag": "必考公式",
           "focusTag": "级 $\\mathrm{A}_4$ · 恒定输入反相积分式 (6-9) 算得 $u_{\\mathrm{O4}}(0.1\\,\\mathrm{s})=+0.12\\,\\mathrm{V}$"
+        },
+        {
+          "corpusId": "tb-03265",
+          "chapter": "第6章 集成运算放大器应用电路",
+          "section": "6.3 电压比较器",
+          "page": "P202",
+          "fullText": "将集成运放的同相输入端接地，反相输入端接输入电压就构成了反相过零电压比较器，如图 6-26(a)所示，对于反相过零电压比较器，当输入电压 $u_{\\mathrm{I}} < 0$ 时，由于 $u_{\\mathrm{P}} = 0$，故 $u_{\\mathrm{P}} > u_{\\mathrm{N}}$，输出高电平，即 $u_{\\mathrm{O}} = U_{\\mathrm{OM}}$。当输入电压 $u_{\\mathrm{I}} > 0$ 时，$u_{\\mathrm{P}} < u_{\\mathrm{N}}$，输出低电平，即 $u_{\\mathrm{O}} = -U_{\\mathrm{OM}}$，如图 6-26(c)所示。",
+          "highlight": "当输入电压 $u_{\\mathrm{I}} > 0$ 时，$u_{\\mathrm{P}} < u_{\\mathrm{N}}$，输出低电平，即 $u_{\\mathrm{O}} = -U_{\\mathrm{OM}}$",
+          "marginNote": "运放 $\\mathrm{A}_5$ 无反馈环路构成反相过零比较器，因 $u_{-5}=+0.12\\,\\mathrm{V} > u_{+5}=0\\,\\mathrm{V}$，按教材结论直接饱和输出 $-U_{\\mathrm{OM}}=-15\\,\\mathrm{V}$。",
+          "priorityTag": "高频考点",
+          "focusTag": "级 $\\mathrm{A}_5$ · 开环反相过零比较器见正输入 $+0.12\\,\\mathrm{V}$ 立即负饱和 $-15\\,\\mathrm{V}$"
         }
       ]
     },
@@ -41508,6 +41640,28 @@
           "marginNote": "注意图(c)的 $R_1=10\\,\\mathrm{k\\Omega}$ 接 $+3\\,\\mathrm{V}$、$R_2=20\\,\\mathrm{k\\Omega}$ 接 $u_{\\mathrm{O}}$，与教材图 6-32(a) 的电阻下标恰互换，代入叠加式算得 $U_{\\mathrm{T}-}=0\\,\\mathrm{V}$、$U_{\\mathrm{T}+}=+4\\,\\mathrm{V}$，为顺时针滞回环。",
           "priorityTag": "必考公式",
           "focusTag": "图(c)反相滞回 · 套用带参考反相滞回式 (6-31) 精确算出 $U_{\\mathrm{T}-}=0\\,\\mathrm{V}, U_{\\mathrm{T}+}=+4\\,\\mathrm{V}$"
+        },
+        {
+          "corpusId": "tb-03360",
+          "chapter": "第6章 集成运算放大器应用电路",
+          "section": "6.3 电压比较器",
+          "page": "P207",
+          "fullText": "$$u_{\\mathrm{P}} = \\frac{R_2}{R_1 + R_2} u_{\\mathrm{I}} - \\frac{R_1}{R_1 + R_2} U_{\\mathrm{Z}}$$",
+          "highlight": "$$u_{\\mathrm{P}} = \\frac{R_2}{R_1 + R_2} u_{\\mathrm{I}} - \\frac{R_1}{R_1 + R_2} U_{\\mathrm{Z}}$$",
+          "marginNote": "类比教材例 6-3 同相滞回比较器叠加式，将反相端参考电压 $+3\\,\\mathrm{V}$ 令等于 $u_+=(2u_{\\mathrm{I}}+u_{\\mathrm{O}})/3$，分别代入 $\\mp 6\\,\\mathrm{V}$ 解出 $+7.5\\,\\mathrm{V}$ 与 $+1.5\\,\\mathrm{V}$，为逆时针滞回环。",
+          "priorityTag": "必考公式",
+          "focusTag": "图(d)同相滞回 · 对照例 6-3 叠加式反解出 $U_{\\mathrm{T}+}=+7.5\\,\\mathrm{V}, U_{\\mathrm{T}-}=+1.5\\,\\mathrm{V}$"
+        },
+        {
+          "corpusId": "tb-03370",
+          "chapter": "第6章 集成运算放大器应用电路",
+          "section": "6.3 电压比较器",
+          "page": "P208",
+          "fullText": "窗口比较器有两个阈值，即上限阈值 $U_{\\mathrm{T1}}$ 和下限阈值 $U_{\\mathrm{T2}}$。它可以检测输入信号是否处于这两个阈值所限定的“窗口”范围内，能更精确地对输入信号进行判定。图 6-32 所示为窗口比较器的电路图及传输特性。",
+          "highlight": "窗口比较器有两个阈值，即上限阈值 $U_{\\mathrm{T1}}$ 和下限阈值 $U_{\\mathrm{T2}}$。它可以检测输入信号是否处于这两个阈值所限定的“窗口”范围内",
+          "marginNote": "图(e)两运放设定上下门限 $\\pm 3\\,\\mathrm{V}$ 以检测信号是否落入窗口 $(-3, +3)\\,\\mathrm{V}$ 内；同时须识别原书图中二极管方向误画导致或门死锁的勘误点，按正确与门意图作答。",
+          "priorityTag": "概念辨析",
+          "focusTag": "图(e)窗口判别 · 双门限 $-3\\,\\mathrm{V}$ 与 $+3\\,\\mathrm{V}$ 构成窗口检测，并辨析原图二极管方向"
         }
       ]
     },
@@ -41610,6 +41764,17 @@
           "marginNote": "教材图 7-8 说明了同轴双联调频原理：串联臂与并联臂均由固定电阻 $R_1=10\\,\\mathrm{k\\Omega}$ 串联同轴可变电阻 $R_2\\in[0,100\\,\\mathrm{k\\Omega}]$ 组成，始终保持两臂等效电阻相等并避免调零短路。",
           "priorityTag": "必背核心",
           "focusTag": "第 (2) 问结构 · 同轴双联可变电阻 $R_2$ 串联固定电阻 $R_1$ 同步调频"
+        },
+        {
+          "corpusId": "tb-03549",
+          "chapter": "第7章 波形发生电路",
+          "section": "7.1 正弦波振荡电路",
+          "page": "P222",
+          "fullText": "$$f_0 = \\frac{1}{2\\pi RC} \\tag{7-5}$$",
+          "highlight": "$$f_0 = \\frac{1}{2\\pi RC} \\tag{7-5}$$",
+          "marginNote": "分别将最大等效电阻 $110\\,\\mathrm{k\\Omega}$ 与最小等效电阻 $10\\,\\mathrm{k\\Omega}$ 配合 $C=0.01\\,\\mu\\mathrm{F}$ 代入式 (7-5)，求得频率可调范围为 $144.7\\,\\mathrm{Hz}\\sim 1.59\\,\\mathrm{kHz}$。",
+          "priorityTag": "计算依据",
+          "focusTag": "第 (2) 问计算 · 代入 $R_{\\mathrm{eff}}\\in[10,110]\\,\\mathrm{k\\Omega}$ 求上下限频率"
         }
       ]
     },
@@ -41712,6 +41877,28 @@
           "marginNote": "利用式 (7-27) 恒压线性积分关系，代入 $u_{\\mathrm{I}}=1\\,\\mathrm{V}$、$u_{\\mathrm{O1}}(0)=0$ 得斜坡 $u_{\\mathrm{O1}}(t)=-t/(RC)$，再令其等于下门限 $-4\\,\\mathrm{V}$ 立解 $t_1=4RC=4\\times 10^5 C$。",
           "priorityTag": "计算依据",
           "focusTag": "第 (2) 问斜坡 · 恒压 $1\\,\\mathrm{V}$ 阶跃反相积分导出 $u_{\\mathrm{O1}}(t)=-t/(RC)$"
+        },
+        {
+          "corpusId": "tb-03325",
+          "chapter": "第6章 集成运算放大器应用电路",
+          "section": "6.3 电压比较器",
+          "page": "P205",
+          "fullText": "故当输入电压 $u_{\\mathrm{I}}$ 减小到 $U_{\\mathrm{T1}} = -[R_2 / (R_3 + R_2)] U_{\\mathrm{Z}}$ 时，运放才由原先的低电平跃变为高电平，$u_{\\mathrm{O}}$ 变为 $U_{\\mathrm{Z}}$。",
+          "highlight": "故当输入电压 $u_{\\mathrm{I}}$ 减小到 $U_{\\mathrm{T1}} = -[R_2 / (R_3 + R_2)] U_{\\mathrm{Z}}$ 时，运放才由原先的低电平跃变为高电平",
+          "marginNote": "跨章调用 6.3 节滞回翻转判据：输入斜坡 $u_{\\mathrm{O1}}$ 单调下降穿越下门限 $-4\\,\\mathrm{V}$ 瞬间，$u_{\\mathrm{O2}}$ 由 $-12\\,\\mathrm{V}$ 跃变为 $+12\\,\\mathrm{V}$；门限随即切为 $+4\\,\\mathrm{V}$ 故不再二次翻转。",
+          "priorityTag": "必背核心",
+          "focusTag": "翻转瞬间 · $u_{\\mathrm{O1}}$ 降至 $-4\\,\\mathrm{V}$ 触发 $u_{\\mathrm{O2}}$ 由 $-12\\,\\mathrm{V}$ 上跳至 $+12\\,\\mathrm{V}$"
+        },
+        {
+          "corpusId": "tb-03077",
+          "chapter": "第6章 集成运算放大器应用电路",
+          "section": "6.1 基本运算电路",
+          "page": "P191",
+          "fullText": "当输入为阶跃信号时，则输出电压波形如图 6-11（a）所示。当输入为方波和正弦波时，输出电压波形分别如图（b）和图（c）所示。可见，利用积分运算电路可以实现方波-三角波的波形变换和正弦-余弦的移相功能。",
+          "highlight": "当输入为阶跃信号时，则输出电压波形如图 6-11（a）所示。",
+          "marginNote": "跨章呼应图 6-11(a) 阶跃积分波形：实际运放受电源 $\\pm 12\\,\\mathrm{V}$ 限制，$u_{\\mathrm{O1}}(t)=-t/(RC)$ 在 $t=12RC$ 达到 $-12\\,\\mathrm{V}$ 后即进入负饱和平台，画图切忌漏画水平饱和段。",
+          "priorityTag": "易错提醒",
+          "focusTag": "饱和平台提醒 · 跨章 Ch6 阶跃积分在 $t=12RC$ 触及 $-12\\,\\mathrm{V}$ 饱和"
         }
       ]
     },
@@ -41865,6 +42052,28 @@
           "marginNote": "跨章调用 6.3 节电压比较准则：$\\mathrm{A}_3$ 同相端接 $u_{\\mathrm{I}}$、反相端接三角波 $u_{\\mathrm{O1}}$，在水平线 $u_{\\mathrm{I}}=2.5\\,\\mathrm{V}$ 与三角波交点处翻转，凡 $u_{\\mathrm{O1}}<u_{\\mathrm{I}}$ 区间输出 $+12\\,\\mathrm{V}$。",
           "priorityTag": "电路判别",
           "focusTag": "第 (1)(2) 问 $\\mathrm{A}_3$ · 跨章 Ch6 电压比较器实现直流截切 PWM 调制"
+        },
+        {
+          "corpusId": "tb-03721",
+          "chapter": "第7章 波形发生电路",
+          "section": "7.2 非正弦波发生电路",
+          "page": "P234",
+          "fullText": "矩形波在一个周期内 $u_{\\mathrm{O}}=+U_{\\mathrm{Z}}$ 的时间跨度与周期 $T$ 之比称为占空比 $q$。图 7-21 所示电路的占空比 $q=\\frac{1}{2}$。",
+          "highlight": "矩形波在一个周期内 $u_{\\mathrm{O}}=+U_{\\mathrm{Z}}$ 的时间跨度与周期 $T$ 之比称为占空比 $q$。",
+          "marginNote": "结合占空比定义与等腰三角波的匀速线性斜率，高电平时间占比等于纵轴长度占比 $D=\\frac{u_{\\mathrm{I}}-(-9)}{18}=\\frac{1}{2}+\\frac{u_{\\mathrm{I}}}{18}$；当 $u_{\\mathrm{I}}=2.5\\,\\mathrm{V}$ 时得 $D\\approx 63.9\\%$。",
+          "priorityTag": "必背核心",
+          "focusTag": "占空比推导 · 由三角波线性几何比例得 $D=\\frac{1}{2}+\\frac{u_{\\mathrm{I}}}{18}$"
+        },
+        {
+          "corpusId": "tb-03752",
+          "chapter": "第7章 波形发生电路",
+          "section": "7.2 非正弦波发生电路",
+          "page": "P237",
+          "fullText": "其中，$u_{\\mathrm{O}1}$ 为滞回比较器的输出电压，$u_{\\mathrm{O}}$ 为积分电路的输出电压。滞回比较器的翻转发生在 $u_{\\mathrm{P}1}=u_{\\mathrm{N}1}=0$ 时刻，$u_{\\mathrm{N}1}$ 为滞回比较器反相输入端的电压，在图 7-24 中接地。",
+          "highlight": "滞回比较器的翻转发生在 $u_{\\mathrm{P}1}=u_{\\mathrm{N}1}=0$ 时刻，$u_{\\mathrm{N}1}$ 为滞回比较器反相输入端的电压",
+          "marginNote": "紧扣同相滞回比较器翻转条件 $u_{\\mathrm{P2}}=0$：凡令积分信号中断或归零使 $u_{\\mathrm{P2}}$ 无法过零的元件故障（如 $R_2$ 开路、$C$ 短路、$R_1$ 开路、$R_3$ 短路）都会导致 $u_{\\mathrm{O2}}$ 恒锁 $+12\\,\\mathrm{V}$。",
+          "priorityTag": "易错提醒",
+          "focusTag": "第 (3) 问故障诊断 · 破坏 $u_{\\mathrm{P2}}$ 过零翻转条件即致 $u_{\\mathrm{O2}}$ 恒锁 $+12\\,\\mathrm{V}$"
         }
       ]
     },
@@ -66251,6 +66460,619 @@
           "marginNote": "【名词/判断必背】高频简答/填空核心：深度负反馈实质=忽略净输入量（$\\dot{X}_{\\mathrm{i}}\\approx\\dot{X}_{\\mathrm{f}}$，对应虚短 $u'_{\\mathrm{i}}\\approx 0$ 与虚断 $i'_{\\mathrm{i}}\\approx 0$）。",
           "priorityTag": "必背核心",
           "focusTag": "5.3 深度负反馈放大电路 · 基本组态动态指标"
+        }
+      ]
+    },
+    "AE-TB-C02-Q16": {
+      "id": "AE-TB-C02-Q16",
+      "paperId": 12,
+      "paperTitle": "教材课后习题 · 第 2 章 双极型晶体管及其基本放大电路（2-1 ~ 2-16）",
+      "paperCategory": "teacher_focus",
+      "num": 16,
+      "type": "问答题",
+      "score": "10分",
+      "chapterId": "ch2",
+      "sourceLabel": "教材第2章习题 2-6",
+      "stemMarkdown": "【教材习题 2-6】电路如题 2-6 图所示，晶体管导通时 $U_{\\mathrm{BEQ}} = 0.7\\,\\mathrm{V}$，$\\beta = 50$。试分析 $V_{\\mathrm{BB}}$ 为 $0\\,\\mathrm{V}$、$1\\,\\mathrm{V}$、$3\\,\\mathrm{V}$ 三种情况下晶体管的工作状态及输出电压 $u_{\\mathrm{O}}$ 的值。\n\n![题 2-6 图](circuits/ex_2_6.svg)",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "**【严格对应考点】**\n- **主考点**：`kc-ch2-2`（§2.1.3 晶体管三区判别步骤与教材 P29 例 2-1 同源解法 · P28–P30）。\n- **核心公式**：基极电流 $I_{\\mathrm{B}} = \\dfrac{V_{\\mathrm{BB}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}}$、临界饱和集电极电流 $I_{\\mathrm{CS}} = \\dfrac{V_{\\mathrm{CC}} - U_{\\mathrm{CES}}}{R_{\\mathrm{c}}}$、临界饱和基极电流 $I_{\\mathrm{BS}} = \\dfrac{I_{\\mathrm{CS}}}{\\beta}$、输出电压 $u_{\\mathrm{O}} = U_{\\mathrm{CE}} = V_{\\mathrm{CC}} - I_{\\mathrm{C}} R_{\\mathrm{c}}$。\n\n**【审题破题与等效思路】**\n本题与教材 P29 **例 2-1** 完全同源，是判断晶体管静态工作状态的经典**临界电流法（或假设放大反证法）**示范题：\n1. **先求临界饱和基准 $I_{\\mathrm{BS}}$（一劳永逸）**：固定输出回路参数 $V_{\\mathrm{CC}} = 12\\,\\mathrm{V}$、$R_{\\mathrm{c}} = 1\\,\\mathrm{k\\Omega}$、$\\beta = 50$，管子刚好进入饱和时的最大集电极电流上限为 $I_{\\mathrm{CS}} = \\dfrac{V_{\\mathrm{CC}} - U_{\\mathrm{CES}}}{R_{\\mathrm{c}}}$，对应临界基极电流 $I_{\\mathrm{BS}} = I_{\\mathrm{CS}}/\\beta$。只要比较各工况下的实际 $I_{\\mathrm{B}}$ 与 $0$、$I_{\\mathrm{BS}}$ 的大小即可秒判三态：\n   - $V_{\\mathrm{BB}} \\le U_{\\mathrm{on}} \\implies I_{\\mathrm{B}} = 0$（**截止区**，$u_{\\mathrm{O}} = V_{\\mathrm{CC}}$）；\n   - $0 < I_{\\mathrm{B}} < I_{\\mathrm{BS}} \\implies$ **放大区**（$I_{\\mathrm{C}} = \\beta I_{\\mathrm{B}}$，$u_{\\mathrm{O}} = V_{\\mathrm{CC}} - I_{\\mathrm{C}} R_{\\mathrm{c}}$）；\n   - $I_{\\mathrm{B}} \\ge I_{\\mathrm{BS}} \\implies$ **饱和区**（$I_{\\mathrm{C}} = I_{\\mathrm{CS}} < \\beta I_{\\mathrm{B}}$，$u_{\\mathrm{O}} = U_{\\mathrm{CES}}$）。\n2. **严防“硬套 $I_{\\mathrm{C}} = \\beta I_{\\mathrm{B}}$ 算出负电压”**：如果第 3 档误套放大公式，会算出 $I_{\\mathrm{C}} = 23\\,\\mathrm{mA}$、$u_{\\mathrm{O}} = 12 - 23 = -11\\,\\mathrm{V}$——单正电源电路中无源电阻支路不可能出现负电位！这一矛盾恰好是晶体管进入**饱和区**的铁证。\n\n**【分步严密推导与完整解答】**\n\n### 预备步骤：求临界饱和电流 $I_{\\mathrm{CS}}$ 与 $I_{\\mathrm{BS}}$\n由题 2-6 图知 $V_{\\mathrm{CC}} = 12\\,\\mathrm{V}$，$R_{\\mathrm{c}} = 1\\,\\mathrm{k\\Omega}$，$R_{\\mathrm{b}} = 5\\,\\mathrm{k\\Omega}$，$\\beta = 50$，$U_{\\mathrm{BEQ}} = 0.7\\,\\mathrm{V}$。取硅管典型饱和管压降 $U_{\\mathrm{CES}} \\approx 0.3\\,\\mathrm{V}$（若理想近似忽略 $U_{\\mathrm{CES}} \\approx 0\\,\\mathrm{V}$ 也一并列出对照）：\n$$I_{\\mathrm{CS}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{CES}}}{R_{\\mathrm{c}}} = \\frac{12\\,\\mathrm{V} - 0.3\\,\\mathrm{V}}{1\\,\\mathrm{k\\Omega}} = 11.7\\,\\mathrm{mA} \\qquad (\\text{理想近似 } U_{\\mathrm{CES}} \\approx 0\\,\\mathrm{V}\\text{ 时 } I_{\\mathrm{CS}} = 12\\,\\mathrm{mA})$$\n$$I_{\\mathrm{BS}} = \\frac{I_{\\mathrm{CS}}}{\\beta} = \\frac{11.7\\,\\mathrm{mA}}{50} = 0.234\\,\\mathrm{mA} = 234\\,\\mathrm{\\mu A} \\qquad (\\text{理想近似时 } I_{\\mathrm{BS}} = \\frac{12\\,\\mathrm{mA}}{50} = 0.24\\,\\mathrm{mA})$$\n\n### （1）当 $V_{\\mathrm{BB}} = 0\\,\\mathrm{V}$ 时\n- 发射结外加电压 $u_{\\mathrm{BE}} = 0\\,\\mathrm{V} < U_{\\mathrm{on}}$（未达到硅管导通门槛），发射结零偏未导通；\n- 因此 $I_{\\mathrm{B}} = 0$，$I_{\\mathrm{C}} = 0$，晶体管处于**截止状态**；\n- 集电极电阻 $R_{\\mathrm{c}}$ 上无压降，输出电压为：\n  $$u_{\\mathrm{O}} = V_{\\mathrm{CC}} - I_{\\mathrm{C}} R_{\\mathrm{c}} = 12\\,\\mathrm{V} - 0 = \\mathbf{12\\,\\mathrm{V}}$$\n\n### （2）当 $V_{\\mathrm{BB}} = 1\\,\\mathrm{V}$ 时\n- 发射结正偏导通（$V_{\\mathrm{BB}} = 1\\,\\mathrm{V} > 0.7\\,\\mathrm{V}$），基极电流：\n  $$I_{\\mathrm{B}} = \\frac{V_{\\mathrm{BB}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}} = \\frac{1\\,\\mathrm{V} - 0.7\\,\\mathrm{V}}{5\\,\\mathrm{k\\Omega}} = 0.06\\,\\mathrm{mA} = 60\\,\\mathrm{\\mu A}$$\n- 判态：$0 < I_{\\mathrm{B}} = 0.06\\,\\mathrm{mA} < I_{\\mathrm{BS}} \\approx 0.234\\,\\mathrm{mA}$，晶体管处于**放大状态**；\n- 此时 $I_{\\mathrm{C}} = \\beta I_{\\mathrm{B}}$ 成立：\n  $$I_{\\mathrm{C}} = 50 \\times 0.06\\,\\mathrm{mA} = 3\\,\\mathrm{mA}$$\n  $$u_{\\mathrm{O}} = V_{\\mathrm{CC}} - I_{\\mathrm{C}} R_{\\mathrm{c}} = 12\\,\\mathrm{V} - 3\\,\\mathrm{mA} \\times 1\\,\\mathrm{k\\Omega} = \\mathbf{9\\,\\mathrm{V}}$$\n  （复核：$u_{\\mathrm{CE}} = 9\\,\\mathrm{V} > u_{\\mathrm{BE}} = 0.7\\,\\mathrm{V}$，集电结确实反偏，确认放大状态！）\n\n### （3）当 $V_{\\mathrm{BB}} = 3\\,\\mathrm{V}$ 时\n- 发射结正偏导通，基极电流：\n  $$I_{\\mathrm{B}} = \\frac{V_{\\mathrm{BB}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}} = \\frac{3\\,\\mathrm{V} - 0.7\\,\\mathrm{V}}{5\\,\\mathrm{k\\Omega}} = 0.46\\,\\mathrm{mA} = 460\\,\\mathrm{\\mu A}$$\n- 判态：由于 $I_{\\mathrm{B}} = 0.46\\,\\mathrm{mA} > I_{\\mathrm{BS}} \\approx 0.234\\,\\mathrm{mA}$（约临界饱和电流的 2 倍；若假设放大得 $\\beta I_{\\mathrm{B}} = 23\\,\\mathrm{mA} > I_{\\mathrm{CS}}$，算出 $u_{\\mathrm{CE}} = -11\\,\\mathrm{V} < 0$ 矛盾），故晶体管已进入**饱和状态**；\n- 饱和区中 $I_{\\mathrm{C}} = I_{\\mathrm{CS}} \\approx 11.7\\,\\mathrm{mA} < \\beta I_{\\mathrm{B}}$，集-射间被钳位在饱和管压降：\n  $$u_{\\mathrm{O}} = U_{\\mathrm{CES}} \\approx \\mathbf{0.3\\,\\mathrm{V}} \\qquad (\\text{理想近似时 } u_{\\mathrm{O}} \\approx \\mathbf{0\\,\\mathrm{V}})$$\n\n**【交卷复核与易错提醒】**\n1. **单调性直观校验**：随着输入直流电压 $V_{\\mathrm{BB}}$ 从 $0\\,\\mathrm{V} \\to 1\\,\\mathrm{V} \\to 3\\,\\mathrm{V}$ 递增，晶体管必然按“**截止 $\\to$ 放大 $\\to$ 饱和**”单调演进，而输出电压 $u_{\\mathrm{O}}$ 从 $12\\,\\mathrm{V} \\to 9\\,\\mathrm{V} \\to 0.3\\,\\mathrm{V}$ 单调下降（共射反相特性），逻辑完全自洽。\n2. **饱和区公式禁区**：一旦判入饱和区，**$I_{\\mathrm{C}} = \\beta I_{\\mathrm{B}}$ 立即失效**！必须改由输出回路与 $U_{\\mathrm{CES}}$ 求 $I_{\\mathrm{C}} = I_{\\mathrm{CS}}$，而 $u_{\\mathrm{O}}$ 直接写 $U_{\\mathrm{CES}} \\approx 0.3\\,\\mathrm{V}$（同时注明理想近似 $0\\,\\mathrm{V}$ 兼顾两种阅卷计算标准）。\n3. **临界阈值反推复核**：可顺手反算刚好饱和的输入电压 $V_{\\mathrm{BB,crit}} = U_{\\mathrm{BEQ}} + I_{\\mathrm{BS}} R_{\\mathrm{b}} \\approx 0.7 + 0.234 \\times 5 = 1.87\\,\\mathrm{V}$，对照三档输入 $0 < 0.7 < 1 < 1.87 < 3$，三态落点一目了然！",
+      "hasDiagram": true,
+      "anchors": [
+        {
+          "corpusId": "tb-00624",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.1 晶体三极管",
+          "page": "P29",
+          "fullText": "【例 2-1】 电路如图 2-6 所示，晶体管导通时 $U_{\\mathrm{BE}} = 0.7\\,\\mathrm{V}$，电流放大系数 $\\bar{\\beta} = 100$。当 $U_{\\mathrm{I}}$ 分别为 $-2\\,\\mathrm{V}$、$2\\,\\mathrm{V}$ 和 $6\\,\\mathrm{V}$ 时，试判断晶体管的工作状态。",
+          "highlight": "【例 2-1】 电路如图 2-6 所示，晶体管导通时 $U_{\\mathrm{BE}} = 0.7\\,\\mathrm{V}$，电流放大系数 $\\bar{\\beta} = 100$。",
+          "marginNote": "【教材母题同源】本题与 P29 例 2-1 属于同一题型：给定多档输入直流电平，先求临界饱和基极电流 $I_{\\mathrm{BS}} = \\frac{V_{\\mathrm{CC}}-U_{\\mathrm{CES}}}{\\beta R_{\\mathrm{c}}} \\approx 0.234\\,\\mathrm{mA}$，再逐档对比 $I_{\\mathrm{B}}$ 秒定工作区。",
+          "priorityTag": "必考核心",
+          "focusTag": "同源例题 · 对照教材例 2-1 三档输入判态法"
+        },
+        {
+          "corpusId": "tb-00621",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.1 晶体三极管",
+          "page": "P29",
+          "fullText": "(1) 计算 $u_{\\mathrm{BE}}$，若 $u_{\\mathrm{BE}} \\leqslant U_{\\mathrm{on}}$，则判断发射结是反向偏置，晶体管处于截止状态。",
+          "highlight": "(1) 计算 $u_{\\mathrm{BE}}$，若 $u_{\\mathrm{BE}} \\leqslant U_{\\mathrm{on}}$，则判断发射结是反向偏置，晶体管处于截止状态。",
+          "marginNote": "【工况 1 依据】当 $V_{\\mathrm{BB}} = 0\\,\\mathrm{V}$ 时发射结零偏未导通，$I_{\\mathrm{B}}=0, I_{\\mathrm{C}}=0$，输出端无压降损失，故 $u_{\\mathrm{O}} = V_{\\mathrm{CC}} = 12\\,\\mathrm{V}$。",
+          "priorityTag": "计算依据",
+          "focusTag": "工况(1)截止 · $V_{BB}=0\\,\\mathrm{V}$ 时发射结零偏截止"
+        },
+        {
+          "corpusId": "tb-00622",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.1 晶体三极管",
+          "page": "P29",
+          "fullText": "(2) 若发射结正向偏置 $u_{\\mathrm{BE}} > U_{\\mathrm{on}}$，且 $u_{\\mathrm{CE}} \\geqslant u_{\\mathrm{BE}}$，则晶体管处于放大状态。根据输入回路 KVL 计算 $i_{\\mathrm{B}}$，再根据 $i_{\\mathrm{C}} = \\beta i_{\\mathrm{B}}$ 计算 $i_{\\mathrm{C}}$，最后根据 $i_{\\mathrm{C}}$ 计算 $u_{\\mathrm{CE}}$。",
+          "highlight": "根据输入回路 KVL 计算 $i_{\\mathrm{B}}$，再根据 $i_{\\mathrm{C}} = \\beta i_{\\mathrm{B}}$ 计算 $i_{\\mathrm{C}}$，最后根据 $i_{\\mathrm{C}}$ 计算 $u_{\\mathrm{CE}}$。",
+          "marginNote": "【工况 2 依据】输入 $1\\,\\mathrm{V}$ 得 $I_{\\mathrm{B}} = 60\\,\\mathrm{\\mu A} < I_{\\mathrm{BS}}$，按 KVL 顺推 $I_{\\mathrm{C}} = 3\\,\\mathrm{mA}$、$u_{\\mathrm{O}} = 9\\,\\mathrm{V} > 0.7\\,\\mathrm{V}$，严格证实处于放大区。",
+          "priorityTag": "深度估算",
+          "focusTag": "工况(2)放大 · $V_{BB}=1\\,\\mathrm{V}$ 时线性区递推求 $u_O$"
+        },
+        {
+          "corpusId": "tb-00623",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.1 晶体三极管",
+          "page": "P29",
+          "fullText": "(3) 若发射结正向偏置 $u_{\\mathrm{BE}} > U_{\\mathrm{on}}$，且 $u_{\\mathrm{CE}} < u_{\\mathrm{BE}}$，则晶体管处于饱和状态，此时 $i_{\\mathrm{C}} < \\beta i_{\\mathrm{B}}$。",
+          "highlight": "(3) 若发射结正向偏置 $u_{\\mathrm{BE}} > U_{\\mathrm{on}}$，且 $u_{\\mathrm{CE}} < u_{\\mathrm{BE}}$，则晶体管处于饱和状态，此时 $i_{\\mathrm{C}} < \\beta i_{\\mathrm{B}}$。",
+          "marginNote": "【工况 3 防错】$V_{\\mathrm{BB}}=3\\,\\mathrm{V}$ 时 $I_{\\mathrm{B}}=0.46\\,\\mathrm{mA} > I_{\\mathrm{BS}}$，切不可再用 $\\beta I_{\\mathrm{B}}$ 算成负压！管子进入饱和区后 $i_{\\mathrm{C}} < \\beta i_{\\mathrm{B}}$，$u_{\\mathrm{O}}$ 被钳位在 $U_{\\mathrm{CES}} \\approx 0.3\\,\\mathrm{V}$。",
+          "priorityTag": "易错提醒",
+          "focusTag": "工况(3)饱和 · $V_{BB}=3\\,\\mathrm{V}$ 时 $I_B > I_{BS}$ 进饱和区"
+        }
+      ]
+    },
+    "AE-TB-C02-Q17": {
+      "id": "AE-TB-C02-Q17",
+      "paperId": 12,
+      "paperTitle": "教材课后习题 · 第 2 章 双极型晶体管及其基本放大电路（2-1 ~ 2-16）",
+      "paperCategory": "teacher_focus",
+      "num": 17,
+      "type": "问答题",
+      "score": "10分",
+      "chapterId": "ch2",
+      "sourceLabel": "教材第2章习题 2-7",
+      "stemMarkdown": "【教材习题 2-7】已知电路如题 2-7 图所示。晶体管的 $\\beta = 100$，$r_{\\mathrm{be}} = 1\\,\\mathrm{k\\Omega}$。\n\n（1）现已测得静态管压降 $U_{\\mathrm{CEQ}} = 6\\,\\mathrm{V}$，估算 $R_{\\mathrm{b}}$ 约为多少；\n\n（2）已知负载电阻 $R_{\\mathrm{L}} = 5\\,\\mathrm{k\\Omega}$。若保持 $R_{\\mathrm{b}}$ 不变，为了使输入电压有效值为 $1\\,\\mathrm{mV}$ 时输出电压有效值大于 $220\\,\\mathrm{mV}$，则 $R_{\\mathrm{c}}$ 至少应选取多少？\n\n![题 2-7 图](circuits/ex_2_7.svg)",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "**【严格对应考点】**\n- **主考点**：`kc-ch2-4`（§2.3.2 固定偏置共射电路静态分析 · P38–P39）与 `kc-ch2-5`（§2.3.3 小信号微变等效电路增益计算 · P45–P46）。\n- **核心公式**：$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}}$、$I_{\\mathrm{BQ}} = \\dfrac{V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}}$、$\\dot{A}_u = -\\dfrac{\\beta (R_{\\mathrm{c}} \\parallel R_{\\mathrm{L}})}{r_{\\mathrm{be}}}$。\n\n**【审题破题与等效思路】**\n这是一道典型的“**由指标反求元件参数（逆向设计题）**”，分静态与动态两条逆向链路：\n1. **第（1）问（静态逆推）**：已知输出端测得的 $U_{\\mathrm{CEQ}} = 6\\,\\mathrm{V}$ 与 $V_{\\mathrm{CC}} = 12\\,\\mathrm{V}, R_{\\mathrm{c}} = 3\\,\\mathrm{k\\Omega}$，先从**输出直流回路**倒推 $I_{\\mathrm{CQ}}$，再由放大区关系求 $I_{\\mathrm{BQ}} = I_{\\mathrm{CQ}} / \\beta$，最后回代**输入直流回路**反解 $R_{\\mathrm{b}}$。\n2. **第（2）问（动态逆推 + 饱和边界校验）**：保持 $R_{\\mathrm{b}}$ 不变意味着 $I_{\\mathrm{BQ}}$、$I_{\\mathrm{CQ}}$ 不变（只要管子不饱和，题给 $r_{\\mathrm{be}} = 1\\,\\mathrm{k\\Omega}$ 亦保持不变）。由输出与输入有效值之比定出电压增益下限 $|\\dot{A}_u| > 220$，结合交流等效负载 $R'_{\\mathrm{L}} = R_{\\mathrm{c}} \\parallel R_{\\mathrm{L}}$ 解不等式求出 $R_{\\mathrm{c}}$ 下限。**隐藏考点**：增大 $R_{\\mathrm{c}}$ 会压低 $U_{\\mathrm{CEQ}}$，必须顺手核对所选 $R_{\\mathrm{c}}$ 不会把管子推入饱和区！\n\n**【分步严密推导与完整解答】**\n\n### （1）估算基极偏置电阻 $R_{\\mathrm{b}}$\n由题 2-7 图（固定偏置共射放大电路）知 $V_{\\mathrm{CC}} = 12\\,\\mathrm{V}$，$R_{\\mathrm{c}} = 3\\,\\mathrm{k\\Omega}$，实测 $U_{\\mathrm{CEQ}} = 6\\,\\mathrm{V}$，$\\beta = 100$：\n1. **由输出直流回路方程倒推 $I_{\\mathrm{CQ}}$**：\n   $$I_{\\mathrm{CQ}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{CEQ}}}{R_{\\mathrm{c}}} = \\frac{12\\,\\mathrm{V} - 6\\,\\mathrm{V}}{3\\,\\mathrm{k\\Omega}} = 2\\,\\mathrm{mA}$$\n2. **求静态基极电流 $I_{\\mathrm{BQ}}$**：\n   $$I_{\\mathrm{BQ}} = \\frac{I_{\\mathrm{CQ}}}{\\beta} = \\frac{2\\,\\mathrm{mA}}{100} = 0.02\\,\\mathrm{mA} = 20\\,\\mathrm{\\mu A}$$\n3. **由输入直流回路方程反解 $R_{\\mathrm{b}}$**（按硅管取 $U_{\\mathrm{BEQ}} = 0.7\\,\\mathrm{V}$）：\n   $$R_{\\mathrm{b}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}}}{I_{\\mathrm{BQ}}} = \\frac{12\\,\\mathrm{V} - 0.7\\,\\mathrm{V}}{20\\,\\mathrm{\\mu A}} = \\frac{11.3\\,\\mathrm{V}}{0.02\\,\\mathrm{mA}} = \\mathbf{565\\,\\mathrm{k\\Omega}}$$\n   （注：若按工程粗略估算忽略 $U_{\\mathrm{BEQ}}$，则 $R_{\\mathrm{b}} \\approx \\dfrac{12\\,\\mathrm{V}}{20\\,\\mathrm{\\mu A}} = 600\\,\\mathrm{k\\Omega}$，工程上常取标注值 $560\\,\\mathrm{k\\Omega}$。）\n\n### （2）求满足增益要求时 $R_{\\mathrm{c}}$ 的最小取值\n1. **将电压指标换算为电压放大倍数幅值下限**：\n   输入有效值 $U_{\\mathrm{i}} = 1\\,\\mathrm{mV}$，要求输出有效值 $U_{\\mathrm{o}} > 220\\,\\mathrm{mV}$，故：\n   $$|\\dot{A}_u| = \\frac{U_{\\mathrm{o}}}{U_{\\mathrm{i}}} > \\frac{220\\,\\mathrm{mV}}{1\\,\\mathrm{mV}} = 220$$\n2. **由共射小信号增益公式求等效交流负载 $R'_{\\mathrm{L}}$ 下限**：\n   因为 $R_{\\mathrm{b}}$ 不变且只要晶体管仍处于放大区，$I_{\\mathrm{CQ}}$ 与 $r_{\\mathrm{be}} = 1\\,\\mathrm{k\\Omega}$ 保持不变。由 $|\\dot{A}_u| = \\dfrac{\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}}$ 得：\n   $$\\frac{100 \\times (R_{\\mathrm{c}} \\parallel R_{\\mathrm{L}})}{1\\,\\mathrm{k\\Omega}} > 220 \\implies R_{\\mathrm{c}} \\parallel R_{\\mathrm{L}} > 2.2\\,\\mathrm{k\\Omega}$$\n3. **代入 $R_{\\mathrm{L}} = 5\\,\\mathrm{k\\Omega}$ 反解 $R_{\\mathrm{c}}$**：\n   $$\\frac{R_{\\mathrm{c}} \\cdot R_{\\mathrm{L}}}{R_{\\mathrm{c}} + R_{\\mathrm{L}}} > 2.2\\,\\mathrm{k\\Omega} \\implies \\frac{5 R_{\\mathrm{c}}}{5 + R_{\\mathrm{c}}} > 2.2$$\n   $$5 R_{\\mathrm{c}} > 11 + 2.2 R_{\\mathrm{c}} \\implies 2.8 R_{\\mathrm{c}} > 11 \\implies R_{\\mathrm{c}} > \\frac{11}{2.8}\\,\\mathrm{k\\Omega} \\approx \\mathbf{3.93\\,\\mathrm{k\\Omega}}$$\n4. **放大区（不饱和）静态验算**：\n   当 $R_{\\mathrm{c}} = 3.93\\,\\mathrm{k\\Omega}$ 时，因 $I_{\\mathrm{CQ}} = 2\\,\\mathrm{mA}$ 不变，静态管压降为：\n   $$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}} = 12 - 2 \\times 3.93 = 4.14\\,\\mathrm{V} > 0.7\\,\\mathrm{V}$$\n   管子仍可靠工作在放大区（临界饱和上限为 $R_{\\mathrm{c,max}} = \\dfrac{12 - 0.7}{2} = 5.65\\,\\mathrm{k\\Omega}$）。\n\n**结论**：$R_{\\mathrm{c}}$ 至少应选取约 **$3.93\\,\\mathrm{k\\Omega}$**（工程标注值可选 $4.3\\,\\mathrm{k\\Omega}$ 或 $4.7\\,\\mathrm{k\\Omega}$，且须小于饱和上限约 $5.6\\,\\mathrm{k\\Omega}$）。\n\n**【交卷复核与易错提醒】**\n1. **并联反解核对**：将 $R_{\\mathrm{c}} = 3.93\\,\\mathrm{k\\Omega}$ 回代并联公式：$3.93 \\parallel 5 = \\dfrac{3.93 \\times 5}{8.93} = 2.20\\,\\mathrm{k\\Omega}$，再算 $|\\dot{A}_u| = 100 \\times 2.20 / 1 = 220$，严丝合缝！\n2. **切勿忽略 $R_{\\mathrm{L}}$**：若误把交流负载写成 $R_{\\mathrm{c}}$（忘并 $R_{\\mathrm{L}} = 5\\,\\mathrm{k\\Omega}$），会误算出 $R_{\\mathrm{c}} > 2.2\\,\\mathrm{k\\Omega}$，实际带上 $R_{\\mathrm{L}}$ 后增益仅 $100\\times(2.2\\parallel 5)=153 < 220$，彻底不达标。\n3. **增益与饱和的工程权衡**：增大 $R_{\\mathrm{c}}$ 虽可提高增益，但直流压降 $I_{\\mathrm{CQ}}R_{\\mathrm{c}}$ 同步增大，一旦超过 $5.65\\,\\mathrm{k\\Omega}$ 晶体管反而进入饱和区导致失真与增益归零，答题时顺带写出 $U_{\\mathrm{CEQ}} = 4.14\\,\\mathrm{V} > 0.7\\,\\mathrm{V}$ 的验算极具加分价值。",
+      "hasDiagram": true,
+      "anchors": [
+        {
+          "corpusId": "tb-00788",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P39",
+          "fullText": "$$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}} \\tag{2-19}$$",
+          "highlight": "$$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}} \\tag{2-19}$$",
+          "marginNote": "【逆向静态入口】将已知 $V_{\\mathrm{CC}}=12\\,\\mathrm{V}$、$U_{\\mathrm{CEQ}}=6\\,\\mathrm{V}$、$R_{\\mathrm{c}}=3\\,\\mathrm{k\\Omega}$ 代入式(2-19)即得 $I_{\\mathrm{CQ}}=2\\,\\mathrm{mA}$，再除以 $\\beta=100$ 得 $I_{\\mathrm{BQ}}=20\\,\\mathrm{\\mu A}$。",
+          "priorityTag": "必考公式",
+          "focusTag": "第(1)问上 · 由实测 $U_{CEQ}=6\\,\\mathrm{V}$ 倒推 $I_{CQ}$"
+        },
+        {
+          "corpusId": "tb-00783",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P38",
+          "fullText": "$$I_{\\mathrm{BQ}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}} \\tag{2-17}$$",
+          "highlight": "$$I_{\\mathrm{BQ}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}} \\tag{2-17}$$",
+          "marginNote": "【反解偏置电阻】由式(2-17)变形 $R_{\\mathrm{b}} = (V_{\\mathrm{CC}}-U_{\\mathrm{BEQ}})/I_{\\mathrm{BQ}}$，取硅管 $0.7\\,\\mathrm{V}$ 得 $565\\,\\mathrm{k\\Omega}$（忽略 $U_{\\mathrm{BEQ}}$ 时为 $600\\,\\mathrm{k\\Omega}$），注意微安转毫安别错小数点。",
+          "priorityTag": "必考公式",
+          "focusTag": "第(1)问下 · 代入 $I_{BQ}$ 反解基极偏置电阻 $R_b$"
+        },
+        {
+          "corpusId": "tb-00877",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P46",
+          "fullText": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta(R_{\\mathrm{c}} // R_{\\mathrm{L}})}{r_{\\mathrm{be}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} \\tag{2-24}$$",
+          "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta(R_{\\mathrm{c}} // R_{\\mathrm{L}})}{r_{\\mathrm{be}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} \\tag{2-24}$$",
+          "marginNote": "【逆向动态核心】由 $U_{\\mathrm{o}}/U_{\\mathrm{i}} > 220$ 结合式(2-24)得交流等效负载 $R'_{\\mathrm{L}} > 2.2\\,\\mathrm{k\\Omega}$，再解 $5R_{\\mathrm{c}}/(5+R_{\\mathrm{c}}) > 2.2$ 得 $R_{\\mathrm{c}} > 3.93\\,\\mathrm{k\\Omega}$。",
+          "priorityTag": "深度估算",
+          "focusTag": "第(2)问核心 · 由 $|\\dot{A}_u| > 220$ 反解 $R_c$ 下限"
+        },
+        {
+          "corpusId": "tb-00878",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P46",
+          "fullText": "式中，$R'_{\\mathrm{L}} = (R_{\\mathrm{c}} // R_{\\mathrm{L}})$，为交流负载。负号表示输出电压与输入电压相反。",
+          "highlight": "式中，$R'_{\\mathrm{L}} = (R_{\\mathrm{c}} // R_{\\mathrm{L}})$，为交流负载。负号表示输出电压与输入电压相反。",
+          "marginNote": "【防漏并联与防饱和】求解 $R_{\\mathrm{c}}$ 不可漏并 $R_{\\mathrm{L}}=5\\,\\mathrm{k\\Omega}$；同时增大 $R_{\\mathrm{c}}$ 会拉低 $U_{\\mathrm{CEQ}}$，须验算 $R_{\\mathrm{c}}=3.93\\,\\mathrm{k\\Omega}$ 时 $U_{\\mathrm{CEQ}}=4.14\\,\\mathrm{V}>0.7\\,\\mathrm{V}$ 仍处于放大区。",
+          "priorityTag": "易错提醒",
+          "focusTag": "第(2)问防错 · 必须用并联交流负载并验算不饱和"
+        }
+      ]
+    },
+    "AE-TB-C02-Q18": {
+      "id": "AE-TB-C02-Q18",
+      "paperId": 12,
+      "paperTitle": "教材课后习题 · 第 2 章 双极型晶体管及其基本放大电路（2-1 ~ 2-16）",
+      "paperCategory": "teacher_focus",
+      "num": 18,
+      "type": "问答题",
+      "score": "10分",
+      "chapterId": "ch2",
+      "sourceLabel": "教材第2章习题 2-8",
+      "stemMarkdown": "【教材习题 2-8】电路如题 2-8 图所示。电路参数为：$-V_{\\mathrm{CC}} = -12\\,\\mathrm{V}$，$R_{\\mathrm{c}} = 2\\,\\mathrm{k\\Omega}$，$R_{\\mathrm{b}} = 360\\,\\mathrm{k\\Omega}$；晶体管 $\\mathrm{T}$ 为锗管，其 $\\beta = 60$，$r_{\\mathrm{bb'}} = 300\\,\\Omega$；电容器 $C_1 = C_2 = 10\\,\\mathrm{\\mu F}$，负载电阻 $R_{\\mathrm{L}} = 2\\,\\mathrm{k\\Omega}$。试求：\n\n（1）静态时晶体管的 $I_{\\mathrm{BQ}}$、$I_{\\mathrm{CQ}}$ 及 $U_{\\mathrm{CEQ}}$ 值；\n\n（2）该放大电路的 $\\dot{A}_u$、$R_{\\mathrm{i}}$、$R_{\\mathrm{o}}$。\n\n![题 2-8 图](circuits/ex_2_8.svg)",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "**【严格对应考点】**\n- **主考点**：`kc-ch2-4`（§2.3.2 固定偏置共射静态估算 · P38–P39）与 `kc-ch2-5`（§2.3.3 小信号微变等效电路法 · P44–P47）。\n- **核心公式**：PNP 负电源静态公式 $I_{\\mathrm{BQ}} = \\dfrac{V_{\\mathrm{CC}} - |U_{\\mathrm{BEQ}}|}{R_{\\mathrm{b}}}$、$U_{\\mathrm{CEQ}} = -(V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}})$；微变公式 $r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1+\\beta)\\dfrac{U_{\\mathrm{T}}}{I_{\\mathrm{EQ}}}$、$\\dot{A}_u = -\\dfrac{\\beta(R_{\\mathrm{c}} \\parallel R_{\\mathrm{L}})}{r_{\\mathrm{be}}}$、$R_{\\mathrm{i}} = R_{\\mathrm{b}} \\parallel r_{\\mathrm{be}}$、$R_{\\mathrm{o}} = R_{\\mathrm{c}}$。\n\n**【审题破题与等效思路】**\n本题专门考查两个极易失分的变式细节——**PNP 负电源供电** + **锗管材料参数**：\n1. **直流静态关键（极性与材料）**：\n   - 题干明确为 **PNP 锗管**且采用负电源 $-V_{\\mathrm{CC}} = -12\\,\\mathrm{V}$ 供电，发射极接地（$V_{\\mathrm{E}} = 0\\,\\mathrm{V}$）。按教材规范，锗管发射结正向压降绝对值取 $|U_{\\mathrm{BEQ}}| = 0.2\\,\\mathrm{V}$（即 $U_{\\mathrm{BEQ}} = -0.2\\,\\mathrm{V}$），直流基极电流由基极流出、经 $R_{\\mathrm{b}}$ 流向 $-12\\,\\mathrm{V}$；集电极电位为负，故静态管压降 **$U_{\\mathrm{CEQ}}$ 必须带负号**！\n2. **交流小信号关键（PNP 与 NPN 等效模型完全相同！）**：\n   - 很多同学误以为 PNP 管的共射电压放大倍数会变成正号，**这是大错特错的！** 在交流微变等效电路中，无论是 NPN 还是 PNP，输入电压升高使 $i_{\\mathrm{B}}$ 朝反方向变化的同时集电极电流参考方向也对称翻转，故 **PNP 管与 NPN 管的小信号微变等效电路完全一致**，共射增益 $\\dot{A}_u$ **依然为负号（反相放大）**！\n\n**【分步严密推导与完整解答】**\n\n### （1）静态工作点 $I_{\\mathrm{BQ}}$、$I_{\\mathrm{CQ}}$ 与 $U_{\\mathrm{CEQ}}$\n画直流通路（$C_1, C_2$ 开路），发射极接地，$V_{\\mathrm{E}} = 0\\,\\mathrm{V}$；PNP 锗管发射结正偏取 $|U_{\\mathrm{BEQ}}| = 0.2\\,\\mathrm{V}$（即 $V_{\\mathrm{BQ}} = -0.2\\,\\mathrm{V}$）：\n1. **静态基极电流 $I_{\\mathrm{BQ}}$**（方向由基极流出经 $R_{\\mathrm{b}}$ 至 $-V_{\\mathrm{CC}}$）：\n   $$I_{\\mathrm{BQ}} = \\frac{V_{\\mathrm{CC}} - |U_{\\mathrm{BEQ}}|}{R_{\\mathrm{b}}} = \\frac{12\\,\\mathrm{V} - 0.2\\,\\mathrm{V}}{360\\,\\mathrm{k\\Omega}} = \\frac{11.8\\,\\mathrm{V}}{360\\,\\mathrm{k\\Omega}} \\approx \\mathbf{32.8\\,\\mathrm{\\mu A}}$$\n2. **静态集电极电流 $I_{\\mathrm{CQ}}$**（方向由集电极流出经 $R_{\\mathrm{c}}$ 至 $-V_{\\mathrm{CC}}$）：\n   $$I_{\\mathrm{CQ}} = \\beta I_{\\mathrm{BQ}} = 60 \\times 32.78\\,\\mathrm{\\mu A} \\approx \\mathbf{1.97\\,\\mathrm{mA}}$$\n   （同时求得发射极静态电流 $I_{\\mathrm{EQ}} = (1 + \\beta)I_{\\mathrm{BQ}} = 61 \\times 32.78\\,\\mathrm{\\mu A} \\approx 2.00\\,\\mathrm{mA}$，供第（2）问求 $r_{\\mathrm{be}}$ 使用。）\n3. **静态集-射管压降 $U_{\\mathrm{CEQ}}$**：\n   集电极电位 $V_{\\mathrm{CQ}} = -V_{\\mathrm{CC}} + I_{\\mathrm{CQ}} R_{\\mathrm{c}} = -12 + 1.97 \\times 2 = -8.07\\,\\mathrm{V}$，故：\n   $$U_{\\mathrm{CEQ}} = V_{\\mathrm{CQ}} - V_{\\mathrm{EQ}} = -(V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}}) = -(12 - 1.97 \\times 2) \\approx \\mathbf{-8.07\\,\\mathrm{V}}$$\n   （注：若按部分教材计算标准取锗管 $|U_{\\mathrm{BEQ}}| = 0.3\\,\\mathrm{V}$，则 $I_{\\mathrm{BQ}} = 32.5\\,\\mathrm{\\mu A}$，$I_{\\mathrm{CQ}} = 1.95\\,\\mathrm{mA}$，$U_{\\mathrm{CEQ}} = -8.10\\,\\mathrm{V}$，两者误差小于 $1\\%$。）\n\n### （2）动态小信号参数 $\\dot{A}_u$、$R_{\\mathrm{i}}$、$R_{\\mathrm{o}}$\n中频交流通路下，$-V_{\\mathrm{CC}}$、$C_1$、$C_2$ 均视为交流短路，PNP 管的简化 $H$ 参数微变等效电路与 NPN 管完全相同：\n1. **晶体管输入电阻 $r_{\\mathrm{be}}$**（题给 $r_{\\mathrm{bb'}} = 300\\,\\Omega$，常温 $U_{\\mathrm{T}} = 26\\,\\mathrm{mV}$，$I_{\\mathrm{EQ}} \\approx 2.00\\,\\mathrm{mA}$）：\n   $$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{U_{\\mathrm{T}}}{I_{\\mathrm{EQ}}} = 300\\,\\Omega + (1 + 60) \\times \\frac{26\\,\\mathrm{mV}}{2.00\\,\\mathrm{mA}} = 300\\,\\Omega + 793\\,\\Omega = 1093\\,\\Omega \\approx \\mathbf{1.09\\,\\mathrm{k\\Omega}}$$\n2. **等效交流负载与电压放大倍数 $\\dot{A}_u$**：\n   $$R'_{\\mathrm{L}} = R_{\\mathrm{c}} \\parallel R_{\\mathrm{L}} = 2\\,\\mathrm{k\\Omega} \\parallel 2\\,\\mathrm{k\\Omega} = 1\\,\\mathrm{k\\Omega}$$\n   $$\\dot{A}_u = -\\frac{\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} = -\\frac{60 \\times 1000\\,\\Omega}{1093\\,\\Omega} \\approx \\mathbf{-54.9}$$\n3. **输入电阻 $R_{\\mathrm{i}}$**：\n   $$R_{\\mathrm{i}} = R_{\\mathrm{b}} \\parallel r_{\\mathrm{be}} = 360\\,\\mathrm{k\\Omega} \\parallel 1.093\\,\\mathrm{k\\Omega} = \\frac{360 \\times 1.093}{361.093}\\,\\mathrm{k\\Omega} \\approx \\mathbf{1.09\\,\\mathrm{k\\Omega}}$$\n4. **输出电阻 $R_{\\mathrm{o}}$**（断开负载 $R_{\\mathrm{L}}$，令输入信号源为零）：\n   $$R_{\\mathrm{o}} = R_{\\mathrm{c}} = \\mathbf{2\\,\\mathrm{k\\Omega}}$$\n\n**【交卷复核与易错提醒】**\n1. **PNP 极性核查**：本题 $V_{\\mathrm{E}} = 0\\,\\mathrm{V} > V_{\\mathrm{B}} = -0.2\\,\\mathrm{V} > V_{\\mathrm{C}} = -8.07\\,\\mathrm{V}$，严格符合 PNP 管放大区电位排序，且 $U_{\\mathrm{CEQ}} = -8.07\\,\\mathrm{V}$ 切记写上负号！\n2. **切忌把 $r_{\\mathrm{bb'}}$ 惯性写成 $200\\,\\Omega$**：题干明确给出了锗管 $r_{\\mathrm{bb'}} = 300\\,\\Omega$，务必直接代入 $300\\,\\Omega$ 而不是背诵默认的 $200\\,\\Omega$。\n3. **动态符号铁律**：PNP 共射电路的微变等效模型与 NPN 完全相同，因此 $\\dot{A}_u = -54.9$ **必为负值**；同时因 $R_{\\mathrm{b}} = 360\\,\\mathrm{k\\Omega} \\gg r_{\\mathrm{be}} = 1.093\\,\\mathrm{k\\Omega}$，并联后 $R_{\\mathrm{i}} \\approx r_{\\mathrm{be}} \\approx 1.09\\,\\mathrm{k\\Omega}$ 符合量级直觉。",
+      "hasDiagram": true,
+      "anchors": [
+        {
+          "corpusId": "tb-00789",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P39",
+          "fullText": "估算法非常简单，放大电路的 $Q$ 点计算一般都用这种方法。但电路的结构不同，计算的公式有所不同。基本步骤是先列出输入回路及输出回路的直流负载线方程，再用 $|U_{\\mathrm{BEQ}}| = 0.7\\ \\mathrm{V}$(或 $0.2\\ \\mathrm{V}$)、已知的 $\\bar{\\beta}$ 及电路参数代入方程，即可求得 $Q$ 点数值。",
+          "highlight": "基本步骤是先列出输入回路及输出回路的直流负载线方程，再用 $|U_{\\mathrm{BEQ}}| = 0.7\\ \\mathrm{V}$(或 $0.2\\ \\mathrm{V}$)、已知的 $\\bar{\\beta}$ 及电路参数代入方程，即可求得 $Q$ 点数值。",
+          "marginNote": "【PNP 静态计算标准】按教材统一估算法列出输入与输出回路直流方程，注意负电源供电下 PNP 管电流由 e 进、由 b 和 c 出，静态管压降 $U_{\\mathrm{CEQ}} = -8.07\\,\\mathrm{V}$ 须保留负号。",
+          "priorityTag": "深度估算",
+          "focusTag": "第(1)问流程 · PNP 负电源固定偏置静态估算步骤"
+        },
+        {
+          "corpusId": "tb-00784",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P38",
+          "fullText": "式中，$U_{\\mathrm{BEQ}}$ 的绝对值凡硅管可取为 $0.7\\ \\mathrm{V}$，锗管可取为 $0.2\\ \\mathrm{V}$，代入上式即可求得 $I_{\\mathrm{BQ}}$ 值。",
+          "highlight": "式中，$U_{\\mathrm{BEQ}}$ 的绝对值凡硅管可取为 $0.7\\ \\mathrm{V}$，锗管可取为 $0.2\\ \\mathrm{V}$",
+          "marginNote": "【审题防错】本题为锗管，必须取 $|U_{\\mathrm{BEQ}}| = 0.2\\,\\mathrm{V}$ 算出 $I_{\\mathrm{BQ}} = (12-0.2)/360 = 32.8\\,\\mathrm{\\mu A}$，同时注意题干明给 $r_{\\mathrm{bb'}} = 300\\,\\Omega$，避免惯性误代硅管参数。",
+          "priorityTag": "易错提醒",
+          "focusTag": "材料防坑 · 锗管 $|U_{BEQ}|$ 取 $0.2\\,\\mathrm{V}$ 而不是 $0.7\\,\\mathrm{V}$"
+        },
+        {
+          "corpusId": "tb-00862",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P45",
+          "fullText": "$$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{U_{\\mathrm{T}}}{I_{\\mathrm{EQ}}} \\tag{2-23}$$",
+          "highlight": "$$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{U_{\\mathrm{T}}}{I_{\\mathrm{EQ}}} \\tag{2-23}$$",
+          "marginNote": "【微变电阻计算】由 $I_{\\mathrm{EQ}} = (1+\\beta)I_{\\mathrm{BQ}} \\approx 2.00\\,\\mathrm{mA}$ 代入式(2-23)，得 $r_{\\mathrm{be}} = 300 + 61\\times 26/2.00 = 1093\\,\\Omega \\approx 1.09\\,\\mathrm{k\\Omega}$；PNP 管 $r_{\\mathrm{be}}$ 恒为正值。",
+          "priorityTag": "必考公式",
+          "focusTag": "第(2)问前置 · 代入 $r_{bb'}=300\\,\\Omega$ 算 $r_{be}$"
+        },
+        {
+          "corpusId": "tb-00877",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P46",
+          "fullText": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta(R_{\\mathrm{c}} // R_{\\mathrm{L}})}{r_{\\mathrm{be}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} \\tag{2-24}$$",
+          "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta(R_{\\mathrm{c}} // R_{\\mathrm{L}})}{r_{\\mathrm{be}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} \\tag{2-24}$$",
+          "marginNote": "【极性纠偏】PNP 与 NPN 管的小信号微变等效电路完全一致，共射组态依然输出反相：代入 $R'_{\\mathrm{L}} = 2\\parallel 2 = 1\\,\\mathrm{k\\Omega}$ 与 $r_{\\mathrm{be}} = 1.093\\,\\mathrm{k\\Omega}$ 得 $\\dot{A}_u = -54.9$。",
+          "priorityTag": "必考公式",
+          "focusTag": "第(2)问核心 · PNP 共射电压放大倍数仍带负号"
+        },
+        {
+          "corpusId": "tb-00884",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P46",
+          "fullText": "$$R_{\\mathrm{i}} = R_{\\mathrm{b}} // r_{\\mathrm{be}} \\tag{2-25}$$",
+          "highlight": "$$R_{\\mathrm{i}} = R_{\\mathrm{b}} // r_{\\mathrm{be}} \\tag{2-25}$$",
+          "marginNote": "【输入电阻核算】固定偏置电阻 $R_{\\mathrm{b}} = 360\\,\\mathrm{k\\Omega}$ 远大于 $r_{\\mathrm{be}} = 1.093\\,\\mathrm{k\\Omega}$，由式(2-25)并联结果由较小支路主导，故 $R_{\\mathrm{i}} \\approx 1.09\\,\\mathrm{k\\Omega}$。",
+          "priorityTag": "计算依据",
+          "focusTag": "第(2)问输入阻抗 · 高阻 $R_b$ 并联 $r_{be}$"
+        },
+        {
+          "corpusId": "tb-00888",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P47",
+          "fullText": "$$R_{\\mathrm{o}} = \\left.\\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{I}_{\\mathrm{o}}}\\right|_{\\substack{\\dot{U}_{\\mathrm{s}} = 0 \\\\ R_{\\mathrm{L}} = \\infty}} = R_{\\mathrm{c}} \\tag{2-26}$$",
+          "highlight": "$$R_{\\mathrm{o}} = \\left.\\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{I}_{\\mathrm{o}}}\\right|_{\\substack{\\dot{U}_{\\mathrm{s}} = 0 \\\\ R_{\\mathrm{L}} = \\infty}} = R_{\\mathrm{c}} \\tag{2-26}$$",
+          "marginNote": "【输出电阻定义】求 $R_{\\mathrm{o}}$ 须将负载 $R_{\\mathrm{L}}$ 开路、输入源置零（此时 $\\dot{I}_{\\mathrm{b}}=0$、受控源开路），直接得 $R_{\\mathrm{o}} = R_{\\mathrm{c}} = 2\\,\\mathrm{k\\Omega}$，不可并联 $R_{\\mathrm{L}}$。",
+          "priorityTag": "必考公式",
+          "focusTag": "第(2)问输出阻抗 · 断开 $R_L$ 得 $R_o = R_c$"
+        }
+      ]
+    },
+    "AE-TB-C02-Q19": {
+      "id": "AE-TB-C02-Q19",
+      "paperId": 12,
+      "paperTitle": "教材课后习题 · 第 2 章 双极型晶体管及其基本放大电路（2-1 ~ 2-16）",
+      "paperCategory": "teacher_focus",
+      "num": 19,
+      "type": "问答题",
+      "score": "12分",
+      "chapterId": "ch2",
+      "sourceLabel": "教材第2章习题 2-9",
+      "stemMarkdown": "【教材习题 2-9】在题 2-9 图(a)所示电路中，已知晶体管的 $U_{\\mathrm{BEQ}} = 0.7\\,\\mathrm{V}$，$\\beta = 100$，$u_{\\mathrm{BC}} = 0\\,\\mathrm{V}$ 时为临界放大（饱和）状态，输出特性如题 2-9 图(b)所示。\n\n（1）用作图法在图(b)中确定静态工作点 $U_{\\mathrm{CEQ}}$ 和 $I_{\\mathrm{CQ}}$；\n\n（2）在图(b)中画出交流负载线，确定最大不失真输出电压有效值 $U_{\\mathrm{om}}$；\n\n（3）当输入信号不断增大时，输出电压首先出现何种失真？\n\n（4）分别说明 $R_{\\mathrm{b}}$ 减小、$R_{\\mathrm{c}}$ 增大、$R_{\\mathrm{L}}$ 增大三种情况下 $Q$ 点在图(b)中的变化和 $U_{\\mathrm{om}}$ 的变化。\n\n![题 2-9 图(a)](circuits/ex_2_9_a.svg)\n\n![题 2-9 图(b)](circuits/ex_2_9_b.svg)",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "**【严格对应考点】**\n- **主考点**：`kc-ch2-4`（§2.3.1–2.3.3 图解法、交直流负载线、最大不失真输出电压 $U_{\\mathrm{om}}$ 与饱和/截止失真调试 · P38–P43）。\n- **核心公式**：直流负载线 $u_{\\mathrm{CE}} = V_{\\mathrm{CC}} - i_{\\mathrm{C}} R_{\\mathrm{c}}$（斜率 $-1/R_{\\mathrm{c}}$）、交流负载线斜率 $-1/(R_{\\mathrm{c}} \\parallel R_{\\mathrm{L}})$（必过 $Q$ 点）、最大不失真峰值 $\\hat{U}_{\\mathrm{om}} = \\min\\{U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}},\\, I_{\\mathrm{CQ}} R'_{\\mathrm{L}}\\}$、有效值 $U_{\\mathrm{om}} = \\hat{U}_{\\mathrm{om}} / \\sqrt{2}$。\n\n**【审题破题与等效思路】**\n1. **交、直流负载线分工**：\n   - **直流负载线**只决定 $Q$ 点位置，仅与 $V_{\\mathrm{CC}}$ 和 $R_{\\mathrm{c}}$ 有关（因输出耦合电容 $C_2$ 隔直，**$R_{\\mathrm{L}}$ 完全不影响 $Q$ 点**）；\n   - **交流负载线**决定动态工作点摆动轨迹，**必定通过 $Q$ 点**且斜率为 $-1/(R_{\\mathrm{c}} \\parallel R_{\\mathrm{L}})$（带载后比直流负载线更陡）。\n2. **临界饱和边界审题**：题干明确约定“$u_{\\mathrm{BC}} = 0\\,\\mathrm{V}$ 时为临界放大（饱和）状态”，由 $u_{\\mathrm{CE}} = u_{\\mathrm{BE}} - u_{\\mathrm{BC}}$ 立得 **$U_{\\mathrm{CES}} = U_{\\mathrm{BEQ}} = 0.7\\,\\mathrm{V}$**（切勿盲目套用默认的 $0.3\\,\\mathrm{V}$ 或 $0\\,\\mathrm{V}$！）。\n3. **第（4）问高危反直觉陷阱（$R_{\\mathrm{L}}$ 增大）**：$R_{\\mathrm{L}}$ 增大虽使截止方向裕量 $I_{\\mathrm{CQ}} R'_{\\mathrm{L}}$ 变大，但本题短板在**饱和方向**（$\\Delta U_{\\mathrm{sat}} = 3.3\\,\\mathrm{V} < \\Delta U_{\\mathrm{cut}} = 4.0\\,\\mathrm{V}$），而 $R_{\\mathrm{L}}$ 既不改变 $Q$ 点也不改变 $U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}}$，因此 $U_{\\mathrm{om}}$ **基本不变**！\n\n**【分步严密推导与完整解答】**\n\n### （1）用作图法在图(b)中确定静态工作点 $Q$\n1. **计算静态基极电流 $I_{\\mathrm{BQ}}$**（由题 2-9 图(a)知 $V_{\\mathrm{CC}} = 12\\,\\mathrm{V}$，$R_{\\mathrm{b}} = 282\\,\\mathrm{k\\Omega}$，$R_{\\mathrm{c}} = 2\\,\\mathrm{k\\Omega}$，$U_{\\mathrm{BEQ}} = 0.7\\,\\mathrm{V}$）：\n   $$I_{\\mathrm{BQ}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}} = \\frac{12\\,\\mathrm{V} - 0.7\\,\\mathrm{V}}{282\\,\\mathrm{k\\Omega}} = \\frac{11.3\\,\\mathrm{V}}{282\\,\\mathrm{k\\Omega}} \\approx 40.1\\,\\mathrm{\\mu A} \\approx 40\\,\\mathrm{\\mu A}$$\n2. **绘制输出回路直流负载线**：\n   方程为 $u_{\\mathrm{CE}} = V_{\\mathrm{CC}} - i_{\\mathrm{C}} R_{\\mathrm{c}} = 12 - 2 i_{\\mathrm{C}}$（$i_{\\mathrm{C}}$ 单位 $\\mathrm{mA}$），连接两个轴截距点：\n   - 横轴（截止）截距 $N$：$(V_{\\mathrm{CC}},\\, 0) = (12\\,\\mathrm{V},\\, 0\\,\\mathrm{mA})$；\n   - 纵轴（短路）截距 $M$：$\\left(0,\\, \\dfrac{V_{\\mathrm{CC}}}{R_{\\mathrm{c}}}\\right) = (0\\,\\mathrm{V},\\, 6\\,\\mathrm{mA})$。\n3. **读取静态工作点 $Q$**：\n   直流负载线与 $I_{\\mathrm{B}} = 40\\,\\mathrm{\\mu A}$ 的输出特性曲线交点即为 $Q$ 点（亦可用解析法验证 $I_{\\mathrm{CQ}} = \\beta I_{\\mathrm{BQ}} = 100 \\times 40\\,\\mathrm{\\mu A} = 4\\,\\mathrm{mA}$，$U_{\\mathrm{CEQ}} = 12 - 4 \\times 2 = 4\\,\\mathrm{V}$）：\n   $$\\mathbf{I_{\\mathrm{CQ}} = 4\\,\\mathrm{mA}}, \\qquad \\mathbf{U_{\\mathrm{CEQ}} = 4\\,\\mathrm{V}}$$\n\n### （2）画交流负载线并求最大不失真输出电压有效值 $U_{\\mathrm{om}}$\n1. **交流等效负载电阻与交流负载线定位**：\n   $$R'_{\\mathrm{L}} = R_{\\mathrm{c}} \\parallel R_{\\mathrm{L}} = 2\\,\\mathrm{k\\Omega} \\parallel 2\\,\\mathrm{k\\Omega} = 1\\,\\mathrm{k\\Omega}$$\n   交流负载线必过 $Q(4\\,\\mathrm{V},\\, 4\\,\\mathrm{mA})$ 且斜率为 $-\\dfrac{1}{R'_{\\mathrm{L}}} = -1\\,\\mathrm{mA/V}$，其两轴截距为：\n   - 横轴截距：$U'_{\\mathrm{CE(\\max)}} = U_{\\mathrm{CEQ}} + I_{\\mathrm{CQ}} R'_{\\mathrm{L}} = 4\\,\\mathrm{V} + 4\\,\\mathrm{mA} \\times 1\\,\\mathrm{k\\Omega} = 8\\,\\mathrm{V}$，即 $(8\\,\\mathrm{V},\\, 0)$；\n   - 纵轴截距：$I'_{\\mathrm{C(\\max)}} = I_{\\mathrm{CQ}} + \\dfrac{U_{\\mathrm{CEQ}}}{R'_{\\mathrm{L}}} = 4\\,\\mathrm{mA} + \\dfrac{4\\,\\mathrm{V}}{1\\,\\mathrm{k\\Omega}} = 8\\,\\mathrm{mA}$，即 $(0,\\, 8\\,\\mathrm{mA})$。\n   连接 $(8\\,\\mathrm{V},\\,0)$ 与 $(0,\\,8\\,\\mathrm{mA})$（过 $Q$ 点）即得交流负载线。\n2. **双侧不失真电压摆幅比较与 $U_{\\mathrm{om}}$ 计算**：\n   由临界饱和条件 $u_{\\mathrm{BC}} = 0\\,\\mathrm{V} \\implies U_{\\mathrm{CES}} = U_{\\mathrm{BEQ}} = 0.7\\,\\mathrm{V}$：\n   - **向左（饱和方向）最大负半周摆幅**：$\\Delta U_{\\mathrm{sat}} = U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}} = 4\\,\\mathrm{V} - 0.7\\,\\mathrm{V} = 3.3\\,\\mathrm{V}$；\n   - **向右（截止方向）最大正半周摆幅**：$\\Delta U_{\\mathrm{cut}} = I_{\\mathrm{CQ}} R'_{\\mathrm{L}} = 4\\,\\mathrm{mA} \\times 1\\,\\mathrm{k\\Omega} = 4.0\\,\\mathrm{V}$。\n   最大不失真输出电压峰值取二者较小值：$\\hat{U}_{\\mathrm{om}} = \\min(3.3\\,\\mathrm{V},\\, 4.0\\,\\mathrm{V}) = 3.3\\,\\mathrm{V}$，故有效值为：\n   $$U_{\\mathrm{om}} = \\frac{\\hat{U}_{\\mathrm{om}}}{\\sqrt{2}} = \\frac{3.3\\,\\mathrm{V}}{\\sqrt{2}} \\approx \\mathbf{2.33\\,\\mathrm{V}}$$\n\n### （3）增大输入信号时首先出现的失真类型\n因饱和方向裕量 $\\Delta U_{\\mathrm{sat}} = 3.3\\,\\mathrm{V}$ 小于截止方向裕量 $\\Delta U_{\\mathrm{cut}} = 4.0\\,\\mathrm{V}$，当输入正弦信号不断增大时，瞬时工作点在输入正半周率先沿交流负载线进入**饱和区**，$i_{\\mathrm{C}}$ 顶部削平，经共射反相后输出电压 $u_{\\mathrm{o}}$ 负半周首先出现**饱和失真（底部削波）**。\n\n### （4）分别说明 $R_{\\mathrm{b}}$ 减小、$R_{\\mathrm{c}}$ 增大、$R_{\\mathrm{L}}$ 增大对 $Q$ 点与 $U_{\\mathrm{om}}$ 的影响\n1. **$R_{\\mathrm{b}}$ 减小**：\n   - **$Q$ 点变化**：$I_{\\mathrm{BQ}} = (V_{\\mathrm{CC}}-U_{\\mathrm{BEQ}})/R_{\\mathrm{b}}$ 增大，而直流负载线位置不变，故 $Q$ 点沿直流负载线向**左上方**移动（$I_{\\mathrm{CQ}}$ 增大、$U_{\\mathrm{CEQ}}$ 减小），更逼近饱和区；\n   - **$U_{\\mathrm{om}}$ 变化**：饱和方向短板 $\\Delta U_{\\mathrm{sat}} = U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}}$ 进一步缩小，故 **$U_{\\mathrm{om}}$ 减小**。\n2. **$R_{\\mathrm{c}}$ 增大**：\n   - **$Q$ 点变化**：$I_{\\mathrm{BQ}}$ 不变，直流负载线以横轴截距 $(12\\,\\mathrm{V},\\,0)$ 为支点向下（逆时针）旋转变平缓，故 $Q$ 点沿 $I_{\\mathrm{B}} = 40\\,\\mathrm{\\mu A}$ 水平特性曲线向**左**移动（$I_{\\mathrm{CQ}}$ 基本不变、$U_{\\mathrm{CEQ}}$ 减小），更靠近饱和区；\n   - **$U_{\\mathrm{om}}$ 变化**：虽然 $R'_{\\mathrm{L}} = R_{\\mathrm{c}} \\parallel R_{\\mathrm{L}}$ 增大使 $\\Delta U_{\\mathrm{cut}}$ 增大，但受限短板 $U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}}$ 缩小，故 **$U_{\\mathrm{om}}$ 减小**。\n3. **$R_{\\mathrm{L}}$ 增大**：\n   - **$Q$ 点变化**：输出耦合电容 $C_2$ 隔断直流，$R_{\\mathrm{L}}$ 不在直流通路中，故 **$Q$ 点位置完全不变**（仍为 $(4\\,\\mathrm{V},\\, 4\\,\\mathrm{mA})$）；\n   - **$U_{\\mathrm{om}}$ 变化**：$R'_{\\mathrm{L}} = R_{\\mathrm{c}} \\parallel R_{\\mathrm{L}}$ 增大，交流负载线绕 $Q$ 点变平缓，截止方向裕量 $\\Delta U_{\\mathrm{cut}} = I_{\\mathrm{CQ}} R'_{\\mathrm{L}}$ 从 $4.0\\,\\mathrm{V}$ 继续增大，但限制不失真幅度的短板仍是饱和方向 $\\Delta U_{\\mathrm{sat}} = U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}} = 3.3\\,\\mathrm{V}$！因此 **$U_{\\mathrm{om}}$ 基本不变**（仍为 $3.3/\\sqrt{2} \\approx 2.33\\,\\mathrm{V}$）。\n\n**【交卷复核与易错提醒】**\n1. **有效值与峰值防错**：题目问的是“最大不失真输出电压**有效值** $U_{\\mathrm{om}}$”，算完峰值 $3.3\\,\\mathrm{V}$ 务必除以 $\\sqrt{2}$ 得 $2.33\\,\\mathrm{V}$；若题目改问“峰峰值 $U_{\\mathrm{opp}}$”则须乘以 $2$（$6.6\\,\\mathrm{V}$）。\n2. **NPN 失真波形速记**：“**NPN 顶截底饱**”——本题为 NPN 管，先进入饱和区故对应输出电压 $u_{\\mathrm{o}}$ **底部削平**。\n3. **短板效应思维**：判断参数变化对 $U_{\\mathrm{om}}$ 的影响，不能死背“负载越大 $U_{\\mathrm{om}}$ 越大”，必须始终盯着 $\\min\\{\\Delta U_{\\mathrm{sat}},\\, \\Delta U_{\\mathrm{cut}}\\}$ 里的**短板项**是否发生变化！",
+      "hasDiagram": true,
+      "anchors": [
+        {
+          "corpusId": "tb-00779",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P38",
+          "fullText": "称式(2-16)为输出回路直流负载线方程。在 $i_{\\mathrm{C}}$-$u_{\\mathrm{CE}}$ 坐标系中可画出一条满足方程的直线，该直线称为输出回路直流负载线，其斜率为 $-\\frac{1}{R_{\\mathrm{c}}}$。该直线与纵轴的交点为 $M$ 点，对应的坐标值为 $\\left(0, \\frac{V_{\\mathrm{CC}}}{R_{\\mathrm{c}}}\\right)$，这一电流值是 $u_{\\mathrm{CE}} = 0\\ \\mathrm{V}$ 时流过输出回路的电流，即集电极短路电流。输出回路直流负载线与横轴的交点为 $N$ 点，对应的坐标值为 $(V_{\\mathrm{CC}}, 0)$。在晶体管输出特性曲线的 $i_{\\mathrm{C}}$-$u_{\\mathrm{CE}}$ 坐标系中，找出 $M$ 点和 $N$ 点并将它们相连，所得的直线就是输出回路直流负载线。该直线与 $i_{\\mathrm{B}} = I_{\\mathrm{BQ}}$ 的那一条输出特性曲线的交点，就是静态工作点 $Q$，相应的 $i_{\\mathrm{C}}$、$u_{\\mathrm{CE}}$ 值就是静态工作点值，分别记作 $I_{\\mathrm{CQ}}$ 和 $U_{\\mathrm{CEQ}}$，如图2-14所示。",
+          "highlight": "该直线称为输出回路直流负载线，其斜率为 $-\\frac{1}{R_{\\mathrm{c}}}$。该直线与纵轴的交点为 $M$ 点，对应的坐标值为 $\\left(0, \\frac{V_{\\mathrm{CC}}}{R_{\\mathrm{c}}}\\right)$",
+          "marginNote": "【第(1)问作图依据】取截距 $N(12\\,\\mathrm{V},0)$ 与 $M(0,6\\,\\mathrm{mA})$ 连成直流负载线，与 $I_{\\mathrm{B}}=40\\,\\mathrm{\\mu A}$ 曲线交点即 $Q(4\\,\\mathrm{V},4\\,\\mathrm{mA})$。",
+          "priorityTag": "图解失真",
+          "focusTag": "第(1)问 · 直流负载线两截距作图定位 Q 点"
+        },
+        {
+          "corpusId": "tb-00812",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P40",
+          "fullText": "其斜率为 $-\\frac{1}{(R_{\\mathrm{c}} // R_{\\mathrm{L}})}$。该交流负载线在输入电压 $u_{\\mathrm{i}} = 0\\ \\mathrm{V}$ 时，在晶体管输出特性曲线上必然通过 $Q$ 点。在晶体管的输出特性曲线中，由 $i_{\\mathrm{C}}$ 可画出 $u_{\\mathrm{CE}}$ 波形，如图2-18所示，当 $i_{\\mathrm{C}}$ 减小时，$u_{\\mathrm{CE}}$ 增大；当 $i_{\\mathrm{C}}$ 增大时，$u_{\\mathrm{CE}}$ 减小。从图2-17与图2-18中可见，当 $u_{\\mathrm{i}}$ 为正半周时，$u_{\\mathrm{ce}}$ 为负半周，$u_{\\mathrm{o}}$ 也为负半周。这说明了共射极放大电路的 $u_{\\mathrm{o}}$ 与 $u_{\\mathrm{i}}$ 的相位相反。",
+          "highlight": "其斜率为 $-\\frac{1}{(R_{\\mathrm{c}} // R_{\\mathrm{L}})}$。该交流负载线在输入电压 $u_{\\mathrm{i}} = 0\\ \\mathrm{V}$ 时，在晶体管输出特性曲线上必然通过 $Q$ 点。",
+          "marginNote": "【第(2)问作图核心】带负载后交流电阻降为 $R'_{\\mathrm{L}} = 2\\parallel 2 = 1\\,\\mathrm{k\\Omega}$，交流负载线必过 $Q(4\\,\\mathrm{V},4\\,\\mathrm{mA})$ 且变陡，横纵截距分别为 $(8\\,\\mathrm{V},0)$ 与 $(0,8\\,\\mathrm{mA})$。",
+          "priorityTag": "图解失真",
+          "focusTag": "第(2)问上 · 过 Q 点绘制交流负载线定截距"
+        },
+        {
+          "corpusId": "tb-00822",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P42",
+          "fullText": "为了使放大电路的输出不产生非线性失真，必须使晶体管始终工作于线性工作区，即放大区。为此应该满足两个条件：一是要有合适的静态工作点；二是输入信号不能太大，否则电路输出的是有失真的电压，使放大电路失去放大信号的意义。因此，放大电路存在最大不失真输出电压。最大不失真输出电压是指晶体管工作在放大区时，输出端能获得的最大不失真电压有效值 $U_{\\mathrm{om}}$。其图解分析如图2-21所示，具体计算方法为：取最大不失真输出电压峰值 $U_{\\mathrm{op}}$ 为 $\\min\\{(V_{\\mathrm{CC}} - U_{\\mathrm{CEQ}}), (U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}})\\}$，$U_{\\mathrm{op}}$ 再除以 $\\sqrt{2}$，则可以得到其有效值 $U_{\\mathrm{om}}$。为了使静态工作点 $Q$ 最大，应将 $Q$ 点设置在负载线中点。放大电路带负载 $R_{\\mathrm{L}}$ 后，在输入信号 $u_{\\mathrm{i}}$ 不变的情况下，输出电压 $u_{\\mathrm{o}}$ 的幅值变小，最大不失真输出电压峰值 $U_{\\mathrm{op}}$ 为 $(U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}})$ 和 $I_{\\mathrm{CQ}}(R_{\\mathrm{c}} // R_{\\mathrm{L}})$ 中的小者，有效值 $U_{\\mathrm{om}}$ 等于 $U_{\\mathrm{op}}$ 除以 $\\sqrt{2}$。",
+          "highlight": "最大不失真输出电压峰值 $U_{\\mathrm{op}}$ 为 $(U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}})$ 和 $I_{\\mathrm{CQ}}(R_{\\mathrm{c}} // R_{\\mathrm{L}})$ 中的小者，有效值 $U_{\\mathrm{om}}$ 等于 $U_{\\mathrm{op}}$ 除以 $\\sqrt{2}$。",
+          "marginNote": "【双侧短板判据】比较饱和裕量 $4-0.7=3.3\\,\\mathrm{V}$ 与截止裕量 $4\\times 1=4.0\\,\\mathrm{V}$，取小者 $3.3\\,\\mathrm{V}$ 除以 $\\sqrt{2}$ 得 $U_{\\mathrm{om}}\\approx 2.33\\,\\mathrm{V}$，也直接揭露了 $R_{\\mathrm{L}}$ 增大时 $U_{\\mathrm{om}}$ 不变的根源。",
+          "priorityTag": "必考公式",
+          "focusTag": "第(2)(3)问 · 双侧摆幅比小求 $U_{om}$ 并判短板"
+        },
+        {
+          "corpusId": "tb-00818",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P41",
+          "fullText": "如图2-20所示，当 $Q$ 点过高时，虽然基极电流 $i_{\\mathrm{B}}$ 为不失真波形，但因为 $Q$ 点沿负载线上移过高，晶体管进入饱和区，导致集电极电流 $i_{\\mathrm{C}}$ 产生顶部失真，而集电极电阻 $R_{\\mathrm{c}}$ 上的电压产生同样的顶部失真，又因为输出电压 $u_{\\mathrm{o}}$ 波形与 $R_{\\mathrm{c}}$ 上的电压反向导致其负半周顶部被削平，产生底部波形失真，这种失真称为饱和失真。",
+          "highlight": "晶体管进入饱和区，导致集电极电流 $i_{\\mathrm{C}}$ 产生顶部失真，而集电极电阻 $R_{\\mathrm{c}}$ 上的电压产生同样的顶部失真，又因为输出电压 $u_{\\mathrm{o}}$ 波形与 $R_{\\mathrm{c}}$ 上的电压反向导致其负半周顶部被削平，产生底部波形失真，这种失真称为饱和失真。",
+          "marginNote": "【失真物理链】因 $\\Delta U_{\\mathrm{sat}}=3.3\\,\\mathrm{V} < \\Delta U_{\\mathrm{cut}}=4.0\\,\\mathrm{V}$，增大信号先撞入饱和区导致 $i_{\\mathrm{C}}$ 削顶，经 NPN 共射反相在输出端表现为负半周底部削平。",
+          "priorityTag": "图解失真",
+          "focusTag": "第(3)问 · 饱和裕量较小故首现饱和失真（底部削波）"
+        },
+        {
+          "corpusId": "tb-00819",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P41",
+          "fullText": "消除饱和失真的办法：① 通过增大基极电阻 $R_{\\mathrm{b}}$ 使基极电流 $I_{\\mathrm{BQ}}$ 减小，$Q$ 点下移；② 减小集电极电阻 $R_{\\mathrm{c}}$，使负载线斜率增大，$Q$ 点右移；③ 增大电源电压 $V_{\\mathrm{CC}}$。",
+          "highlight": "消除饱和失真的办法：① 通过增大基极电阻 $R_{\\mathrm{b}}$ 使基极电流 $I_{\\mathrm{BQ}}$ 减小，$Q$ 点下移；② 减小集电极电阻 $R_{\\mathrm{c}}$，使负载线斜率增大，$Q$ 点右移；③ 增大电源电压 $V_{\\mathrm{CC}}$。",
+          "marginNote": "【调参方向逆推】教材给出消除饱和需增大 $R_{\\mathrm{b}}$ 或减小 $R_{\\mathrm{c}}$；本题反向减小 $R_{\\mathrm{b}}$ 或增大 $R_{\\mathrm{c}}$ 都会使 $Q$ 更贴近饱和区、$U_{\\mathrm{om}}$ 减小，而增大 $R_{\\mathrm{L}}$ 不改 $Q$ 点且不改短板故 $U_{\\mathrm{om}}$ 不变。",
+          "priorityTag": "易错提醒",
+          "focusTag": "第(4)问 · 改变 $R_b$、$R_c$、$R_L$ 对 Q 点与 $U_{om}$ 影响"
+        }
+      ]
+    },
+    "AE-TB-C03-Q30": {
+      "id": "AE-TB-C03-Q30",
+      "paperId": 13,
+      "paperTitle": "教材课后习题 · 第 3 章 场效应管及其放大电路（3-1 ~ 3-14）",
+      "paperCategory": "teacher_focus",
+      "num": 30,
+      "type": "问答题",
+      "score": "10分",
+      "chapterId": "ch3",
+      "sourceLabel": "教材第3章习题 3-12",
+      "stemMarkdown": "【教材习题 3-12】电路如题 3-12 图所示，已知 FET 在 $Q$ 点处的跨导 $g_{\\mathrm{m}} = 2\\,\\mathrm{mS}$，试求该电路的 $\\dot{A}_u$、$R_{\\mathrm{i}}$ 和 $R_{\\mathrm{o}}$ 值。\n\n![题 3-12 图](circuits/ex_3_12.svg?v=2)",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "**【严格对应考点】**\n- `kc-ch3-3`（§3.2.1、§3.2.4 带载分压式偏置共漏极放大电路/源极跟随器动态参数计算 · 教材 P96、P101–P102 式 (3-25)–(3-27)，习题 3-12）\n\n**【审题破题与等效思路】**\n观察题 3-12 图：\n1. **管型与组态识别**：器件 $\\mathrm{T}$ 为 **N 沟道增强型 MOS 管**（三段断续虚线沟道、衬底箭头向内并连源极），漏极直接接直流电源 $+V_{\\mathrm{DD}} = +20\\,\\mathrm{V}$（交流接地），输入信号 $u_{\\mathrm{I}}$ 经 $C_1$ 送至分压偏置栅极（$R_{\\mathrm{g1}} = 2\\,\\mathrm{M\\Omega}$ 接电源、$R_{\\mathrm{g2}} = 0.5\\,\\mathrm{M\\Omega}$ 接地），输出信号 $u_{\\mathrm{O}}$ 经 $C_2$ 从源极取出并带负载 $R_{\\mathrm{L}} = 10\\,\\mathrm{k\\Omega}$（源极电阻 $R_{\\mathrm{s}} = 3\\,\\mathrm{k\\Omega}$ 未旁路）。因此该电路为典型的**带载分压式共漏极放大电路（源极跟随器）**。\n2. **微变等效与常见扣分点预警**：\n   - 求电压增益 $\\dot{A}_u$ 时，输出端带载，交流等效源极负载必须取 **$R'_{\\mathrm{L}} = R_{\\mathrm{s}} \\parallel R_{\\mathrm{L}}$**；\n   - 求输入电阻 $R_{\\mathrm{i}}$ 时，因无串联隔离电阻，输入端口直接看到 $R_{\\mathrm{g1}} \\parallel R_{\\mathrm{g2}}$；\n   - **重中之重**：求输出电阻 $R_{\\mathrm{o}}$ 时，按定义必须**将负载电阻 $R_{\\mathrm{L}}$ 断开**，不可把 $R_{\\mathrm{L}}$ 并入 $R_{\\mathrm{o}}$ 中！\n\n---\n\n### 1. 求源极交流总负载 $R'_{\\mathrm{L}}$\n中频交流通路中耦合电容 $C_1, C_2$ 视为短路，直流电源 $+V_{\\mathrm{DD}}$ 交流接地，故 $R_{\\mathrm{s}}$ 与 $R_{\\mathrm{L}}$ 并联于源极与地之间：\n$$R'_{\\mathrm{L}} = R_{\\mathrm{s}} \\parallel R_{\\mathrm{L}} = 3\\,\\mathrm{k\\Omega} \\parallel 10\\,\\mathrm{k\\Omega} = \\frac{3 \\times 10}{3 + 10}\\,\\mathrm{k\\Omega} = \\frac{30}{13}\\,\\mathrm{k\\Omega} \\approx 2.308\\,\\mathrm{k\\Omega}$$\n\n### 2. 求电压放大倍数 $\\dot{A}_u$\n在忽略 $r_{\\mathrm{ds}}$ 的共漏微变等效电路中，$\\dot{U}_{\\mathrm{o}} = g_{\\mathrm{m}} R'_{\\mathrm{L}} \\dot{U}_{\\mathrm{gs}}$ 且 $\\dot{U}_{\\mathrm{i}} = \\dot{U}_{\\mathrm{gs}} + \\dot{U}_{\\mathrm{o}} = (1 + g_{\\mathrm{m}} R'_{\\mathrm{L}})\\dot{U}_{\\mathrm{gs}}$，代入 $g_{\\mathrm{m}} = 2\\,\\mathrm{mS}$ 并执行 $\\mathrm{mS} \\times \\mathrm{k\\Omega} = 1$ 量纲核对：\n$$g_{\\mathrm{m}} R'_{\\mathrm{L}} = 2\\,\\mathrm{mS} \\times \\frac{30}{13}\\,\\mathrm{k\\Omega} = \\frac{60}{13} \\approx 4.615$$\n$$\\dot{A}_u = \\frac{g_{\\mathrm{m}} R'_{\\mathrm{L}}}{1 + g_{\\mathrm{m}} R'_{\\mathrm{L}}} = \\frac{60/13}{1 + 60/13} = \\frac{60}{73} \\approx 0.822$$\n（正号表示输出电压与输入电压**同相**，幅值略小于 $1$。）\n\n### 3. 求输入电阻 $R_{\\mathrm{i}}$\n由于增强型 MOSFET 栅-源间交流开路（$\\dot{I}_{\\mathrm{g}} = 0$），且 $+V_{\\mathrm{DD}}$ 交流接地，输入端交流等效电阻为两栅极分压电阻的并联：\n$$R_{\\mathrm{i}} = R_{\\mathrm{g1}} \\parallel R_{\\mathrm{g2}} = 2\\,\\mathrm{M\\Omega} \\parallel 0.5\\,\\mathrm{M\\Omega} = \\frac{2 \\times 0.5}{2 + 0.5}\\,\\mathrm{M\\Omega} = 0.4\\,\\mathrm{M\\Omega} = 400\\,\\mathrm{k\\Omega}$$\n\n### 4. 求输出电阻 $R_{\\mathrm{o}}$\n令输入信号短路（$\\dot{U}_{\\mathrm{i}} = 0$）、**断开外接负载 $R_{\\mathrm{L}}$**，在输出端外加测试电压 $\\dot{U}_{\\mathrm{o}}$，由 $\\dot{U}_{\\mathrm{gs}} = -\\dot{U}_{\\mathrm{o}}$ 及源极节点 KCL 得 $R_{\\mathrm{o}} = R_{\\mathrm{s}} \\parallel \\dfrac{1}{g_{\\mathrm{m}}}$。注意 $\\dfrac{1}{g_{\\mathrm{m}}} = \\dfrac{1}{2\\,\\mathrm{mS}} = 0.5\\,\\mathrm{k\\Omega} = 500\\,\\Omega$：\n$$R_{\\mathrm{o}} = R_{\\mathrm{s}} \\parallel \\frac{1}{g_{\\mathrm{m}}} = 3\\,\\mathrm{k\\Omega} \\parallel 0.5\\,\\mathrm{k\\Omega} = \\frac{3 \\times 0.5}{3 + 0.5}\\,\\mathrm{k\\Omega} = \\frac{3}{7}\\,\\mathrm{k\\Omega} \\approx 428.6\\,\\Omega$$\n\n---\n\n**【交卷复核】**\n1. **外加电压法去负载核对**：输出电阻 $R_{\\mathrm{o}} = 428.6\\,\\Omega$ 严格不含 $R_{\\mathrm{L}} = 10\\,\\mathrm{k\\Omega}$（且与栅极分压网络 $R_{\\mathrm{g1}}, R_{\\mathrm{g2}}$ 无关！）；\n2. **量级与单调性自查**：$R_{\\mathrm{o}} \\approx 428.6\\,\\Omega < 1/g_{\\mathrm{m}} = 500\\,\\Omega < R_{\\mathrm{s}} = 3\\,\\mathrm{k\\Omega}$，而输入电阻 $R_{\\mathrm{i}} = 400\\,\\mathrm{k\\Omega}$ 约为输出电阻的近千倍，充分彰显源极跟随器“高输入阻、低输出阻、近似单位同相跟随”的阻抗变换价值。",
+      "hasDiagram": true,
+      "anchors": [
+        {
+          "corpusId": "tb-01758",
+          "chapter": "第3章 场效应管及其放大电路",
+          "section": "3.2 场效应管放大电路",
+          "page": "P102",
+          "fullText": "$$\\dot{A}_u = \\frac{g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}} + g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})} = \\frac{g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})}{1 + g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})} \\tag{3-25}$$",
+          "highlight": "$$\\dot{A}_u = \\frac{g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}} + g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})} = \\frac{g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})}{1 + g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})} \\tag{3-25}$$",
+          "marginNote": "【带载共漏增益】先算交流源极总负载 $R'_{\\mathrm{L}} = 3 \\parallel 10 = \\frac{30}{13}\\,\\mathrm{k\\Omega}$，再代入式 (3-25) 精确化简为 $\\frac{60}{73} \\approx 0.822$，正值体现同相跟随。",
+          "priorityTag": "必考公式",
+          "focusTag": "第 2 步增益 · 带载 $R'_L = R_s \\parallel R_L$ 得 $0.822$"
+        },
+        {
+          "corpusId": "tb-01759",
+          "chapter": "第3章 场效应管及其放大电路",
+          "section": "3.2 场效应管放大电路",
+          "page": "P102",
+          "fullText": "$$R_\\mathrm{i} = R_\\mathrm{g} \\tag{3-26}$$",
+          "highlight": "$$R_\\mathrm{i} = R_\\mathrm{g} \\tag{3-26}$$",
+          "marginNote": "【分压共漏输入阻】在交流通路中 $+V_{\\mathrm{DD}}$ 接地，两分压偏置电阻 $R_{\\mathrm{g1}} = 2\\,\\mathrm{M\\Omega}$ 与 $R_{\\mathrm{g2}} = 0.5\\,\\mathrm{M\\Omega}$ 并联扮演式 (3-26) 中的 $R_{\\mathrm{g}}$，故 $R_{\\mathrm{i}} = 400\\,\\mathrm{k\\Omega}$。",
+          "priorityTag": "计算依据",
+          "focusTag": "第 3 步输入阻 · 分压栅偏网络并联得 $400\\text{ k}\\Omega$"
+        },
+        {
+          "corpusId": "tb-01760",
+          "chapter": "第3章 场效应管及其放大电路",
+          "section": "3.2 场效应管放大电路",
+          "page": "P102",
+          "fullText": "分析输出电阻时，应将输入信号短路，负载电阻 $R_\\mathrm{L}$ 断路，输出端加交流电压 $\\dot{U}_\\mathrm{o}$，如图 3-21 所示，求出 $\\dot{I}_\\mathrm{o}$，再根据 $R_\\mathrm{o} = \\dot{U}_\\mathrm{o} / \\dot{I}_\\mathrm{o}$ 求解 $R_\\mathrm{o}$，有",
+          "highlight": "分析输出电阻时，应将输入信号短路，负载电阻 $R_\\mathrm{L}$ 断路，输出端加交流电压 $\\dot{U}_\\mathrm{o}$",
+          "marginNote": "【输出阻去负载】教材明文规定求 $R_{\\mathrm{o}}$ 时负载电阻 $R_{\\mathrm{L}}$ 必须开路断除；本题中 $R_{\\mathrm{L}} = 10\\,\\mathrm{k\\Omega}$ 只参与计算 $\\dot{A}_u$，不能并入输出电阻 $R_{\\mathrm{o}}$ 的计算中。",
+          "priorityTag": "易错提醒",
+          "focusTag": "第 4 步防错 · $R_L$ 必须断路不得计入 $R_o$"
+        },
+        {
+          "corpusId": "tb-01763",
+          "chapter": "第3章 场效应管及其放大电路",
+          "section": "3.2 场效应管放大电路",
+          "page": "P102",
+          "fullText": "$$R_\\mathrm{o} = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{I}_\\mathrm{o}} = R_\\mathrm{s} // \\frac{1}{g_\\mathrm{m}} \\tag{3-27}$$",
+          "highlight": "$$R_\\mathrm{o} = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{I}_\\mathrm{o}} = R_\\mathrm{s} // \\frac{1}{g_\\mathrm{m}} \\tag{3-27}$$",
+          "marginNote": "【低输出阻计算】由 $g_{\\mathrm{m}} = 2\\,\\mathrm{mS}$ 得 $1/g_{\\mathrm{m}} = 500\\,\\Omega$，代入式 (3-27) 与 $R_{\\mathrm{s}} = 3000\\,\\Omega$ 并联即得 $R_{\\mathrm{o}} = \\frac{3}{7}\\,\\mathrm{k\\Omega} \\approx 428.6\\,\\Omega$，且不受前级源内阻影响。",
+          "priorityTag": "必考公式",
+          "focusTag": "第 4 步结果 · $3\\text{ k}\\Omega \\parallel 500\\,\\Omega \\approx 428.6\\,\\Omega$"
+        }
+      ]
+    },
+    "AE-TB-C04-Q12": {
+      "id": "AE-TB-C04-Q12",
+      "paperId": 14,
+      "paperTitle": "教材课后习题 · 第 4 章 差分放大与集成运放电路（4-1 ~ 4-13）",
+      "paperCategory": "teacher_focus",
+      "num": 12,
+      "type": "问答题",
+      "score": "12分",
+      "chapterId": "ch4",
+      "sourceLabel": "教材第4章习题 4-5",
+      "stemMarkdown": "【教材习题 4-5】电路如题 4-5 图所示，已知 $\\mathrm{T}_1$、$\\mathrm{T}_2$ 管均为硅管，$U_{\\mathrm{BE1}} = U_{\\mathrm{BE2}} = 0.7\\,\\mathrm{V}$，$\\beta_1 = \\beta_2 = 50$。求：\n\n（1）静态工作点的值；\n（2）差模电压放大倍数、共模电压放大倍数及共模抑制比；\n（3）差模输入电阻、共模输入电阻及输出电阻。\n\n![题 4-5 图](circuits/ex_4_5.svg)",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "**【严格对应考点】**\n- `kc-ch4-3` & `kc-ch4-2`（§4.2.2 含基极电阻 $R_{\\mathrm{b}}$ 的双端输入、双端空载输出长尾差分放大电路全指标求解——含单端/双端共模输入电阻 $R_{\\mathrm{ic}}$ 辨析）\n\n**【审题破题与半电路法思路】**\n由题 4-5 图读出全部电路参数：双电源 $\\pm 12\\,\\mathrm{V}$，集电极电阻 $R_{\\mathrm{c}} = 3.8\\,\\mathrm{k\\Omega}$（双端空载输出，$R_{\\mathrm{L}} = \\infty$），基极电阻 $R_{\\mathrm{b}} = 1\\,\\mathrm{k\\Omega}$，公共发射极电阻 $R_{\\mathrm{e}} = 5.1\\,\\mathrm{k\\Omega}$，两硅管对称且 $U_{\\mathrm{BEQ}} = 0.7\\,\\mathrm{V}$、$\\beta = 50$。\n- **静态分析**：由于存在基极电阻 $R_{\\mathrm{b}} = 1\\,\\mathrm{k\\Omega}$，应写出完整基极直流回路方程 $I_{\\mathrm{BQ}}R_{\\mathrm{b}} + U_{\\mathrm{BEQ}} + 2I_{\\mathrm{EQ}}R_{\\mathrm{e}} = V_{\\mathrm{EE}}$ 精算 $I_{\\mathrm{EQ}}$（并注意 $U_{\\mathrm{EQ}} = -U_{\\mathrm{BEQ}} - I_{\\mathrm{BQ}}R_{\\mathrm{b}}$）。\n- **差模与共模半电路**：\n  - 差模下公共射极交流接地、空载负载为 $R_{\\mathrm{c}}$，注意分母和 $R_{\\mathrm{id}}$ 都**不能漏掉 $R_{\\mathrm{b}}$**；\n  - 共模下因理想对称且双端输出，立刻有 $A_{uc} = 0$、$K_{\\mathrm{CMR}} \\to \\infty$；求**共模输入电阻**时，每边半电路射极折算为 **$2R_{\\mathrm{e}}$**，故单边对地共模输入电阻 $R_{\\mathrm{ic1}} = R_{\\mathrm{b}} + r_{\\mathrm{be}} + 2(1+\\beta)R_{\\mathrm{e}}$；而从两输入端并联接入同一共模信号源看入时，两半电路呈**并联**关系，故总共模输入电阻 $R_{\\mathrm{ic}} = \\frac{1}{2}R_{\\mathrm{ic1}}$！\n\n**【分步严格推导与计算】**\n\n1. **（1）求静态工作点**（$R_{\\mathrm{b}} = 1\\,\\mathrm{k\\Omega}$，$R_{\\mathrm{c}} = 3.8\\,\\mathrm{k\\Omega}$，$R_{\\mathrm{e}} = 5.1\\,\\mathrm{k\\Omega}$）：\n   由基极直流回路方程 $I_{\\mathrm{BQ}}R_{\\mathrm{b}} + U_{\\mathrm{BEQ}} + 2I_{\\mathrm{EQ}}R_{\\mathrm{e}} = V_{\\mathrm{EE}}$ 及 $I_{\\mathrm{BQ}} = I_{\\mathrm{EQ}}/(1+\\beta)$：\n   $$I_{\\mathrm{EQ}} = \\frac{V_{\\mathrm{EE}} - U_{\\mathrm{BEQ}}}{2 R_{\\mathrm{e}} + \\dfrac{R_{\\mathrm{b}}}{1+\\beta}} = \\frac{12 - 0.7}{2 \\times 5.1\\,\\mathrm{k\\Omega} + \\dfrac{1\\,\\mathrm{k\\Omega}}{51}} = \\frac{11.3\\,\\mathrm{V}}{10.2196\\,\\mathrm{k\\Omega}} \\approx 1.106\\,\\mathrm{mA}$$\n   $$I_{\\mathrm{BQ}} = \\frac{I_{\\mathrm{EQ}}}{1+\\beta} = \\frac{1.106\\,\\mathrm{mA}}{51} \\approx 21.7\\,\\mathrm{\\mu A}, \\qquad I_{\\mathrm{CQ}} = \\beta I_{\\mathrm{BQ}} \\approx 1.084\\,\\mathrm{mA}$$\n   $$U_{\\mathrm{CQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}} = 12 - 1.084 \\times 3.8 \\approx 7.88\\,\\mathrm{V}$$\n   $$U_{\\mathrm{EQ}} = -U_{\\mathrm{BEQ}} - I_{\\mathrm{BQ}} R_{\\mathrm{b}} = -0.7 - 0.0217 \\times 1 \\approx -0.72\\,\\mathrm{V}$$\n   $$U_{\\mathrm{CEQ}} = U_{\\mathrm{CQ}} - U_{\\mathrm{EQ}} = 7.88 - (-0.72) = 8.60\\,\\mathrm{V}$$\n\n2. **（2）求差模电压放大倍数 $A_{ud}$、共模电压放大倍数 $A_{uc}$ 及共模抑制比 $K_{\\mathrm{CMR}}$**：\n   题干未给 $r_{\\mathrm{bb'}}$，低频硅管常规取 $r_{\\mathrm{bb'}} = 200\\,\\Omega$（括号内同时给出按教材例题习惯取 $r_{\\mathrm{bb'}} = 300\\,\\Omega$ 的对照值）：\n   $$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1+\\beta)\\frac{26\\,\\mathrm{mV}}{I_{\\mathrm{EQ}}} = 200 + 51 \\times \\frac{26}{1.106} \\approx 1.40\\,\\mathrm{k\\Omega} \\quad (r_{\\mathrm{bb'}}=300\\,\\Omega \\text{ 时为 } 1.50\\,\\mathrm{k\\Omega})$$\n   - **差模电压放大倍数**（双端空载输出）：\n     $$A_{ud} = -\\frac{\\beta R_{\\mathrm{c}}}{R_{\\mathrm{b}} + r_{\\mathrm{be}}} = -\\frac{50 \\times 3.8\\,\\mathrm{k\\Omega}}{1\\,\\mathrm{k\\Omega} + 1.40\\,\\mathrm{k\\Omega}} \\approx -79.2 \\quad (r_{\\mathrm{bb'}}=300\\,\\Omega \\text{ 时为 } -76.0)$$\n   - **共模电压放大倍数**：因双端输出且电路参数理想对称，两管集电极共模电位变化完全抵消，故 $A_{uc} = 0$。\n   - **共模抑制比**：$K_{\\mathrm{CMR}} = \\left|\\dfrac{A_{ud}}{A_{uc}}\\right| \\to \\infty$。\n\n3. **（3）求差模输入电阻 $R_{\\mathrm{id}}$、共模输入电阻 $R_{\\mathrm{ic}}$ 及输出电阻 $R_{\\mathrm{o}}$**：\n   - **差模输入电阻**：\n     $$R_{\\mathrm{id}} = 2(R_{\\mathrm{b}} + r_{\\mathrm{be}}) = 2 \\times (1 + 1.40)\\,\\mathrm{k\\Omega} \\approx 4.80\\,\\mathrm{k\\Omega} \\quad (r_{\\mathrm{bb'}}=300\\,\\Omega \\text{ 时为 } 5.00\\,\\mathrm{k\\Omega})$$\n   - **共模输入电阻**：\n     单边对地共模输入电阻（共模半电路射极折算为 $2R_{\\mathrm{e}}$）：\n     $$R_{\\mathrm{ic1}} = R_{\\mathrm{b}} + r_{\\mathrm{be}} + 2(1+\\beta)R_{\\mathrm{e}} = 1 + 1.40 + 2 \\times 51 \\times 5.1 \\approx 522.6\\,\\mathrm{k\\Omega}$$\n     若按两输入端短接并接共模源的总共模输入电阻定义（两半电路并联）：\n     $$R_{\\mathrm{ic}} = \\frac{1}{2}R_{\\mathrm{ic1}} = \\frac{1}{2}(R_{\\mathrm{b}} + r_{\\mathrm{be}}) + (1+\\beta)R_{\\mathrm{e}} \\approx 261.3\\,\\mathrm{k\\Omega}$$\n   - **双端输出电阻**：\n     $$R_{\\mathrm{o}} = 2 R_{\\mathrm{c}} = 2 \\times 3.8\\,\\mathrm{k\\Omega} = 7.6\\,\\mathrm{k\\Omega}$$\n\n**【交卷复核】**\n1. **未给 $r_{\\mathrm{bb'}}$ 时的规范写法**：考场上若题面漏给 $r_{\\mathrm{bb'}}$，务必在卷面显式声明“取低频硅管典型值 $r_{\\mathrm{bb'}} = 200\\,\\Omega$（或 $300\\,\\Omega$）”，避免阅卷老师扣步骤分。\n2. **共模输入电阻两计算标准写全**：不同教辅对 $R_{\\mathrm{ic}}$ 有“单边对地 $R_{\\mathrm{ic1}} \\approx 522.6\\,\\mathrm{k\\Omega}$”和“双端并联总共模 $R_{\\mathrm{ic}} = R_{\\mathrm{ic1}}/2 \\approx 261.3\\,\\mathrm{k\\Omega}$”两种定义，像上面这样两者一并标清最稳妥！\n3. **检查 $R_{\\mathrm{b}}$ 不可遗漏**：在 $A_{ud}$ 分母与 $R_{\\mathrm{id}}$ 中，$R_{\\mathrm{b}} = 1\\,\\mathrm{k\\Omega}$ 与 $r_{\\mathrm{be}} = 1.40\\,\\mathrm{k\\Omega}$ 同量级，一旦漏加 $R_{\\mathrm{b}}$ 会导致结果偏差超过 $40\\%$！",
+      "hasDiagram": true,
+      "anchors": [
+        {
+          "corpusId": "tb-02050",
+          "chapter": "第4章 集成运算放大电路",
+          "section": "4.2 差分放大电路",
+          "page": "P122",
+          "fullText": "$$I_{\\mathrm{BQ}}R_{\\mathrm{b1}}+U_{\\mathrm{BEQ}}+2I_{\\mathrm{EQ}}R_{\\mathrm{e}}=V_{\\mathrm{EE}}$$",
+          "highlight": "$$I_{\\mathrm{BQ}}R_{\\mathrm{b1}}+U_{\\mathrm{BEQ}}+2I_{\\mathrm{EQ}}R_{\\mathrm{e}}=V_{\\mathrm{EE}}$$",
+          "marginNote": "本题有 $R_{\\mathrm{b}}=1\\,\\mathrm{k\\Omega}$，由该基极回路方程精确解出 $I_{\\mathrm{EQ}}=\\frac{V_{\\mathrm{EE}}-U_{\\mathrm{BEQ}}}{2R_{\\mathrm{e}}+R_{\\mathrm{b}}/(1+\\beta)}\\approx 1.106\\,\\mathrm{mA}$，同时导出 $U_{\\mathrm{EQ}}=-0.72\\,\\mathrm{V}$ 与 $U_{\\mathrm{CEQ}}=8.60\\,\\mathrm{V}$。",
+          "priorityTag": "计算依据",
+          "focusTag": "第 (1) 问 · 含基极电阻 $R_{\\mathrm{b}}$ 的精确静态直流回路方程"
+        },
+        {
+          "corpusId": "tb-00862",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P45",
+          "fullText": "$$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{U_{\\mathrm{T}}}{I_{\\mathrm{EQ}}} \\tag{2-23}$$",
+          "highlight": "$$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{U_{\\mathrm{T}}}{I_{\\mathrm{EQ}}} \\tag{2-23}$$",
+          "marginNote": "题干未标明 $r_{\\mathrm{bb'}}$ 时声明取低频小功率硅管常规值 $200\\,\\Omega$（对照 $300\\,\\Omega$），代入 $I_{\\mathrm{EQ}}=1.106\\,\\mathrm{mA}$ 算得 $r_{\\mathrm{be}}\\approx 1.40\\,\\mathrm{k\\Omega}$（$1.50\\,\\mathrm{k\\Omega}$）。",
+          "priorityTag": "必考公式",
+          "focusTag": "第 (2) 问前置 · 跨章 Ch2 动态电阻 $r_{\\mathrm{be}}$ 估算"
+        },
+        {
+          "corpusId": "tb-02079",
+          "chapter": "第4章 集成运算放大电路",
+          "section": "4.2 差分放大电路",
+          "page": "P124",
+          "fullText": "$$A_{\\mathrm{d}}=\\frac{\\Delta u_{\\mathrm{Od}}}{\\Delta u_{\\mathrm{Id}}}=-\\frac{\\beta\\left(R_{\\mathrm{c}}\\parallel \\dfrac{R_{\\mathrm{L}}}{2}\\right)}{R_{\\mathrm{b}}+r_{\\mathrm{be}}} \\tag{4-11}$$",
+          "highlight": "$$A_{\\mathrm{d}}=\\frac{\\Delta u_{\\mathrm{Od}}}{\\Delta u_{\\mathrm{Id}}}=-\\frac{\\beta\\left(R_{\\mathrm{c}}\\parallel \\dfrac{R_{\\mathrm{L}}}{2}\\right)}{R_{\\mathrm{b}}+r_{\\mathrm{be}}} \\tag{4-11}$$",
+          "marginNote": "本题空载（$R_{\\mathrm{L}}\\to\\infty$），分母必须完整保留 $R_{\\mathrm{b}}+r_{\\mathrm{be}}=2.40\\,\\mathrm{k\\Omega}$，代入式 (4-11) 得 $A_{ud}=-50\\times 3.8/2.40\\approx -79.2$；对称双端直接得 $A_{uc}=0, K_{\\mathrm{CMR}}\\to\\infty$。",
+          "priorityTag": "必考公式",
+          "focusTag": "第 (2) 问 · 含 $R_{\\mathrm{b}}$ 的双端空载差模增益计算"
+        },
+        {
+          "corpusId": "tb-02128",
+          "chapter": "第4章 集成运算放大电路",
+          "section": "4.2 差分放大电路",
+          "page": "P127",
+          "fullText": "由于电路不再对称，失去两管零点漂移互相补偿的作用，因此电路的共模放大倍数不为零，零点漂移比双端输出时大，共模抑制比减小。输入共模信号时，发射极电阻 $R_{\\mathrm{e}}$ 的电流变化量 $\\Delta i=2\\Delta i_{\\mathrm{E}}$，发射极电位的变化量 $\\Delta u_{\\mathrm{E}}=2\\Delta i_{\\mathrm{E}}R_{\\mathrm{e}}$，对于每只管子而言，可以认为是 $\\Delta i_{\\mathrm{E}}$ 流过阻值为 $2R_{\\mathrm{e}}$ 所造成的，故可将图4-11(a)所示电路图等效为图4-12(a)所示电路，与输出电压相关的 $\\mathrm{T}_1$ 管的交流等效电路如图4-12(b)所示。",
+          "highlight": "发射极电位的变化量 $\\Delta u_{\\mathrm{E}}=2\\Delta i_{\\mathrm{E}}R_{\\mathrm{e}}$，对于每只管子而言，可以认为是 $\\Delta i_{\\mathrm{E}}$ 流过阻值为 $2R_{\\mathrm{e}}$ 所造成的",
+          "marginNote": "共模半电路每管射极等效为 $2R_{\\mathrm{e}}$，故单边共模输入电阻 $R_{\\mathrm{ic1}}=R_{\\mathrm{b}}+r_{\\mathrm{be}}+2(1+\\beta)R_{\\mathrm{e}}\\approx 522.6\\,\\mathrm{k\\Omega}$；两输入端并联接入共模源时总阻减半为 $261.3\\,\\mathrm{k\\Omega}$。",
+          "priorityTag": "易错提醒",
+          "focusTag": "第 (3) 问 · 共模半电路折算 $2R_{\\mathrm{e}}$ 求解共模输入电阻 $R_{\\mathrm{ic}}$"
+        },
+        {
+          "corpusId": "tb-02081",
+          "chapter": "第4章 集成运算放大电路",
+          "section": "4.2 差分放大电路",
+          "page": "P124",
+          "fullText": "$$R_{\\mathrm{id}}=2(R_{\\mathrm{b}}+r_{\\mathrm{be}}) \\tag{4-12}$$",
+          "highlight": "$$R_{\\mathrm{id}}=2(R_{\\mathrm{b}}+r_{\\mathrm{be}}) \\tag{4-12}$$",
+          "marginNote": "差模激励下电流串联流过左右基极回路，由式 (4-12) 得 $R_{\\mathrm{id}}=2(1+1.40)=4.80\\,\\mathrm{k\\Omega}$；双端空载输出电阻由式 (4-13) 得 $R_{\\mathrm{o}}=2R_{\\mathrm{c}}=7.6\\,\\mathrm{k\\Omega}$。",
+          "priorityTag": "必考公式",
+          "focusTag": "第 (3) 问 · 差模输入电阻 $R_{\\mathrm{id}}$ 与双端输出电阻 $R_{\\mathrm{o}}=2R_{\\mathrm{c}}$"
+        }
+      ]
+    },
+    "AE-TB-C04-Q14": {
+      "id": "AE-TB-C04-Q14",
+      "paperId": 14,
+      "paperTitle": "教材课后习题 · 第 4 章 差分放大与集成运放电路（4-1 ~ 4-13）",
+      "paperCategory": "teacher_focus",
+      "num": 14,
+      "type": "问答题",
+      "score": "10分",
+      "chapterId": "ch4",
+      "sourceLabel": "教材第4章习题 4-7",
+      "stemMarkdown": "【教材习题 4-7】电路如题 4-7 图所示，已知各晶体管的 $\\beta = 100$、$r_{\\mathrm{be}} = 1\\,\\mathrm{k\\Omega}$、$U_{\\mathrm{BE}} = 0.7\\,\\mathrm{V}$。现需要获得 $A_{ud} = 200$、$K_{\\mathrm{CMR}} = 60\\,\\mathrm{dB}$，若要求输出电压幅值为 $U_{\\mathrm{OM}} = 8\\,\\mathrm{V}$，试选择 $R_{\\mathrm{c}}$、$R_{\\mathrm{e}}$ 和 $V_{\\mathrm{CC}}$ 的值。\n\n![题 4-7 图](circuits/ex_4_7.svg)",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "**【严格对应考点】**\n- `kc-ch4-3` & `kc-ch4-2`（§4.2.2–4.2.3 双端输入、$\\mathrm{T}_2$ 单端同相输出差分放大电路的参数反推设计：由 $A_{ud}$、$K_{\\mathrm{CMR}}(\\mathrm{dB})$ 与最大不失真输出幅值 $U_{\\mathrm{OM}}$ 反求 $R_{\\mathrm{c}}$、$R_{\\mathrm{e}}$、$V_{\\mathrm{CC}}$）\n\n**【审题破题与半电路法思路】**\n这是一道典型的**工程指标反推设计题**！由题 4-7 图读出拓扑细节：双端输入（无 $R_{\\mathrm{b}}$），单端空载输出取自 **$\\mathrm{T}_2$ 管集电极对地**（因此与 $u_{\\mathrm{Id}} = u_{\\mathrm{I1}} - u_{\\mathrm{I2}}$ **同相**，$A_{ud}$ 取**正号** $+\\dfrac{\\beta R_{\\mathrm{c}}}{2r_{\\mathrm{be}}}$）。\n按三条设计约束逐一解锁三个未知元件：\n1. **先定 $R_{\\mathrm{c}}$**：由单端同相增益指标 $A_{ud} = +200$ 唯一反解 $R_{\\mathrm{c}}$（切忌忘记单端输出系数 $\\frac{1}{2}$！）；\n2. **再定 $R_{\\mathrm{e}}$**：先把分贝值 $K_{\\mathrm{CMR}} = 60\\,\\mathrm{dB}$ 按电压比换算为倍数 $10^{60/20} = 1000$，代入单端输出共模抑制比解析式反解 $R_{\\mathrm{e}}$；\n3. **最后定 $V_{\\mathrm{CC}}$（并反思 $-V_{\\mathrm{EE}}$）**：要求单端输出电压幅值达到 $U_{\\mathrm{OM}} = 8\\,\\mathrm{V}$ 而不削波，必须同时满足正半周**不截止**（$V_{\\mathrm{CC}} - U_{\\mathrm{CQ}} \\ge 8\\,\\mathrm{V}$）与负半周**不饱和**（$U_{\\mathrm{CQ}} - U_{\\mathrm{C,\\min}} \\ge 8\\,\\mathrm{V}$），由此确定 $I_{\\mathrm{CQ}}$、$U_{\\mathrm{CQ}}$ 与 $V_{\\mathrm{CC}}$。\n\n**【分步严格推导与计算】**\n\n1. **选择集电极电阻 $R_{\\mathrm{c}}$**（双端输入、$\\mathrm{T}_2$ 集电极单端空载输出，$R_{\\mathrm{b}} = 0$）：\n   由教材同相单端差模增益公式：\n   $$A_{ud} = +\\frac{\\beta R_{\\mathrm{c}}}{2 r_{\\mathrm{be}}} = 200$$\n   解得：\n   $$R_{\\mathrm{c}} = \\frac{2 A_{ud} r_{\\mathrm{be}}}{\\beta} = \\frac{2 \\times 200 \\times 1\\,\\mathrm{k\\Omega}}{100} = 4\\,\\mathrm{k\\Omega}$$\n\n2. **选择公共发射极电阻 $R_{\\mathrm{e}}$**：\n   将共模抑制比分贝指标化为线性倍数（电压增益比用 $20\\lg$）：\n   $$20\\lg K_{\\mathrm{CMR}} = 60\\,\\mathrm{dB} \\implies K_{\\mathrm{CMR}} = 10^{60/20} = 10^3 = 1000$$\n   由单端输出共模抑制比解析式（$R_{\\mathrm{b}} = 0$）：\n   $$K_{\\mathrm{CMR}} = \\left|\\frac{A_{ud}}{A_{uc}}\\right| = \\frac{\\beta R_{\\mathrm{c}} / (2 r_{\\mathrm{be}})}{\\beta R_{\\mathrm{c}} / [r_{\\mathrm{be}} + 2(1+\\beta)R_{\\mathrm{e}}]} = \\frac{r_{\\mathrm{be}} + 2(1+\\beta)R_{\\mathrm{e}}}{2 r_{\\mathrm{be}}} = 1000$$\n   反解 $R_{\\mathrm{e}}$：\n   $$R_{\\mathrm{e}} = \\frac{(2 K_{\\mathrm{CMR}} - 1) r_{\\mathrm{be}}}{2(1 + \\beta)} = \\frac{(2000 - 1) \\times 1\\,\\mathrm{k\\Omega}}{2 \\times 101} = \\frac{1999}{202}\\,\\mathrm{k\\Omega} \\approx 9.90\\,\\mathrm{k\\Omega}$$\n   工程上选取标注电阻值 **$R_{\\mathrm{e}} = 10\\,\\mathrm{k\\Omega}$**。\n\n3. **确定正电源电压 $V_{\\mathrm{CC}}$（及对应的负电源 $-V_{\\mathrm{EE}}$ 工程反思）**：\n   为使单端交流输出电压不失真幅值达到 $U_{\\mathrm{OM}} = 8\\,\\mathrm{V}$（峰-峰值 $16\\,\\mathrm{V}$）：\n   - **正半周不截止条件**（集电极最高可达 $+V_{\\mathrm{CC}}$）：\n     $$V_{\\mathrm{CC}} - U_{\\mathrm{CQ}} = I_{\\mathrm{CQ}} R_{\\mathrm{c}} \\ge U_{\\mathrm{OM}} = 8\\,\\mathrm{V} \\implies I_{\\mathrm{CQ}} \\ge \\frac{8\\,\\mathrm{V}}{4\\,\\mathrm{k\\Omega}} = 2\\,\\mathrm{mA}$$\n   - **负半周不饱和条件**（静态发射极电位 $U_{\\mathrm{EQ}} = -U_{\\mathrm{BE}} = -0.7\\,\\mathrm{V}$，临界饱和压降取 $U_{\\mathrm{CES}} \\approx 0.7\\sim 1\\,\\mathrm{V}$，则集电极最低不饱和电位 $U_{\\mathrm{C,\\min}} = U_{\\mathrm{EQ}} + U_{\\mathrm{CES}} \\approx 0\\sim 0.3\\,\\mathrm{V}$）：\n     $$U_{\\mathrm{CQ}} - U_{\\mathrm{C,\\min}} \\ge U_{\\mathrm{OM}} = 8\\,\\mathrm{V} \\implies U_{\\mathrm{CQ}} \\ge 8.3\\sim 9\\,\\mathrm{V}$$\n   - **综合确定 $V_{\\mathrm{CC}}$**：\n     $$V_{\\mathrm{CC}} = U_{\\mathrm{CQ}} + I_{\\mathrm{CQ}} R_{\\mathrm{c}} \\ge 8.3 + 8 = 16.3\\,\\mathrm{V}$$\n     留出合理工程裕量（取 $U_{\\mathrm{CQ}} \\approx 9\\sim 10\\,\\mathrm{V}$、$I_{\\mathrm{CQ}} \\approx 2\\sim 2.25\\,\\mathrm{mA}$），**选取标准电源 $V_{\\mathrm{CC}} = 18\\,\\mathrm{V}$**（恰与教材题 4-7 图中顶部标注的 $+18\\,\\mathrm{V}$ 吻合！）。\n   - **负电源电压校核（揭示恒流源必要性）**：为维持 $I_{\\mathrm{EQ}} \\approx I_{\\mathrm{CQ}} = 2.0\\sim 2.25\\,\\mathrm{mA}$ 流过 $2R_{\\mathrm{e}} = 20\\,\\mathrm{k\\Omega}$，所需负电源电压高达：\n     $$V_{\\mathrm{EE}} = U_{\\mathrm{BE}} + 2 I_{\\mathrm{EQ}} R_{\\mathrm{e}} \\approx 0.7 + 2 \\times (2.0\\sim 2.25)\\,\\mathrm{mA} \\times 10\\,\\mathrm{k\\Omega} \\approx 40.7\\sim 45.7\\,\\mathrm{V}$$\n     这也从数值上生动印证了为何高 $K_{\\mathrm{CMR}}$ 长尾差分电路必须改用**恒流源**取代大阻值 $R_{\\mathrm{e}}$。\n\n**【交卷复核】**\n1. **检验 $r_{\\mathrm{be}}$ 一致性提示**：本题已直接给定“$r_{\\mathrm{be}} = 1\\,\\mathrm{k\\Omega}$”，按题目给定值直接反推 $R_{\\mathrm{c}} = 4\\,\\mathrm{k\\Omega}$、$R_{\\mathrm{e}} \\approx 9.90\\,\\mathrm{k\\Omega}$ 即可，切忌画蛇添足重算 $r_{\\mathrm{be}}$ 推翻题设！\n2. **检查三大系数防错**：① $R_{\\mathrm{c}}$ 反推别漏乘单端折半的 **$2$**（否则错算成 $2\\,\\mathrm{k\\Omega}$）；② $60\\,\\mathrm{dB} = 10^3$ 不是 $10^6$；③ $V_{\\mathrm{CC}}$ 必须同时满足双向 $8\\,\\mathrm{V}$ 摆幅（总峰-峰值 $16\\,\\mathrm{V}$ 以上），故 $V_{\\mathrm{CC}} \\ge 16.3\\,\\mathrm{V}$ 取 $18\\,\\mathrm{V}$。",
+      "hasDiagram": true,
+      "anchors": [
+        {
+          "corpusId": "tb-02138",
+          "chapter": "第4章 集成运算放大电路",
+          "section": "4.2 差分放大电路",
+          "page": "P128",
+          "fullText": "$$A_{\\mathrm{d}}=\\frac{1}{2}\\frac{\\beta(R_{\\mathrm{c}}\\parallel R_{\\mathrm{L}})}{R_{\\mathrm{b}}+r_{\\mathrm{be}}} \\tag{4-19}$$",
+          "highlight": "$$A_{\\mathrm{d}}=\\frac{1}{2}\\frac{\\beta(R_{\\mathrm{c}}\\parallel R_{\\mathrm{L}})}{R_{\\mathrm{b}}+r_{\\mathrm{be}}} \\tag{4-19}$$",
+          "marginNote": "题图输出取自 $\\mathrm{T}_2$ 集电极且空载无 $R_{\\mathrm{b}}$，由式 (4-19) 得 $A_{ud}=+\\frac{\\beta R_{\\mathrm{c}}}{2r_{\\mathrm{be}}}=200$，反解 $R_{\\mathrm{c}}=\\frac{2\\times 200\\times 1\\,\\mathrm{k\\Omega}}{100}=4\\,\\mathrm{k\\Omega}$，切忌漏掉分子的 $2$。",
+          "priorityTag": "必考公式",
+          "focusTag": "步骤 1 · $\\mathrm{T}_2$ 单端同相输出式 (4-19) 反推 $R_{\\mathrm{c}}$"
+        },
+        {
+          "corpusId": "tb-02144",
+          "chapter": "第4章 集成运算放大电路",
+          "section": "4.2 差分放大电路",
+          "page": "P128",
+          "fullText": "$$K_{\\mathrm{CMR}}=\\left|\\frac{A_{\\mathrm{d}}}{A_{\\mathrm{c}}}\\right|=\\frac{R_{\\mathrm{b}}+r_{\\mathrm{be}}+2(1+\\beta)R_{\\mathrm{e}}}{2(R_{\\mathrm{b}}+r_{\\mathrm{be}})} \\tag{4-22}$$",
+          "highlight": "$$K_{\\mathrm{CMR}}=\\left|\\frac{A_{\\mathrm{d}}}{A_{\\mathrm{c}}}\\right|=\\frac{R_{\\mathrm{b}}+r_{\\mathrm{be}}+2(1+\\beta)R_{\\mathrm{e}}}{2(R_{\\mathrm{b}}+r_{\\mathrm{be}})} \\tag{4-22}$$",
+          "marginNote": "先将 $60\\,\\mathrm{dB}$ 换算为倍数 $10^{60/20}=1000$，代入式 (4-22)（$R_{\\mathrm{b}}=0$）反解得 $R_{\\mathrm{e}}=\\frac{1999\\times 1\\,\\mathrm{k\\Omega}}{2\\times 101}\\approx 9.90\\,\\mathrm{k\\Omega}$，工程取标注值 $10\\,\\mathrm{k\\Omega}$。",
+          "priorityTag": "必考公式",
+          "focusTag": "步骤 2 · 化 $60\\,\\mathrm{dB}$ 为 $1000$ 代入式 (4-22) 反求 $R_{\\mathrm{e}}$"
+        },
+        {
+          "corpusId": "tb-00822",
+          "chapter": "第2章 晶体三极管及其放大电路",
+          "section": "2.3 基本共射放大电路的工作原理与分析方法",
+          "page": "P42",
+          "fullText": "为了使放大电路的输出不产生非线性失真，必须使晶体管始终工作于线性工作区，即放大区。为此应该满足两个条件：一是要有合适的静态工作点；二是输入信号不能太大，否则电路输出的是有失真的电压，使放大电路失去放大信号的意义。因此，放大电路存在最大不失真输出电压。最大不失真输出电压是指晶体管工作在放大区时，输出端能获得的最大不失真电压有效值 $U_{\\mathrm{om}}$。其图解分析如图2-21所示，具体计算方法为：取最大不失真输出电压峰值 $U_{\\mathrm{op}}$ 为 $\\min\\{(V_{\\mathrm{CC}} - U_{\\mathrm{CEQ}}), (U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}})\\}$，$U_{\\mathrm{op}}$ 再除以 $\\sqrt{2}$，则可以得到其有效值 $U_{\\mathrm{om}}$。为了使静态工作点 $Q$ 最大，应将 $Q$ 点设置在负载线中点。放大电路带负载 $R_{\\mathrm{L}}$ 后，在输入信号 $u_{\\mathrm{i}}$ 不变的情况下，输出电压 $u_{\\mathrm{o}}$ 的幅值变小，最大不失真输出电压峰值 $U_{\\mathrm{op}}$ 为 $(U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}})$ 和 $I_{\\mathrm{CQ}}(R_{\\mathrm{c}} // R_{\\mathrm{L}})$ 中的小者，有效值 $U_{\\mathrm{om}}$ 等于 $U_{\\mathrm{op}}$ 除以 $\\sqrt{2}$。",
+          "highlight": "取最大不失真输出电压峰值 $U_{\\mathrm{op}}$ 为 $\\min\\{(V_{\\mathrm{CC}} - U_{\\mathrm{CEQ}}), (U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}})\\}$",
+          "marginNote": "跨章调用第 2 章最大不失真输出条件：要保证单端幅值 $U_{\\mathrm{OM}}=8\\,\\mathrm{V}$，须同时令截止余量 $I_{\\mathrm{CQ}}R_{\\mathrm{c}}\\ge 8\\,\\mathrm{V}$ 与饱和余量 $U_{\\mathrm{CQ}}-U_{\\mathrm{C,\\min}}\\ge 8\\,\\mathrm{V}$，故 $V_{\\mathrm{CC}}\\ge 16.3\\,\\mathrm{V}$ 选 $18\\,\\mathrm{V}$。",
+          "priorityTag": "计算依据",
+          "focusTag": "步骤 3 · 跨章 Ch2 双向不失真幅值准则定电源 $V_{\\mathrm{CC}}$"
+        },
+        {
+          "corpusId": "tb-02192",
+          "chapter": "第4章 集成运算放大电路",
+          "section": "4.2 差分放大电路",
+          "page": "P130",
+          "fullText": "由长尾式差分放大电路可知，$R_{\\mathrm{e}}$ 越大，共模抑制比越高，电路抑制零点漂移的作用越强，但 $R_{\\mathrm{e}}$ 增大后，为保证静态工作点不变，$V_{\\mathrm{EE}}$ 必须随之提高，这在实际应用中并不现实。此外，集成电路难以制造大电阻，为此可用恒流源代替 $R_{\\mathrm{e}}$。恒流源具有静态电阻小、动态电阻极大的特点，恒流源既可以提供一个稳定的偏置电流，又不必提高负电源 $V_{\\mathrm{EE}}$。图4-16所示为恒流源差分放大电路的电路图及简化画法电路图。",
+          "highlight": "但 $R_{\\mathrm{e}}$ 增大后，为保证静态工作点不变，$V_{\\mathrm{EE}}$ 必须随之提高，这在实际应用中并不现实。",
+          "marginNote": "本题算得为维持 $I_{\\mathrm{CQ}}\\ge 2\\,\\mathrm{mA}$ 流过 $2R_{\\mathrm{e}}=20\\,\\mathrm{k\\Omega}$，需高达 $40.7\\sim 45.7\\,\\mathrm{V}$ 的负电源，直观印证教材论述的大 $R_{\\mathrm{e}}$ 与高 $V_{\\mathrm{EE}}$ 矛盾及恒流源替代的必然性。",
+          "priorityTag": "必背核心",
+          "focusTag": "设计反思 · $R_{\\mathrm{e}}=10\\,\\mathrm{k\\Omega}$ 迫使 $V_{\\mathrm{EE}}\\approx 41\\sim 46\\,\\mathrm{V}$ 的工程痛点"
+        }
+      ]
+    },
+    "AE-TB-C05-Q16": {
+      "id": "AE-TB-C05-Q16",
+      "paperId": 15,
+      "paperTitle": "教材课后习题 · 第 5 章 放大电路中的反馈（5-1 ~ 5-14）",
+      "paperCategory": "teacher_focus",
+      "num": 16,
+      "type": "问答题",
+      "score": "10分",
+      "chapterId": "ch5",
+      "sourceLabel": "教材第5章习题 5-9",
+      "stemMarkdown": "【教材习题 5-9】电路如题 5-9 图所示。\n\n（1）要求输入阻抗增大，试正确引入负反馈；\n（2）要求输出电流稳定，试正确引入负反馈；\n（3）要求改善由负载电容 $C$ 引起的幅频失真和相频失真，试正确引入负反馈。\n\n![题 5-9 图](circuits/ex_5_9.svg?v=2)",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "**【严格对应考点】**\n- `kc-ch5-2`（§5.2.2 四级直接耦合晶体管电路的瞬时极性逐级定位，教材 P152–P153）\n- `kc-ch5-5`（§5.4.5 根据性能指标合理引入负反馈的基本原则：增大 $R_{\\mathrm{i}}$、稳定 $I_{\\mathrm{o}}$、降低 $R_{\\mathrm{o}}$ 改善电容负载频响，教材 P173–P174、习题 5-9）\n\n**【审题破题与反馈分析四步思路】**\n这道题考查按给定性能指标在多级直接耦合电路中补画负反馈支路，分析时按四步顺序完成：\n1. **逐级标定全图各节点瞬时极性**：辨明四级组态均为共射放大级——$\\mathrm{T}_1$ 为 NPN 共射、$\\mathrm{T}_2$ 为 PNP 共射（发射极经限流电阻接 $+V_{\\mathrm{CC}}$、集电极接 $R_3$ 到地）、$\\mathrm{T}_3$ 为 NPN 共射、$\\mathrm{T}_4$ 为 **NPN 共射**（集电极经 $R_6$ 接 $+V_{\\mathrm{CC}}$ 并输出 $\\dot{U}_{\\mathrm{o}}$ 与负载电容 $C_{\\mathrm{L}}$，发射极经 $R_7$ 接地）。四级共射累计四次反相，总相位与输入同相。\n2. **把性能要求翻译为目标组态**：\n   - 第（1）问要求输入阻抗增大，需要引入**串联负反馈**，反馈量返回 $\\mathrm{T}_1$ 发射极 $e_1$；\n   - 第（2）问要求输出电流稳定，需要引入**电流负反馈**，从输出级射极电流取样电阻 $R_7$ 上端 $e_4$ 引出反馈；\n   - 第（3）问要求改善负载电容 $C_{\\mathrm{L}}$ 引起的幅频失真和相频失真，由于上限截止频率 $f_{\\mathrm{Hf}} = \\dfrac{1}{2\\pi R_{\\mathrm{of}} C_{\\mathrm{L}}}$ 取决于闭环输出电阻 $R_{\\mathrm{of}}$，必须引入**电压负反馈**降低 $R_{\\mathrm{of}}$ 并展宽频带，直接从输出电压端 $c_4$（$\\dot{U}_{\\mathrm{o}}$）取样。\n3. **按“异端同号为负、同点异号为负”匹配起止节点**：确保跨接支路构成负反馈。\n4. **核对直流偏置与隔直措施**：引入纯电阻 $R_{\\mathrm{f}}$ 可同时产生直流与交流负反馈；若需保持原有静态工作点不变，可在 $R_{\\mathrm{f}}$ 支路中串联大容量隔直电容 $C_{\\mathrm{f}}$。\n\n**【分步严密推导与完整解答】**\n\n### 前置步骤：四级共射直接耦合电路瞬时极性定位\n设信号源 $\\dot{U}_{\\mathrm{s}}$ 使 $\\mathrm{T}_1$ 基极 $b_1$ 瞬时电位升高为 **$(+)$**，按共射级基极至集电极反相、基极至发射极同相的规律逐级推导：\n- 第一级 $\\mathrm{T}_1$（NPN 共射）：$b_1(+) \\implies$ 发射极 $e_1$（$R_2$ 上端）为 **$(+)$**，集电极 $c_1$ 为 **$(-)$**；\n- 第二级 $\\mathrm{T}_2$（PNP 共射，$b_2$ 接 $c_1$）：$b_2(-) \\implies$ 发射结正偏电压 $u_{\\mathrm{EB2}}$ 增大，集电极电流 $i_{\\mathrm{C2}}$ 增大，故集电极 $c_2$（$R_3$ 上端）为 **$(+)$**；\n- 第三级 $\\mathrm{T}_3$（NPN 共射，$b_3$ 接 $c_2$）：$b_3(+) \\implies$ 集电极电流 $i_{\\mathrm{C3}}$ 增大，故集电极 $c_3$（$R_4$ 下端）为 **$(-)$**；\n- 第四级 $\\mathrm{T}_4$（NPN 共射，$b_4$ 接 $c_3$）：$b_4(-) \\implies$ 基极、集电极与发射极电流 $i_{\\mathrm{B4}}, i_{\\mathrm{C4}}, i_{\\mathrm{E4}}$ 均减小：\n  - 集电极（输出电压端 $\\dot{U}_{\\mathrm{o}}$，$R_6$ 下端）$c_4$ 电位 $u_{\\mathrm{c4}} = V_{\\mathrm{CC}} - i_{\\mathrm{C4}} R_6$ 升高，故 **$c_4(\\dot{U}_{\\mathrm{o}})$ 为 $(+)$**；\n  - 发射极（电流取样电阻 $R_7$ 上端）$e_4$ 电位 $u_{\\mathrm{e4}} = i_{\\mathrm{E4}} R_7$ 降低，故 **$e_4$ 为 $(-)$**。\n\n全图极性链汇总：\n$$b_1(+) \\to e_1(+),\\; c_1(-) \\to b_2(-),\\; c_2(+) \\to b_3(+),\\; c_3(-) \\to b_4(-),\\; c_4(\\dot{U}_{\\mathrm{o}})(+),\\; e_4(-)$$\n\n---\n\n### 第（1）问：要求输入阻抗增大，引入电压串联负反馈\n- **组态分析**：提高输入阻抗必须采用**串联负反馈**，将反馈电压引回 $\\mathrm{T}_1$ 发射极 $e_1(+)$ 与基极 $b_1(+)$ 相减，因此反馈取样点的瞬时极性必须为 **$(+)$**，才能抬高 $e_1$ 电位从而削弱净输入 $u_{\\mathrm{be1}} = u_{\\mathrm{b1}} - u_{\\mathrm{e1}}$。\n- **正确连线**：输出级呈 $(+)$ 极性的节点是 $\\mathrm{T}_4$ 集电极 **$c_4(+)$**（即输出端 $\\dot{U}_{\\mathrm{o}}$）。将反馈电阻 $R_{\\mathrm{f}}$（不改变静态偏置时串联隔直电容 $C_{\\mathrm{f}}$）连接在 **$\\mathrm{T}_4$ 集电极 $c_4$（输出端 $\\dot{U}_{\\mathrm{o}}$）与 $\\mathrm{T}_1$ 发射极 $e_1$（$R_2$ 上端）**之间。\n- **复核与效果**：令输出电压 $\\dot{U}_{\\mathrm{o}} = 0$ 时反馈量归零，属于**电压串联负反馈**；闭环输入电阻增大为 $R_{\\mathrm{if}} = (1 + AF) R_{\\mathrm{i}}$，满足增大输入阻抗的要求。（若误将 $R_7$ 上端 $e_4(-)$ 接至 $e_1(+)$，会使 $u_{\\mathrm{be1}}$ 增大而构成正反馈。）\n\n### 第（2）问：要求输出电流稳定，引入电流并联负反馈\n- **组态分析**：稳定输出电流必须引入**电流负反馈**。令输出电压端 $c_4$ 交流短路（$\\dot{U}_{\\mathrm{o}} = 0$）时，输出电流 $i_{\\mathrm{c4}} \\approx i_{\\mathrm{e4}}$ 仍流过发射极电阻 $R_7$，在 $R_7$ 上端 **$e_4(-)$** 产生与输出电流成正比的取样电压，因此取样点定在 $\\mathrm{T}_4$ 发射极 $e_4(-)$。\n- **正确连线**：由于 $e_4$ 瞬时极性为 $(-)$，必须接回输入级与它异号的同一点 **$\\mathrm{T}_1$ 基极 $b_1(+)$**（信号源电阻 $R_{\\mathrm{s}}$ 右端），使反馈支路从 $b_1$ 分流抽走电流，削弱基极净输入电流 $i_{\\mathrm{b1}}$，构成负反馈。将反馈电阻 $R_{\\mathrm{f}}$（按需串联隔直电容 $C_{\\mathrm{f}}$）连接在 **$\\mathrm{T}_4$ 发射极 $e_4$（$R_7$ 上端）与 $\\mathrm{T}_1$ 基极 $b_1$** 之间。\n- **复核与效果**：构成**电流并联负反馈**（图源串接 $R_{\\mathrm{s}}$ 保证了并联反馈有效），闭环输出电阻增大为 $R_{\\mathrm{of}} = (1 + AF) R_{\\mathrm{o}}$，输出电流趋于恒定。\n\n### 第（3）问：要求改善负载电容 $C_{\\mathrm{L}}$ 引起的幅频和相频失真，引入电压串联负反馈\n- **物理机理**：负载电容 $C_{\\mathrm{L}}$ 与放大电路闭环输出电阻 $R_{\\mathrm{of}}$ 共同构成高频低通极点，上限截止频率为 $f_{\\mathrm{Hf}} = \\dfrac{1}{2\\pi R_{\\mathrm{of}} C_{\\mathrm{L}}}$。要减小由 $C_{\\mathrm{L}}$ 引起的高频幅度衰减和相位滞后，必须大幅减小闭环输出电阻 $R_{\\mathrm{of}}$ 并展宽通频带，因此应引入**电压负反馈**，使 $R_{\\mathrm{of}} = \\dfrac{R_{\\mathrm{o}}}{1 + AF}$、高频通频带展宽至 $(1 + AF)$ 倍。\n- **正确连线**：电压负反馈直接取样输出电压端 **$\\mathrm{T}_4$ 集电极 $c_4(+)$**；因 $c_4$ 为 $(+)$，与第（1）问相同，将反馈电阻 $R_{\\mathrm{f}}$（按需串联隔直电容 $C_{\\mathrm{f}}$）连接在 **$\\mathrm{T}_4$ 集电极 $c_4$（输出端 $\\dot{U}_{\\mathrm{o}}$）与 $\\mathrm{T}_1$ 发射极 $e_1$（$R_2$ 上端）**之间。\n- **复核与效果**：构成**电压串联负反馈**，降低闭环输出电阻 $R_{\\mathrm{of}}$ 并拓宽通频带，有效改善容性负载 $C_{\\mathrm{L}}$ 带来的幅频失真和相频失真。\n\n**【交卷检查与易错提醒】**\n1. **认准 $\\mathrm{T}_4$ 管型是关键**：题 5-9 图中 $\\mathrm{T}_4$ 箭头向下指向发射极 $R_7$，属于 **NPN 共射级**，输出 $\\dot{U}_{\\mathrm{o}}$ 取自集电极 $c_4(+)$，发射极 $e_4(-)$ 接 $R_7$。全图单支路跨接只有两条合法的负反馈路径：**$c_4(+)$ 至 $e_1(+)$（电压串联负反馈）** 与 **$e_4(-)$ 至 $b_1(+)$（电流并联负反馈）**；另外两种交叉连法（$e_4$ 连 $e_1$ 或 $c_4$ 连 $b_1$）均为正反馈。\n2. **第（3）问答题要点**：除写出“电压串联负反馈”与准确接点外，务必写出“降低输出电阻 $R_{\\mathrm{of}}$ 减小时间常数 $R_{\\mathrm{of}} C_{\\mathrm{L}}$、提高高频上限截止频率 $f_{\\mathrm{Hf}}$”的定量物理解释。",
+      "hasDiagram": true,
+      "anchors": [
+        {
+          "corpusId": "tb-02505",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "fullText": "（3）根据放大电路的输入与输出之间的相位关系，从输入端经基本放大电路到输出端，再经反馈网络返回输入端，逐级标注电路中各关键点的瞬时极性。",
+          "highlight": "根据放大电路的输入与输出之间的相位关系，从输入端经基本放大电路到输出端，再经反馈网络返回输入端，逐级标注电路中各关键点的瞬时极性。",
+          "marginNote": "补画反馈线之前必须把四级共射相位全部标明：$\\mathrm{T}_1$ 至 $\\mathrm{T}_4$ 历经四次共射反相，输出端 $c_4(\\dot{U}_{\\mathrm{o}})$ 为 $(+)$、发射极 $e_4$（$R_7$ 上端）为 $(-)$，据此即可锁定两条唯一合法的负反馈路径。",
+          "priorityTag": "电路分析口诀",
+          "focusTag": "前置步骤 · 四级共射逐级定位 $b_1(+)\\to c_1(-)\\to c_2(+)\\to c_3(-)\\to c_4(+), e_4(-)$"
+        },
+        {
+          "corpusId": "tb-02783",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P173",
+          "fullText": "（5）提高输入电阻，应引入串联负反馈。串联负反馈通过将反馈信号以电压形式与输入信号串联，增大输入回路的总等效电阻，减少对前级电路的负载效应。",
+          "highlight": "提高输入电阻，应引入串联负反馈。串联负反馈通过将反馈信号以电压形式与输入信号串联，增大输入回路的总等效电阻",
+          "marginNote": "提高输入阻抗选串联负反馈，反馈接回 $e_1(+)$；对照极性链，唯有从同相的输出集电极 $c_4(+)$ 经 $R_{\\mathrm{f}}$ 连回 $e_1(+)$ 才能构成电压串联负反馈。",
+          "priorityTag": "必背核心",
+          "focusTag": "第(1)问 · 增大输入阻抗引入电压串联负反馈（连 $c_4$ 至 $e_1$）"
+        },
+        {
+          "corpusId": "tb-02782",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P173",
+          "fullText": "（4）稳定输出电流（增大输出电阻），应引入电流负反馈。电流负反馈通过采样输出电流并反馈至输入端，抑制负载变化对输出电流的影响，使电路接近恒流源特性。",
+          "highlight": "稳定输出电流（增大输出电阻），应引入电流负反馈。电流负反馈通过采样输出电流并反馈至输入端，抑制负载变化对输出电流的影响",
+          "marginNote": "从 $\\mathrm{T}_4$ 发射极电阻 $R_7$ 上端 $e_4(-)$ 取样输出电流 $i_{\\mathrm{e4}}\\approx i_{\\mathrm{c4}}$，由于 $e_4(-)$ 与 $b_1(+)$ 反相，经 $R_{\\mathrm{f}}$ 接回 $\\mathrm{T}_1$ 基极 $b_1$ 构成电流并联负反馈，提高输出电阻并稳定输出电流。",
+          "priorityTag": "必背核心",
+          "focusTag": "第(2)问 · 稳定输出电流从 $e_4(-)$ 取流回 $b_1(+)$ 构电流并联负反馈"
+        },
+        {
+          "corpusId": "tb-02781",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P173",
+          "fullText": "（3）稳定输出电压（减小输出电阻），应引入电压负反馈。电压负反馈通过采样输出电压并反馈至输入端，抑制负载变化对输出电压的影响，使电路接近恒压源特性。",
+          "highlight": "稳定输出电压（减小输出电阻），应引入电压负反馈。电压负反馈通过采样输出电压并反馈至输入端，抑制负载变化对输出电压的影响",
+          "marginNote": "负载电容 $C_{\\mathrm{L}}$ 的幅频与相频失真取决于高频时间常数 $R_{\\mathrm{of}}C_{\\mathrm{L}}$，须引入电压负反馈压低 $R_{\\mathrm{of}}$ 并展宽通频带；因输出 $c_4(+)$ 与 $e_1(+)$ 同相，故连 $c_4$ 至 $e_1$ 构成电压串联负反馈。",
+          "priorityTag": "易错提醒",
+          "focusTag": "第(3)问 · 改善负载电容 $C_{\\mathrm{L}}$ 失真须降 $R_{\\mathrm{of}}$，选电压串联（$c_4$ 回 $e_1$）"
+        }
+      ]
+    },
+    "AE-TB-C07-Q10": {
+      "id": "AE-TB-C07-Q10",
+      "paperId": 17,
+      "paperTitle": "教材课后习题 · 第 7 章 波形的发生和信号的转换（7-1 ~ 7-13）",
+      "paperCategory": "teacher_focus",
+      "num": 10,
+      "type": "问答题",
+      "score": "10分",
+      "chapterId": "ch7",
+      "sourceLabel": "教材第7章习题 7-4",
+      "stemMarkdown": "【教材习题 7-4】将题 7-4 图所示电路合理连线组成 $RC$ 桥式正弦波振荡电路。\n\n![题 7-4 图](circuits/ex_7_4.svg?v=2)",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "**电路模块与连线思路**\n\n题目给出三个尚未互联的电路部分：两级直接耦合放大电路，包含端点 ①、②、③、④；电阻电容串并联文氏选频网络，包含端点 ⑤、⑥、⑦；负反馈电阻 $R_{\\mathrm{f}}$，包含端点 ⑧、⑨。\n\n构建电阻电容桥式正弦波振荡电路需要满足两项基本要求：第一，确保直流通路静态工作点正常，放大器由正负双电源 $+V_{\\mathrm{CC}}$ 和 $-V_{\\mathrm{CC}}$ 供电，第一级为尾恒流源 $I$ 偏置的 N 沟道增强型金属氧化物半导体场效应管差分对管 $\\mathrm{M}_1$、$\\mathrm{M}_2$，两栅极各自经电阻 $R_1 = 1\\,\\mathrm{k\\Omega}$ 接地，第二级为 PNP 型晶体三极管 $\\mathrm{VT}$ 共射级，输出端 ④ 已经通过输出耦合电容隔直，外接电阻 $R_{\\mathrm{f}}$ 与含串联电容的选频网络后静态偏置保持稳定；第二，必须识别出放大器的同相输入端与反相输入端，把电阻电容串并联选频网络接在输出端与同相输入端之间构成正反馈，把电阻 $R_{\\mathrm{f}}$ 接在输出端与反相输入端之间构成电压串联负反馈。\n\n### 步骤 1：用瞬时极性法判别输入端 ① 和 ③ 的极性\n\n1. **追踪输入端 ①，即场效应管 $\\mathrm{M}_1$ 的栅极**：\n   假定端点 ① 瞬时电位升高，呈现正极性。N 沟道增强型场效应管 $\\mathrm{M}_1$ 的栅源电压 $u_{\\mathrm{GS1}}$ 增大，漏极电流 $i_{\\mathrm{D1}}$ 随之增大，电阻 $R_2$ 上压降加大，导致 $\\mathrm{M}_1$ 漏极电位 $u_{\\mathrm{D1}}$ 降低。由于 $\\mathrm{M}_1$ 漏极直接连接第二级 PNP 型晶体管 $\\mathrm{VT}$ 的基极，基极电位 $u_{\\mathrm{B}}$ 随之降低。对 PNP 型三极管而言，发射结正偏电压 $u_{\\mathrm{EB}} = u_{\\mathrm{E}} - u_{\\mathrm{B}}$ 随 $u_{\\mathrm{B}}$ 降低而增大，使发射极与集电极电流 $i_{\\mathrm{C}}$ 增大；集电极电流流过接至 $-V_{\\mathrm{CC}}$ 的电阻 $R_4$，压降增大使得集电极电位 $u_{\\mathrm{C}}$ 升高，经耦合电容传送至输出端 ④ 的电压 $u_{\\mathrm{O}}$ 同步升高，呈现正极性。由此可见，输出端 ④ 与输入端 ① 瞬时电位同相变化，判定**端点 ① 为同相输入端**。\n\n2. **追踪输入端 ③，即场效应管 $\\mathrm{M}_2$ 的栅极**：\n   假定端点 ③ 瞬时电位升高，呈现正极性。由于尾恒流源 $I$ 维持两管源极总电流恒定，通过 $\\mathrm{M}_2$ 的源极跟随作用，两管公共源极电位 $u_{\\mathrm{S}}$ 同步升高。此时 $\\mathrm{M}_1$ 栅极电位保持不变，其栅源电压 $u_{\\mathrm{GS1}} = u_{\\mathrm{G1}} - u_{\\mathrm{S}}$ 减小，导致漏极电流 $i_{\\mathrm{D1}}$ 减小、漏极电位 $u_{\\mathrm{D1}}$ 升高。第二级 PNP 管 $\\mathrm{VT}$ 的基极电位随之升高，发射结正偏电压 $u_{\\mathrm{EB}}$ 减小、集电极电流 $i_{\\mathrm{C}}$ 减小，电阻 $R_4$ 上压降减小，最终使集电极及输出端 ④ 的电位降低，呈现负极性。由此可见，输出端 ④ 与输入端 ③ 瞬时电位反相变化，判定**端点 ③ 为反相输入端**。\n\n### 步骤 2：合理连线组成电阻电容桥式正弦波振荡电路\n\n1. **连接选频正反馈支路**：\n   - 将 **④ 与 ⑤ 相连**：把放大电路输出电压 $u_{\\mathrm{O}}$ 送入电阻电容串并联选频网络的串联臂输入端 ⑤；\n   - 将 **⑥ 与 ① 相连**：把选频网络的分压输出端 ⑥ 接入放大器的同相输入端 ①，使振荡频率 $f_0$ 处的环路总相移满足 $\\varphi_A + \\varphi_F = 0^\\circ + 0^\\circ = 0^\\circ$，满足正反馈相位条件；\n   - 将 **⑦ 与 ② 相连**：选频网络并联臂下端 ⑦ 原本悬空，必须用导线连接至已接公共参考地的端子 ②，保证选频网络并联臂可靠接地。\n\n2. **连接电压串联负反馈支路**：\n   - 将 **④ 与 ⑧ 相连，⑨ 与 ③ 相连**：把负反馈电阻 $R_{\\mathrm{f}}$ 跨接在输出端 ④ 与反相输入端 ③ 之间，与反相端 ③ 对地电阻 $R_1 = 1\\,\\mathrm{k\\Omega}$ 共同构成电压串联负反馈分压网络，使基本放大级等效为同相比例放大电路。因为电阻 $R_{\\mathrm{f}}$ 无极性，将 ④ 连 ⑨ 且 ⑧ 连 ③ 具有完全相同的电气连接关系。\n\n### 步骤 3：起振幅值条件与振荡频率计算\n\n1. **起振幅值条件与电阻取值**：\n   在深度电压串联负反馈条件下，同相放大倍数为：\n   $$A_{uf} \\approx 1 + \\frac{R_{\\mathrm{f}}}{R_1}$$\n   在振荡频率 $f_0$ 处，电阻电容串并联网络的正反馈系数为 $F_0 = \\dfrac{1}{3}$。为满足起振幅值条件 $|A_{uf} F_0| > 1$，需要 $A_{uf} > 3$，即：\n   $$1 + \\frac{R_{\\mathrm{f}}}{R_1} > 3$$\n   解得：\n   $$R_{\\mathrm{f}} > 2 R_1 = 2 \\times 1\\,\\mathrm{k\\Omega} = 2\\,\\mathrm{k\\Omega}$$\n   工程中常将部分 $R_{\\mathrm{f}}$ 替换为负温度系数热敏电阻或并联限幅二极管支路，以实现稳幅振荡。\n\n2. **振荡频率计算**：\n   由电路给定选频元件参数 $R = 16\\,\\mathrm{k\\Omega}$、$C = 0.01\\,\\mu\\mathrm{F}$，计算振荡频率：\n   $$f_0 = \\frac{1}{2\\pi R C} = \\frac{1}{2\\pi \\times 16 \\times 10^3\\,\\Omega \\times 0.01 \\times 10^{-6}\\,\\mathrm{F}} = \\frac{1}{2\\pi \\times 1.6 \\times 10^{-4}}\\,\\mathrm{Hz} \\approx 994.7\\,\\mathrm{Hz} \\approx 1\\,\\mathrm{kHz}$$\n\n**易错辨析**\n\n第二级晶体管 $\\mathrm{VT}$ 为 PNP 型共射放大电路，其交流瞬时极性同样遵守共射反相规律：基极电位降低会使发射结正偏电压增大、集电极电流增大、集电极电位升高。因此从 ① 到 ④ 经历 $\\mathrm{M}_1$ 共源反相与 $\\mathrm{VT}$ 共射反相共两次反相，确定 ① 为同相输入端、③ 为反相输入端。最后核对所有标号 ① 至 ⑨ 全部接入回路：④ 接 ⑤、⑥ 接 ①、⑦ 接 ②、④ 接 ⑧、⑨ 接 ③，形成完整的文氏电桥四臂。",
+      "hasDiagram": true,
+      "anchors": [
+        {
+          "corpusId": "tb-02505",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "fullText": "（3）根据放大电路的输入与输出之间的相位关系，从输入端经基本放大电路到输出端，再经反馈网络返回输入端，逐级标注电路中各关键点的瞬时极性。",
+          "highlight": "根据放大电路的输入与输出之间的相位关系，从输入端经基本放大电路到输出端，再经反馈网络返回输入端，逐级标注电路中各关键点的瞬时极性。",
+          "marginNote": "跨章调用 5.2 节瞬时极性法：沿 $\\mathrm{M}_1$ 栅极①(+)→漏极(-)→PNP管$\\mathrm{VT}$基极(-)→集电极④(+)两次反相判出①为同相输入端，沿$\\mathrm{M}_2$栅极③(+)→公源(+)→$\\mathrm{M}_1$漏极(+)→④(-)判出③为反相端。",
+          "priorityTag": "电路判别",
+          "focusTag": "步骤 1 · 跨章 Ch5 瞬时极性法逐级定位同相端 ① 与反相端 ③"
+        },
+        {
+          "corpusId": "tb-03540",
+          "chapter": "第7章 波形发生电路",
+          "section": "7.1 正弦波振荡电路",
+          "page": "P221",
+          "fullText": "串并联选频网络。为了确保选频网络对振荡频率的决定性作用，放大电路的输入电阻应尽可能大，而输出电阻应尽可能小，以减少放大电路对选频特性的干扰。因此，通常会选用电压串联负反馈放大电路。图 7-2(b)为采用同相比例运算电路作为放大部分的 $RC$ 桥式正弦波振荡电路，图 7-2(c)显示了电路中的桥路结构。$RC$ 串并联网络的支路与负反馈网络中的电阻 $R_1$ 和 $R_{\\mathrm{f}}$ 共同组成电桥的两条臂，构成完整的桥路。",
+          "highlight": "$RC$ 串并联网络的支路与负反馈网络中的电阻 $R_1$ 和 $R_{\\mathrm{f}}$ 共同组成电桥的两条臂，构成完整的桥路。",
+          "marginNote": "对照文氏电桥结构图 7-2(c)：选频网络（⑤-⑥-⑦）接入同相输入端 ① 与地组成正反馈电桥半臂，反馈电阻 $R_{\\mathrm{f}}$（⑧-⑨）跨接输出 ④ 与反相端 ③ 同 $R_1$ 组成负反馈半臂。",
+          "priorityTag": "必背核心",
+          "focusTag": "步骤 2 拓扑 · $RC$ 正反馈臂与 $R_1, R_{\\mathrm{f}}$ 负反馈臂构成文氏电桥"
+        },
+        {
+          "corpusId": "tb-03558",
+          "chapter": "第7章 波形发生电路",
+          "section": "7.1 正弦波振荡电路",
+          "page": "P222",
+          "fullText": "如图 7-5 所示，$RC$ 串并联网络接入集成运放的同相输入端，放大环节为同相比例运算电路。放大环节的输入电压为 $RC$ 选频网络的输出电压，其输出电压与输入电压同相，即 $\\varphi_A = 0^\\circ$。由前文对选频网络的分析可知，当 $f = f_0 = \\dfrac{1}{2\\pi RC}$ 时，$\\varphi_F = 0^\\circ$，$\\varphi_F + \\varphi_A = 0^\\circ$，此时电路满足相位平衡条件。",
+          "highlight": "放大环节的输入电压为 $RC$ 选频网络的输出电压，其输出电压与输入电压同相，即 $\\varphi_A = 0^\\circ$。",
+          "marginNote": "因 $RC$ 串并联网络在 $f_0$ 处相移 $\\varphi_F=0^\\circ$，必须把选频网络输出端 ⑥ 接到同相输入端 ①，而不是反相端 ③，才能使环路总相移为零满足相位平衡条件。",
+          "priorityTag": "电路判别",
+          "focusTag": "正反馈连线 · ⑥ 接同相端 ① 保证 $f=f_0$ 处 $\\varphi_A+\\varphi_F=0^\\circ$"
+        },
+        {
+          "corpusId": "tb-03561",
+          "chapter": "第7章 波形发生电路",
+          "section": "7.1 正弦波振荡电路",
+          "page": "P222",
+          "fullText": "因此负反馈支路电阻应满足 $R_{\\mathrm{f}} \\geqslant 2R_1$。由于 $R_{\\mathrm{f}}$ 引入电压串联负反馈，既能提高输入电阻，还能减小输出电阻，提高输出端带负载能力。",
+          "highlight": "因此负反馈支路电阻应满足 $R_{\\mathrm{f}} \\geqslant 2R_1$。由于 $R_{\\mathrm{f}}$ 引入电压串联负反馈，既能提高输入电阻，还能减小输出电阻",
+          "marginNote": "将 $R_{\\mathrm{f}}$ 连于 ④-⑧、⑨-③ 构成电压串联负反馈，既减小放大级对 $RC$ 选频网络的负载效应，又通过 $R_{\\mathrm{f}}>2R_1=2\\,\\mathrm{k\\Omega}$ 确保同相闭环增益 $A_{uf}>3$ 以满足起振条件。",
+          "priorityTag": "必考公式",
+          "focusTag": "步骤 3 校验 · 负反馈支路需满足 $R_{\\mathrm{f}}>2R_1=2\\,\\mathrm{k\\Omega}$"
+        },
+        {
+          "corpusId": "tb-03549",
+          "chapter": "第7章 波形发生电路",
+          "section": "7.1 正弦波振荡电路",
+          "page": "P222",
+          "fullText": "$$f_0 = \\frac{1}{2\\pi RC} \\tag{7-5}$$",
+          "highlight": "$$f_0 = \\frac{1}{2\\pi RC} \\tag{7-5}$$",
+          "marginNote": "将选频支路参数 $R=16\\,\\mathrm{k\\Omega}$、$C=0.01\\,\\mu\\mathrm{F}$ 代入教材式 (7-5)，得 $RC=1.6\\times 10^{-4}\\,\\mathrm{s}$，$f_0=\\frac{1}{2\\pi\\times 1.6\\times 10^{-4}}\\approx 994.7\\,\\mathrm{Hz}\\approx 1\\,\\mathrm{kHz}$。",
+          "priorityTag": "计算依据",
+          "focusTag": "步骤 3 频率 · 代入 $16\\,\\mathrm{k\\Omega}$ 与 $0.01\\,\\mu\\mathrm{F}$ 算得 $f_0\\approx 1\\,\\mathrm{kHz}$"
         }
       ]
     }

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, BookOpen, Check, Play } from 'lucide-react';
+import { TEACHER_23_ITEMS, TEACHER_23_TARGET_ID } from '../data/teacher23Meta';
 import type { OutlineSegment, SprintDataset, SprintProgressState } from '../types';
 import { formatSavedTime } from '../utils/localCache';
 
@@ -99,6 +100,9 @@ export function OutlineSheetView({
   const l25CheckedCount = l25Target
     ? l25Target.slides.filter((sl) => Boolean(progress.checkedSlides[`L25::${sl.slideId}`])).length
     : 0;
+  const teacher23CheckedCount = TEACHER_23_ITEMS.filter((it) =>
+    Boolean(progress.checkedSlides[`${TEACHER_23_TARGET_ID}::${it.questionId}`]),
+  ).length;
 
   const isTargetDone = (tid: string): boolean => {
     if (progress.masteredTargets[tid]) return true;
@@ -151,6 +155,7 @@ export function OutlineSheetView({
     );
   };
 
+  const resumeIsTeacher23 = progress.lastTargetId === TEACHER_23_TARGET_ID;
   const resumeTarget =
     progress.lastTargetId && targets[progress.lastTargetId]
       ? targets[progress.lastTargetId]
@@ -200,6 +205,48 @@ export function OutlineSheetView({
         </section>
       )}
 
+      {/* #2 Top Priority Dedicated Entry: Teacher-Emphasized 23 Textbook Exercises */}
+      <section className="outline-hero__l25-card outline-hero__l25-card--top" aria-label="老师勾 23 道重点教材题专属入口">
+        <div className="outline-hero__l25-head">
+          <div className="outline-hero__l25-title-group">
+            <span className="outline-hero__l25-badge">老师勾重点</span>
+            <span className="outline-hero__exam-label">
+              老师专门强调 23 道教材核心习题 · 第 2 至 7 章逐题精练
+            </span>
+            <span className="outline-hero__l25-meta">
+              已打卡 {teacher23CheckedCount} / {TEACHER_23_ITEMS.length} 题
+            </span>
+          </div>
+          <button
+            type="button"
+            className="s-btn s-btn--primary"
+            onClick={() => onSelectTarget(TEACHER_23_TARGET_ID, 0)}
+          >
+            <Play size={15} aria-hidden="true" />
+            <span>直接刷老师勾 23 题</span>
+          </button>
+        </div>
+        <div className="outline-hero__exam-links">
+          {TEACHER_23_ITEMS.map((item, idx) => {
+            const checked = Boolean(
+              progress.checkedSlides[`${TEACHER_23_TARGET_ID}::${item.questionId}`],
+            );
+            return (
+              <button
+                key={item.questionId}
+                type="button"
+                className={checked ? 'outline-exam-chip outline-exam-chip--done' : 'outline-exam-chip'}
+                title={`习题 ${item.code}：${item.archetype}`}
+                onClick={() => onSelectTarget(TEACHER_23_TARGET_ID, idx)}
+              >
+                {checked && <Check size={11} strokeWidth={3} className="inline-icon" aria-hidden="true" />}
+                {item.code}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Compact Archival Header Band */}
       <section className="outline-hero" aria-label="复习提纲总览与快捷入口">
         <div className="outline-hero__top">
@@ -209,7 +256,16 @@ export function OutlineSheetView({
             <p className="outline-hero__lead">{outline.docLead}</p>
           </div>
           <div className="outline-hero__actions">
-            {resumeTarget ? (
+            {resumeIsTeacher23 ? (
+              <button
+                type="button"
+                className="s-btn s-btn--sm"
+                onClick={() => onSelectTarget(TEACHER_23_TARGET_ID, progress.lastSlideIndex ?? 0)}
+              >
+                <Play size={14} aria-hidden="true" />
+                <span>续做老师勾23题 第 {resumeSlideNo} 题</span>
+              </button>
+            ) : resumeTarget ? (
               <button
                 type="button"
                 className="s-btn s-btn--sm"
@@ -230,7 +286,7 @@ export function OutlineSheetView({
                 <span>从提纲第 01 问开始</span>
               </button>
             )}
-            {resumeTarget && (
+            {(resumeTarget || resumeIsTeacher23) && (
               <button
                 type="button"
                 className="s-btn s-btn--sm"

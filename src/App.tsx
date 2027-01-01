@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import type { DiagramPlateId } from './data/formulaDiagramMeta';
+import { TEACHER_23_ITEMS, TEACHER_23_TARGET_ID } from './data/teacher23Meta';
 import type { SprintDataset, SprintProgressState } from './types';
 import {
   clearProgressDual,
@@ -26,9 +27,10 @@ import { InstallAppButton } from './components/InstallAppButton';
 import { AnalogLabShell } from './visuals/AnalogLabShell';
 import { OutlineSheetView } from './components/OutlineSheetView';
 import { SlideDeckStudio } from './components/SlideDeckStudio';
+import { Teacher23Studio } from './components/Teacher23Studio';
 
 const THEME_KEY = 'ae-final-sprint-theme-v1';
-const DATA_VERSION = '2027-01-01-v5-5dim-polish';
+const DATA_VERSION = '2027-01-01-v6-teacher23-btn';
 
 type LightboxState =
   | { kind: 'img'; src: string; alt: string }
@@ -167,9 +169,15 @@ export default function App() {
     if (initialExplicitUrlRef.current) return;
 
     const p = progressRef.current;
-    if (p.lastView === 'studio' && p.lastTargetId && dataset.targets[p.lastTargetId]) {
-      const target = dataset.targets[p.lastTargetId];
-      const maxSlide = Math.max(0, target.slides.length - 1);
+    if (
+      p.lastView === 'studio' &&
+      p.lastTargetId &&
+      (p.lastTargetId === TEACHER_23_TARGET_ID || dataset.targets[p.lastTargetId])
+    ) {
+      const maxSlide =
+        p.lastTargetId === TEACHER_23_TARGET_ID
+          ? TEACHER_23_ITEMS.length - 1
+          : Math.max(0, dataset.targets[p.lastTargetId].slides.length - 1);
       const slideIdx = Math.max(0, Math.min(maxSlide, p.lastSlideIndex ?? 0));
       setRoute({ targetId: p.lastTargetId, slideIdx });
       syncUrl(p.lastTargetId, slideIdx, true);
@@ -444,7 +452,11 @@ export default function App() {
         saveProgressDual(parsed);
         setProgress(parsed);
         setImportNotice('已导入并同步到电脑缓存。');
-        if (parsed.lastView === 'studio' && parsed.lastTargetId && dataset?.targets[parsed.lastTargetId]) {
+        if (
+          parsed.lastView === 'studio' &&
+          parsed.lastTargetId &&
+          (parsed.lastTargetId === TEACHER_23_TARGET_ID || dataset?.targets[parsed.lastTargetId])
+        ) {
           const slideIdx = parsed.lastSlideIndex ?? 0;
           setRoute({ targetId: parsed.lastTargetId, slideIdx });
           syncUrl(parsed.lastTargetId, slideIdx, true);
@@ -471,8 +483,10 @@ export default function App() {
     ...Object.keys(progress.scratchNotes).filter((k) => progress.scratchNotes[k]?.trim().length > 0),
   ]).size;
 
+  const isTeacher23Active = Boolean(dataset && route.targetId === TEACHER_23_TARGET_ID);
   const activeTargetId =
     dataset && route.targetId && dataset.targets[route.targetId] ? route.targetId : null;
+  const hasActiveStudio = isTeacher23Active || Boolean(activeTargetId);
 
   return (
     <div className="sprint-shell">
@@ -510,6 +524,17 @@ export default function App() {
                   25年总复习PPT 16页
                 </button>
               )}
+              <button
+                type="button"
+                className={
+                  isTeacher23Active
+                    ? 'sprint-ch-pill sprint-ch-pill--active'
+                    : 'sprint-ch-pill sprint-ch-pill--accent'
+                }
+                onClick={() => handleSelectTarget(TEACHER_23_TARGET_ID, 0)}
+              >
+                老师勾23题
+              </button>
               {dataset.outline.chapters.map((ch) => (
                 <button
                   key={ch.id}
@@ -577,18 +602,23 @@ export default function App() {
                     </div>
                   </div>
 
-                  {progress.lastTargetId && dataset?.targets[progress.lastTargetId] && (
-                    <button
-                      type="button"
-                      className="s-btn s-btn--primary s-btn--sm cache-popover__full"
-                      onClick={() => {
-                        setCacheMenuOpen(false);
-                        handleSelectTarget(progress.lastTargetId!, progress.lastSlideIndex ?? 0);
-                      }}
-                    >
-                      跳回上次进度：{progress.lastTargetId} 第 {(progress.lastSlideIndex ?? 0) + 1} 页
-                    </button>
-                  )}
+                  {progress.lastTargetId &&
+                    (progress.lastTargetId === TEACHER_23_TARGET_ID ||
+                      dataset?.targets[progress.lastTargetId]) && (
+                      <button
+                        type="button"
+                        className="s-btn s-btn--primary s-btn--sm cache-popover__full"
+                        onClick={() => {
+                          setCacheMenuOpen(false);
+                          handleSelectTarget(progress.lastTargetId!, progress.lastSlideIndex ?? 0);
+                        }}
+                      >
+                        跳回上次进度：
+                        {progress.lastTargetId === TEACHER_23_TARGET_ID
+                          ? `老师勾23题 第 ${(progress.lastSlideIndex ?? 0) + 1} 题`
+                          : `${progress.lastTargetId} 第 ${(progress.lastSlideIndex ?? 0) + 1} 页`}
+                      </button>
+                    )}
 
                   <div className="cache-popover__row">
                     <button
@@ -678,10 +708,15 @@ export default function App() {
       </header>
 
       <main className="sprint-main">
-        {resumeBanner && activeTargetId && (
+        {resumeBanner && hasActiveStudio && (
           <div className="resume-ribbon" role="status">
             <span>
-              已自动续接当前设备缓存中的上次进度：<strong>{resumeBanner.targetId} 第 {resumeBanner.slideNo} 页</strong>
+              已自动续接当前设备缓存中的上次进度：
+              <strong>
+                {resumeBanner.targetId === TEACHER_23_TARGET_ID
+                  ? `老师勾23题 第 ${resumeBanner.slideNo} 题`
+                  : `${resumeBanner.targetId} 第 ${resumeBanner.slideNo} 页`}
+              </strong>
             </span>
             <div className="resume-ribbon__actions">
               <button
@@ -708,11 +743,26 @@ export default function App() {
         {!error && !dataset && (
           <div className="sprint-loading">正在加载 2025 年秋季学期模电复习提纲与课件索引...</div>
         )}
-        {dataset && !activeTargetId && (
+        {dataset && !hasActiveStudio && (
           <OutlineSheetView
             dataset={dataset}
             progress={progress}
             onSelectTarget={handleSelectTarget}
+          />
+        )}
+        {dataset && isTeacher23Active && (
+          <Teacher23Studio
+            dataset={dataset}
+            questionIndex={route.slideIdx}
+            progress={progress}
+            onBackToOutline={handleBackToOutline}
+            onSelectIndex={handleSelectSlide}
+            onToggleChecked={handleToggleSlideChecked}
+            onMarkAllMastered={handleMarkTargetMastered}
+            onToggleAnswerOpen={handleToggleAnswerOpen}
+            onUpdateScratch={handleUpdateScratch}
+            onZoomImage={(src, alt) => setLightbox({ kind: 'img', src, alt })}
+            onZoomDiagram={(plateId, title) => setLightbox({ kind: 'diagram', plateId, title })}
           />
         )}
         {dataset && activeTargetId && (
