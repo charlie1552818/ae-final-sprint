@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'ae-final-sprint-shell-v5';
-const MEDIA_CACHE = 'ae-final-sprint-media-v5';
+const SHELL_CACHE = 'ae-final-sprint-shell-v6';
+const MEDIA_CACHE = 'ae-final-sprint-media-v6';
 const ACTIVE_CACHES = new Set([SHELL_CACHE, MEDIA_CACHE]);
 
 const PRECACHE_URLS = [
