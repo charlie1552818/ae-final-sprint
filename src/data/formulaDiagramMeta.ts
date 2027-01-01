@@ -508,9 +508,9 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
     caption: '逐一标明电压串联、电压并联、电流串联、电流并联的输入量、反馈量、输出量与反馈电阻位置',
     quantities: [
       { symbol: '$F_{uu} = u_f/u_o$', meaning: '电压串联负反馈系数，直接求得闭环电压增益 $A_{uf} \\approx 1/F_{uu}$' },
-      { symbol: '$F_{iu} = i_f/u_o$', meaning: '电压并联互导反馈系数，先求互阻 $R_{uf}$，再除以 $R_s$ 得 $A_{usf}$' },
-      { symbol: '$F_{ui} = u_f/i_o$', meaning: '电流串联互阻反馈系数，先求互导 $G_{uf}$，再乘 $\\pm R_L\'$ 得 $A_{uf}$' },
-      { symbol: '$F_{ii} = i_f/i_o$', meaning: '电流并联电流反馈系数，先求电流增益 $A_{if}$，再换算 $A_{usf}$' },
+      { symbol: '$F_{iu} = i_f/u_o$', meaning: '电压并联互导反馈系数，依次求互阻 $R_{uf}$，再除以 $R_s$ 得 $A_{usf}$' },
+      { symbol: '$F_{ui} = u_f/i_o$', meaning: '电流串联互阻反馈系数，依次求互导 $G_{uf}$，再乘 $\\pm R_L\'$ 得 $A_{uf}$' },
+      { symbol: '$F_{ii} = i_f/i_o$', meaning: '电流并联电流反馈系数，依次求电流增益 $A_{if}$，再换算 $A_{usf}$' },
     ],
   },
   T10: {
@@ -656,7 +656,7 @@ export const TARGET_DIAGRAM_MAP: Record<string, FormulaDiagramSpec> = {
 };
 
 const L25_SLIDE_TARGET_SEQUENCE: string[] = [
-  'T01',
+  'L25',
   'T01',
   'T01',
   'T02',
@@ -673,34 +673,6 @@ const L25_SLIDE_TARGET_SEQUENCE: string[] = [
   'T12',
   'T12',
 ];
-
-export function getDiagramSpecForTargetSlide(
-  targetId: string,
-  slideIdx: number,
-): FormulaDiagramSpec {
-  if (targetId === 'L25') {
-    const mapped = L25_SLIDE_TARGET_SEQUENCE[slideIdx] ?? 'T01';
-    return TARGET_DIAGRAM_MAP[mapped] ?? TARGET_DIAGRAM_MAP.T01;
-  }
-  return TARGET_DIAGRAM_MAP[targetId] ?? TARGET_DIAGRAM_MAP.Q01;
-}
-
-export interface PracticeFormulaVisualMatch {
-  spec: FormulaDiagramSpec;
-  formulas: FormulaChip[];
-}
-
-/**
- * Pick the exact physical-quantity diagram and concise review formulas
- * right before each practice question. Overrides the parent target plate
- * when a multi-topic chapter question specifically targets a distinct sub-circuit.
- */
-export function resolvePracticeQuestionVisual(
-  q: PracticeQuestion,
-  parentTarget: OutlineTarget,
-): PracticeFormulaVisualMatch {
-  const baseSpec = TARGET_DIAGRAM_MAP[parentTarget.id] ?? TARGET_DIAGRAM_MAP.Q01;
-  const stem = `${q.sourceLabel ?? ''} ${q.stemMarkdown ?? ''}`;
 
 const L25_PAGE_FORMULAS: FormulaChip[][] = [
   [
@@ -770,15 +742,99 @@ const L25_PAGE_FORMULAS: FormulaChip[][] = [
   ],
 ];
 
+export function getDiagramSpecForTargetSlide(
+  targetId: string,
+  slideIdx: number,
+): FormulaDiagramSpec {
+  if (targetId === 'L25') {
+    const mapped = L25_SLIDE_TARGET_SEQUENCE[slideIdx] ?? 'L25';
+    return TARGET_DIAGRAM_MAP[mapped] ?? TARGET_DIAGRAM_MAP.L25;
+  }
+  return TARGET_DIAGRAM_MAP[targetId] ?? TARGET_DIAGRAM_MAP.Q01;
+}
+
+export interface PracticeFormulaVisualMatch {
+  spec: FormulaDiagramSpec;
+  formulas: FormulaChip[];
+}
+
+/**
+ * Pick the exact physical-quantity diagram and concise review formulas
+ * right before each practice question. Overrides the parent target plate
+ * when a multi-topic chapter question specifically targets a distinct sub-circuit.
+ */
+export function resolvePracticeQuestionVisual(
+  q: PracticeQuestion,
+  parentTarget: OutlineTarget,
+): PracticeFormulaVisualMatch {
+  const baseSpec = TARGET_DIAGRAM_MAP[parentTarget.id] ?? TARGET_DIAGRAM_MAP.Q01;
+  const stem = `${q.sourceLabel ?? ''} ${q.stemMarkdown ?? ''}`;
+
   if (parentTarget.id === 'L25' && q.id.startsWith('AE-P68-Q')) {
     const num = Number(q.id.slice(-2));
     const idx = Math.max(0, Math.min(15, num - 1));
-    const mappedTid = L25_SLIDE_TARGET_SEQUENCE[idx] ?? 'T01';
+    const mappedTid = L25_SLIDE_TARGET_SEQUENCE[idx] ?? 'L25';
     const mappedSpec = TARGET_DIAGRAM_MAP[mappedTid] ?? baseSpec;
     return {
       spec: mappedSpec,
       formulas: L25_PAGE_FORMULAS[idx] ?? parentTarget.note.examKeyFormulas.slice(0, 3),
     };
+  }
+
+  // Sub-circuit refinements across multi-topic synthesis targets
+  if (parentTarget.id === 'T05' && /运放/.test(stem) && /反馈/.test(stem)) {
+    return {
+      spec: TARGET_DIAGRAM_MAP.Q33,
+      formulas: parentTarget.note.examKeyFormulas.slice(0, 3),
+    };
+  }
+
+  if (parentTarget.id === 'Q23' && /差分放大|长尾式差分/.test(stem)) {
+    return {
+      spec: TARGET_DIAGRAM_MAP.T08,
+      formulas: parentTarget.note.examKeyFormulas.slice(0, 3),
+    };
+  }
+
+  if ((parentTarget.id === 'Q25' || parentTarget.id === 'Q27') && /比较器|滞回|回差|传输特性|门限|阈值/.test(stem)) {
+    return {
+      spec: TARGET_DIAGRAM_MAP.Q41,
+      formulas: [
+        { label: '翻转门限方程', latex: 'u_P = u_N,\\; i_P = i_N = 0' },
+        { label: '滞回窗口宽度', latex: '\\Delta U = |U_{T1} - U_{T2}|' },
+      ],
+    };
+  }
+
+  if (parentTarget.id === 'Q26' && /是否为负反馈|判断.*负反馈|引入.*负反馈/.test(stem) && !/比例运算|求和|积分/.test(stem)) {
+    return {
+      spec: TARGET_DIAGRAM_MAP.Q33,
+      formulas: parentTarget.note.examKeyFormulas.slice(0, 3),
+    };
+  }
+
+  if (['Q35', 'Q36', 'Q37', 'Q39'].includes(parentTarget.id)) {
+    if (
+      /负反馈组态|级间.*反馈|两级反馈|选择合适的交流负反馈|深度负反馈/.test(stem) &&
+      !/文氏|正弦波振荡|选频|起振/.test(stem)
+    ) {
+      return {
+        spec: /级间|两级/.test(stem) ? TARGET_DIAGRAM_MAP.T10 : TARGET_DIAGRAM_MAP.T09,
+        formulas: [
+          { label: '深度负反馈', latex: 'A_f \\approx \\frac{1}{F}' },
+          { label: '端口电阻变换', latex: 'R_{if} = R_i(1+AF)^{\\pm 1},\\; R_{of} = R_o(1+AF)^{\\mp 1}' },
+        ],
+      };
+    }
+    if (/最大输出电压幅值|稳压管.*稳定电压|方波|三角波|比较器/.test(stem) && !/文氏|正弦|选频/.test(stem)) {
+      return {
+        spec: TARGET_DIAGRAM_MAP.T12,
+        formulas: [
+          { label: '滞回门限', latex: 'u_P = u_N,\\; u_{O1} = \\pm U_Z' },
+          { label: '振荡周期', latex: 'T = 4 R C \\frac{R_1}{R_2}' },
+        ],
+      };
+    }
   }
 
   // Specific sub-circuit refinement inside broad synthesis targets (T11, T12, T03, T09, etc.)
